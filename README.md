@@ -23,6 +23,21 @@ http://localhost:8000/check.html (kontrola karet).
 Běží na GitHub Pages z větve `main`. Každý push na `main` hru do pár minut
 aktualizuje, nic dalšího se nespouští.
 
+## Propojení s registrací (KISSJ)
+
+Odkaz z registrace má tvar `<adresa akce>#token=<token>&api=<adresa KISSJ>`.
+Trénink si podle něj načte, komu odkaz patří, přes `GET <api>/v3/deal/<token>` a splnění
+zapíše přes `POST <api>/v3/deal/<token>/completion`. Adresa `api` musí být
+jedna z `ALLOWED_APIS` v `js/kissj.js`. Zařízení si poslední odkaz pamatuje
+pro každou akci, takže když tentýž člověk později otevře veřejnou adresu,
+pokračuje jako on a splnění se zapíše. Jen ukázka je běh na zařízení, které
+odkaz nikdy neotevřelo. Když se zápis nepovede, trénink ho pošle znovu sám,
+až ten člověk trénink příště otevře.
+
+Větev vyzkoušíš tak, že ji spustíš lokálně, vezmeš odkaz z lokální nebo
+staging nástěnky a jeho adresu nahradíš za `http://localhost:8000/<akce>/`;
+část za `#` ponech. Testy: `node --test tests/kissj.test.js`.
+
 ## Kde se co najde
 
 | Soubor | Co v něm je |
@@ -34,6 +49,8 @@ aktualizuje, nic dalšího se nespouští.
 | `style.css`, `themes/` | Základní vzhled a motivy jednotlivých akcí |
 | `js/engine.js` | Pravidla hry bez UI: ukazatele, balíček, konce |
 | `js/game.js`, `js/events.js` | Ovládání, vykreslování hry a konfigurace akcí |
+| `js/kissj.js` | Odkaz z registrace, volání KISSJ, úložiště podle osoby, texty o zápisu |
+| `tests/kissj.test.js` | Testy pro `js/kissj.js` |
 | `check.html`, `js/check.js` | Validace karet, simulace 2000 her a čitelný scénář pro sekci |
 | `DESIGN.md` | Návrh hry, pravidla psaní karet, schéma karty, otevřené body |
 

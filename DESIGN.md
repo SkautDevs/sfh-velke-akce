@@ -44,7 +44,7 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 
 ## Pečeť (náhrada osvědčení)
 
-- Pečeť dostane hráč, který dojede do neděle a potkal všechny povinné karty.
+- Pečeť se ukáže jen tehdy, když se splnění nepodaří zapsat do registrace (hráč dojel do neděle a potkal všechny povinné karty).
 - Při pádu: obrazovka konce (co se na lodi stalo), blok **Co k tomu vedlo**
   (2 volby z toho dne, které ukazatel nejvíc posunuly) a jedna věta
   **Na Navigamu platí**; pak pokračování od začátku téhož dne (checkpoint).
@@ -52,8 +52,8 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
   výslovně, konce popisují události, ne typ člověka, a všechno, co hra hráči
   vytkne, je přivázané ke konkrétní kartě.
 - Lodní deník označuje nezamýšlené volby (⚠️, červený okraj) – i bez komentáře.
-- Pečeť = osobní kód (varianta „na důvěru“). **Otevřené:** jak přesně a jak
-  ho ověří registrace.
+- Splnění se zapisuje do registrace (KISSJ) samo, odkazem z registrace. Pečeť
+  je jen záloha, když se zápis nepovede; organizátor pak splnění zapíše ručně.
 - Galerie objevených konců motivuje hrát znovu.
 
 ## Konce
@@ -141,7 +141,7 @@ s humorem, vážné bez vtipů.
 - Kód (identifikátory, komentáře, JSON klíče) anglicky, texty pro hráče česky.
 - Karty v JSON. `check.html` zobrazí karty jako scénář a validuje
   (povinné karty dosažitelné, konce dosažitelné, příznaky navazujících karet existují).
-- Postup v `localStorage`.
+- Postup v `localStorage`, uložený zvlášť pro každou osobu podle odkazu z registrace.
 - Upozornění na obsah na začátku hry.
 
 ### Card schema (`data/cards.json`)
@@ -190,7 +190,6 @@ První verzi karet píšeme společně, sekce odpovědnosti ji kontroluje
 
 ## Otevřené body
 
-- Pečeť: formát kódu, ověření v registraci, kdo registraci spravuje.
 - Anonymní statistiky (které konce padají) jako podklad pro brífink na místě.
 - Termíny.
 - Volitelné rozšíření: volba „jak jedeš“ (oddíl/servis) přimíchá pár karet;

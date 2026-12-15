@@ -1,6 +1,15 @@
 // Root event switcher (landing page). Redirects legacy ?event=<id> URLs to the event's full route.
 import { EVENTS, DAY_NAMES_ACC, eventUrl } from './events.js';
 import { $, el } from './dom.js';
+import { recallLink, storagePrefix } from './kissj.js';
+
+function getStorage() {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
 
 function load(key, fallback) {
   try {
@@ -12,11 +21,13 @@ function load(key, fallback) {
 }
 
 function eventStatus(id) {
-  const seal = load(`sfh:${id}:seal`, null);
-  const saved = load(`sfh:${id}:state`, null);
-  const found = load(`sfh:${id}:endings`, []);
+  const link = recallLink(getStorage(), id);
+  const prefix = storagePrefix(id, link?.token ?? null);
+  const done = load(`${prefix}:done`, false);
+  const saved = load(`${prefix}:state`, null);
+  const found = load(`${prefix}:endings`, []);
   const parts = [];
-  if (seal) parts.push('Pečeť získána');
+  if (done === true) parts.push('Splněno');
   if (saved?.checkpoint?.day) parts.push(`Rozehráno (${DAY_NAMES_ACC[saved.checkpoint.day]})`);
   if (found.length) parts.push(`Objevené konce: ${found.length}`);
   return parts.join(' · ');
