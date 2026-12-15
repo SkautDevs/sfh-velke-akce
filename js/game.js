@@ -8,6 +8,7 @@ import {
   METER_ICONS, METER_NAMES,
 } from './events.js';
 import { $, el } from './dom.js';
+import { parseLink, storagePrefix, openSession, finishRun, startNotice, endNotice } from './kissj.js';
 
 const SWIPE_THRESHOLD = 90; // px of horizontal drag that commits a choice
 
@@ -22,16 +23,25 @@ let current = null;
 let presented = null; // { left: 'left'|'right', right: 'left'|'right' } mapping shown side -> data side
 let usedToday = [];
 let busy = false;
+let session = { kind: 'none', prefix: storagePrefix(activeEvent.id), link: null, deal: null, pending: false };
 
 function storageKey(suffix) {
-  return `sfh:${activeEvent.id}:${suffix}`;
+  return `${session.prefix}:${suffix}`;
 }
 
 // ---------- storage (best effort: private mode may throw) ----------
 
+function getStorage() {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+
 function load(key, fallback) {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = getStorage()?.getItem(key);
     return raw ? JSON.parse(raw) : fallback;
   } catch {
     return fallback;
@@ -40,7 +50,7 @@ function load(key, fallback) {
 
 function save(key, value) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    getStorage()?.setItem(key, JSON.stringify(value));
   } catch {
     /* progress just won't survive a reload */
   }
@@ -69,6 +79,11 @@ function mountShell() {
         <p class="kicker" id="intro-kicker"></p>
         <h1 id="intro-title" tabindex="-1"></h1>
         <p id="intro-body"></p>
+        <div class="link-status" id="link-status">
+          <p id="link-status-text"></p>
+          <p class="note" id="link-status-note" hidden></p>
+          <a class="button primary" id="link-registration" hidden>Otevřít registraci</a>
+        </div>
         <p class="note">Kartu táhni doleva nebo doprava, nebo klepni na volbu.</p>
         <p class="note">Na akci ti pomůžou: <b>SOS</b> (Skautská ochranná služba) kvůli bezpečí, <b id="service-health">SZT</b> (Skautský záchranný tým) kvůli zdraví, <b>Uši pro duši</b>, když je těžko na duši, <b>infostan</b> a <b id="service-info">registrace s informacemi</b>.</p>
         <ul class="legend">
@@ -130,10 +145,15 @@ function mountShell() {
           <p class="subhead" id="ending-debrief-heading"></p>
           <p id="ending-debrief"></p>
         </div>
+        <div class="link-status" id="report" hidden>
+          <p id="report-text" role="status" tabindex="-1"></p>
+          <a class="button primary" id="report-registration" hidden>Otevřít registraci</a>
+          <button id="btn-report-retry" hidden>Zkusit znovu</button>
+        </div>
         <div id="seal" class="seal" hidden>
           <p class="subhead" id="seal-title"></p>
           <p class="seal-code" id="seal-code"></p>
-          <p class="note">Kód si ulož – budeš ho potřebovat při registraci.</p>
+          <p class="note">Kód ukaž organizátorům, zapíšou ti splnění ručně.</p>
         </div>
         <p id="found-ending" class="found"></p>
         <div class="actions"><button id="btn-ending-next" class="primary"></button></div>
@@ -188,14 +208,22 @@ function showIntro() {
   const saved = load(storageKey('state'), null);
   const btnContinue = $('btn-continue');
   const btnNew = $('btn-new');
+  const notice = startNotice(session);
+  $('link-status-text').textContent = notice.text;
+  $('link-status-note').hidden = notice.note === null;
+  $('link-status-note').textContent = notice.note ?? '';
+  const registrationLink = $('link-registration');
+  registrationLink.hidden = notice.registration === false;
+  registrationLink.href = activeEvent.registrationUrl;
   btnContinue.hidden = !saved;
+  btnContinue.classList.toggle('primary', notice.registration === false);
   if (saved) {
     btnContinue.textContent = `Pokračovat (${DAY_NAMES_ACC[saved.checkpoint.day]})`;
     btnNew.textContent = 'Začít znovu';
     btnNew.classList.remove('primary');
   } else {
-    btnNew.textContent = activeEvent.ctaStart;
-    btnNew.classList.add('primary');
+    btnNew.textContent = notice.startLabel ?? activeEvent.ctaStart;
+    btnNew.classList.toggle('primary', notice.registration === false);
   }
   $('found-intro').textContent = foundText();
   show('intro');
@@ -401,15 +429,43 @@ function renderEndingDetails(e) {
   }
 }
 
+function renderReport(notice) {
+  $('report').hidden = false;
+  $('report-text').textContent = notice.text;
+  const registrationLink = $('report-registration');
+  registrationLink.hidden = notice.registration === false;
+  registrationLink.href = activeEvent.registrationUrl;
+  $('btn-report-retry').hidden = notice.retry === false;
+  $('seal').hidden = notice.seal === false;
+  $('btn-ending-next').classList.toggle('primary', notice.registration === false);
+  if (notice.seal) $('seal-code').textContent = sealCode();
+}
+
+async function reportRun() {
+  const btn = $('btn-ending-next');
+  btn.hidden = true;
+  renderReport(endNotice(session, 'sending'));
+  const outcome = await finishRun(session, getStorage());
+  renderReport(endNotice(session, outcome));
+  btn.hidden = false;
+}
+
 function renderEndingActions(e) {
-  $('seal').hidden = e.kind !== 'good';
   const btn = $('btn-ending-next');
   if (e.kind === 'good') {
-    $('seal-code').textContent = sealCode();
-    try { localStorage.removeItem(storageKey('state')); } catch { /* ignore */ }
+    try { getStorage()?.removeItem(storageKey('state')); } catch { /* ignore */ }
     btn.textContent = 'Hrát znovu a hledat další konce';
     btn.onclick = () => { state = newState(); startDay(); };
+    $('btn-report-retry').onclick = async () => {
+      await reportRun();
+      $('report-text').focus();
+    };
+    reportRun();
   } else {
+    $('report').hidden = true;
+    $('seal').hidden = true;
+    btn.classList.add('primary');
+    btn.hidden = false;
     btn.textContent = `Zkusit ${DAY_NAMES_ACC[state.day]} znovu`;
     btn.onclick = () => { restoreCheckpoint(state); startDay(); };
   }
@@ -429,7 +485,6 @@ function showEnding(id) {
   show('ending');
 }
 
-// TODO: personal, verifiable code once registration integration is decided (see DESIGN.md, Otevřené body).
 function sealCode() {
   const key = storageKey('seal');
   let code = load(key, null);
@@ -505,7 +560,16 @@ function setupSwipe() {
 
 async function boot() {
   mountShell();
-  await loadEventData(activeEvent);
+  const hash = window.location.hash;
+  if (parseLink(hash).kind !== 'none') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.addEventListener('hashchange', () => window.location.reload());
+  const [, opened] = await Promise.all([
+    loadEventData(activeEvent),
+    openSession({ hash, storage: getStorage(), eventId: activeEvent.id }),
+  ]);
+  session = opened;
   setupSwipe();
   $('btn-new').onclick = () => { state = newState(); startDay(); };
   $('btn-continue').onclick = () => {

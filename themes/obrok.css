@@ -87,17 +87,17 @@
   border-radius: 0;
 }
 
-button.primary {
+button.primary, a.button.primary {
   background: var(--o27-green);
   color: var(--o27-dark);
   border-color: var(--o27-dark);
 }
 
 @media (hover: hover) {
-  button:hover { transform: scale(1.03) rotate(-1deg); }
-  button:nth-child(even):hover { transform: scale(1.03) rotate(1deg); }
+  button:hover, a.button:hover { transform: scale(1.03) rotate(-1deg); }
+  button:nth-child(even):hover, a.button:nth-child(even):hover { transform: scale(1.03) rotate(1deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button:hover, button:nth-child(even):hover { transform: none; }
+  button:hover, button:nth-child(even):hover, a.button:hover, a.button:nth-child(even):hover { transform: none; }
 }
