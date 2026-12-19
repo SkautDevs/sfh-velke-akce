@@ -1,7 +1,7 @@
 // Game UI: screens, event skinning, swipe handling, persistence. Rules live in engine.js.
 import {
   METERS, SLOTS, LAST_DAY, GOOD_RANGE, newState, snapshot, restoreCheckpoint, drawSlot,
-  applyChoice, checkFall, fallEndingId, goodEndingId, startNextDay, isRisky, topCauses,
+  applyChoice, checkFall, fallEndingId, goodEndingId, startNextDay, isRisky, topCauses, cardsForEvent, fillWords,
 } from './engine.js';
 import {
   resolveEvent, DAY_NAMES, DAY_NAMES_ACC, SLOT_NAMES, SLOT_ICONS,
@@ -185,7 +185,7 @@ async function loadEventData(ev) {
     fetch(ev.endings).then((r) => r.json()),
   ]);
   activeEvent = ev;
-  cards = nextCards;
+  cards = fillWords(cardsForEvent(nextCards, ev.id), ev.words);
   endings = nextEndings;
   cardsById = new Map(cards.map((c) => [c.id, c]));
   applyEventChrome(ev);

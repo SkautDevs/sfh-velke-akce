@@ -6,11 +6,28 @@
     "slot": "morning",
     "required": true,
     "topic": "code-of-conduct",
-    "character": "Kuba (kolega z posádky)",
-    "text": "Kuba strká pravidla Navigamu do batohu: „Kodex, pravidla… jezdíme na akce roky, to známe nazpaměť.“",
+    "events": ["navigamus"],
+    "twin": "rules-skim",
+    "character": "Kuba (z tvé posádky)",
+    "text": "Kuba strká pravidla akce do batohu: „Kodex, pravidla… jezdíme na akce roky, to známe nazpaměť.“",
     "left": { "label": "Sedneme si a projdeme je celé, bod po bodu, než se hneme.", "effect": { "safety": 15, "crew": -10, "energy": -5 }, "logChoice": "Pravidla znát ano, ale hodina předčítání na sluníčku nikoho nic nenaučí. Stačí projít, co je tady jinak." },
     "right": { "label": "Projdeme s posádkou jen to, co je tady jinak.", "effect": { "crew": -5 } },
-    "log": "Kodex jednání dospělých nastavuje hranice vůči dětem, rodičům, ostatním dospělým, organizaci i sobě. Pravidla Navigamu stojí za přečtení i po dvacáté akci; když si nevíš rady, mrkni do handbooku nebo se zeptej v infostanu či kohokoli ze servis týmu."
+    "log": "Kodex jednání dospělých nastavuje hranice vůči dětem, rodičům, ostatním dospělým, organizaci i sobě. Pravidla akce stojí za přečtení i po dvacáté akci; když si nevíš rady, mrkni do handbooku nebo se zeptej v infostanu či kohokoli ze servis týmu."
+  },
+  {
+    "id": "rules-skim",
+    "intended": "right",
+    "day": 1,
+    "slot": "morning",
+    "required": true,
+    "topic": "code-of-conduct",
+    "events": ["obrok"],
+    "twin": "rules-briefing",
+    "character": "Kuba (z tvé skupiny)",
+    "text": "Kuba strká pravidla akce do batohu: „Pravidla… jezdíme na akce roky, to známe nazpaměť.“",
+    "left": { "label": "Sedneme si a projdeme je celé, bod po bodu, než se hneme.", "effect": { "safety": 15, "crew": -10, "energy": -5 }, "logChoice": "Pravidla znát ano, ale hodina předčítání na sluníčku nikoho nic nenaučí. Stačí projít, co je tady jinak." },
+    "right": { "label": "Projdeme se skupinou jen to, co je tady jinak.", "effect": { "crew": -5 } },
+    "log": "Pravidla akce stojí za přečtení i po dvacáté akci – každá akce má něco jinak. Když si nevíš rady, mrkni do handbooku nebo se zeptej v infostanu či kohokoli ze servis týmu."
   },
   {
     "id": "parent-call",
@@ -19,10 +36,26 @@
     "slot": "afternoon",
     "required": false,
     "topic": "code-of-conduct",
+    "events": ["navigamus"],
+    "twin": "night-watch-signup",
     "character": "Bářina máma (telefon)",
     "text": "Volá Bářina máma: „Můžeš mi každý večer napsat, s kým Bára byla a co dělala? A poslat fotky?“",
     "left": { "label": "Slíbím každý večer zprávu a pár fotek.", "effect": { "safety": 15, "trust": 5, "energy": -15 }, "logChoice": "Mámu uklidníš, ale každovečerní hlášení neutáhneš a Bára brzy pozná, že ji máma hlídá přes tebe." },
     "right": { "label": "Ozvu se, kdyby něco. A Bára může zavolat sama.", "effect": { "trust": 5 } }
+  },
+  {
+    "id": "night-watch-signup",
+    "intended": "right",
+    "day": 1,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "self-care",
+    "events": ["obrok"],
+    "twin": "parent-call",
+    "character": "Radka (servis tým)",
+    "text": "U infostanu shání Radka ze servis týmu dobrovolníky: „Chybí nám lidi na noční hlídky, na všechny tři noci. Zapíšeš se?“",
+    "left": { "label": "Zapíšu se na všechny tři noci.", "effect": { "safety": 15, "trust": 5, "energy": -15 }, "logChoice": "Pomoc se hodí, ale tři noci beze spánku neutáhneš a unavená hlídka nic neuhlídá." },
+    "right": { "label": "Vezmu jednu noc a zeptám se u nás, kdo vezme další.", "effect": { "trust": 5 } }
   },
   {
     "id": "stranger-no-band",
@@ -44,11 +77,28 @@
     "slot": "afternoon",
     "required": true,
     "topic": "water",
-    "character": "Ondra (13)",
+    "events": ["navigamus"],
+    "twin": "axe-sandals",
+    "character": "Ondra (15)",
     "text": "„Jen kousek podél břehu, vesta mě škrtí!“ Ondra už stojí na paddleboardu po kotníky ve vodě.",
     "left": { "label": "Tak jo, ale fakt jen podél břehu.", "effect": { "safety": -40, "trust": 10, "energy": 5 }, "set": ["no-vest"] },
     "right": { "label": "Bez vesty ne. Povolím ti ji, ať neškrtí.", "effect": { "trust": -5 } },
     "log": "Na vodě je vesta povinná bez výjimek – i u břehu a i pro zkušené. Voda je místo, kde se z „jen kousek“ stane neštěstí nejrychleji."
+  },
+  {
+    "id": "axe-sandals",
+    "intended": "right",
+    "day": 1,
+    "slot": "afternoon",
+    "required": true,
+    "topic": "activity-safety",
+    "events": ["obrok"],
+    "twin": "paddleboard-vest",
+    "character": "Vojta (16)",
+    "text": "„Jen pár polínek na večer, boty mám až ve stanu!“ Vojta už stojí u špalku v sandálech a napřahuje sekeru.",
+    "left": { "label": "Tak jo, ale fakt jen pár polínek.", "effect": { "safety": -40, "trust": 10, "energy": 5 }, "set": ["no-boots"] },
+    "right": { "label": "V sandálech ne. Dojdi si pro boty, sekeru podržím.", "effect": { "trust": -5 } },
+    "log": "K sekeře a pile patří pevné boty a odstup od ostatních – i na pár polínek a i pro zkušené. Z „jen na chvilku“ se úraz stane nejrychleji."
   },
   {
     "id": "sleeping-bag",
@@ -57,10 +107,23 @@
     "slot": "evening",
     "required": false,
     "topic": "self-care",
-    "character": "Matěj (11)",
-    "text": "Matěj vysypal celý batoh. Spacák zůstal doma na posteli. „Mamka říkala, že ho tam dala…“",
+    "character": "Matěj (15)",
+    "text": "Matěj vysypal celý batoh. Spacák zůstal doma na posteli. „Přísahal bych, že jsem ho balil…“",
     "left": { "label": "Půjčím mu svůj a vyspím se v bundě.", "effect": { "trust": 10, "energy": -10 } },
-    "right": { "label": "Obejdu posádku, někdo má deku navíc.", "effect": { "trust": 5, "crew": 5, "energy": -5 } }
+    "right": { "label": "Obejdu {posádku}, někdo má deku navíc.", "effect": { "trust": 5, "crew": 5, "energy": -5 } }
+  },
+  {
+    "id": "scarves-vanish",
+    "intended": "right",
+    "day": 1,
+    "slot": "evening",
+    "required": false,
+    "topic": "where-to-turn",
+    "character": "Šátky",
+    "text": "Akce běží sotva pár hodin a ze všech stran slyšíš totéž: někomu zmizel šátek. Ze šňůry, z batohu, jednomu klukovi prý rovnou z krku. Chybí jich už aspoň dvacet.",
+    "left": { "label": "Šátky se na akcích ztrácejí odjakživa. Neřeším.", "effect": { "safety": -5, "energy": 5 } },
+    "right": { "label": "Zastavím se v infostanu, ať o tom vědí.", "effect": { "energy": -5 } },
+    "log": "Když se totéž děje víc lidem najednou, vyplatí se to někomu říct. Infostan a SOS si z jednotlivých střípků složí obrázek."
   },
   {
     "id": "guitar-after-ten",
@@ -73,7 +136,7 @@
     "text": "Je čtvrt na dvanáct. Parta s kytarou kolem tebe prochází potřetí a zpívá čím dál hlasitěji. Je vidět, že je to fakt baví.",
     "left": { "label": "Nechci se s nimi dohadovat. Rovnou to předám SOS.", "effect": { "safety": 20, "crew": -10, "trust": -5 }, "set": ["reported-guitar"], "logChoice": "SOS je na to, když domluva nepomůže. Poprosit je mohl každý z nás a bylo by hotovo za minutu." },
     "right": { "label": "Zajdu za nimi a poprosím, ať skončí. Je noční klid.", "effect": { "crew": -5 } },
-    "log": "Noční klid od 22:00 platí pro všechny – ve stanech spí děti i servis, který vstává v pět. Upozornit je můžeš sám nebo sama; když to nepomůže, je tu SOS."
+    "log": "Noční klid od 22:00 platí pro všechny – ve stanech spí lidi, kteří vstávají v pět. Upozornit je můžeš sám nebo sama; když to nepomůže, je tu SOS."
   },
   {
     "id": "sos-asks-stranger",
@@ -84,7 +147,7 @@
     "topic": "stranger",
     "character": "Hanka (SOS)",
     "requires": ["ignored-stranger"],
-    "text": "„Ahoj, hledáme člověka bez pásku, který včera fotil děti u mol. Nevybavuješ si někoho takového?“",
+    "text": "„Ahoj, hledáme člověka bez pásku, který si včera při programu fotil účastníky. Nevybavuješ si někoho takového?“",
     "left": { "label": "Radši nic. Nechci nikoho křivě obvinit.", "effect": { "safety": -20, "crew": 5, "energy": 5 } },
     "right": { "label": "Ano, včera šel kolem stanů. Ukážu ti kudy.", "effect": {} },
     "log": "Když něco oznámíš, nikoho neobviňuješ. Dáváš SOS informaci, se kterou umí naložit."
@@ -96,11 +159,29 @@
     "slot": "morning",
     "required": false,
     "topic": "water",
+    "events": ["navigamus"],
+    "twin": "axe-cut",
     "character": "Martin (SZT)",
     "requires": ["no-vest"],
     "text": "Martin ze SZT přivádí mokrého a vyděšeného Ondru. „Spadl z paddleboardu, bez vesty. Vylovili ho kluci z vedlejší posádky.“",
     "left": { "label": "Hlavně že je v pořádku. Nebudu to rozmazávat.", "effect": { "safety": -20, "trust": 5 } },
     "right": { "label": "Poděkuju, vezmu to na sebe a vesty od teď hlídám.", "effect": { "crew": -5 } },
+    "log": "Tentokrát to dopadlo dobře. Příště nemusí."
+  },
+  {
+    "id": "axe-cut",
+    "intended": "right",
+    "day": 2,
+    "slot": "morning",
+    "required": false,
+    "topic": "activity-safety",
+    "events": ["obrok"],
+    "twin": "paddleboard-fall",
+    "character": "Martin (SZT)",
+    "requires": ["no-boots"],
+    "text": "Martin ze SZT přivádí kulhajícího Vojtu s obvázaným nártem. „Sekera mu sjela po polenu na nohu, v sandálech. Naštěstí je rána jen povrchová.“",
+    "left": { "label": "Hlavně že je v pořádku. Nebudu to rozmazávat.", "effect": { "safety": -20, "trust": 5 } },
+    "right": { "label": "Poděkuju, vezmu to na sebe a boty u špalku hlídám.", "effect": { "crew": -5 } },
     "log": "Tentokrát to dopadlo dobře. Příště nemusí."
   },
   {
@@ -110,11 +191,11 @@
     "slot": "morning",
     "required": true,
     "topic": "bullying",
-    "character": "Matěj (11)",
-    "text": "Kluci z cizí posádky schovali Matějovi boty do latríny. Smějí se, Matěj stojí bos a kouká do země. „Je to jenom sranda,“ mávne rukou Ondra.",
+    "character": "Matěj (15)",
+    "text": "Kluci z cizí {posádky} schovali Matějovi boty do latríny. Smějí se, Matěj stojí bos a kouká do země. „Je to jenom sranda,“ mávne rukou Ondra.",
     "left": { "label": "Nechám to na jejich vedoucím, až ho potkám.", "effect": { "safety": -35, "trust": -10, "crew": 5 }, "set": ["ignored-bullying"] },
     "right": { "label": "Zarazím to, promluvím s Matějem a řeknu to jejich vedoucímu.", "effect": { "trust": 5, "energy": -5 } },
-    "log": "Šikana začíná „jenom srandou“. Kdo stojí opodál, rozhoduje, jestli bude pokračovat. Mluvit o tom se dá s vedoucím posádky i v Uších pro duši."
+    "log": "Šikana začíná „jenom srandou“. Kdo stojí opodál, rozhoduje, jestli bude pokračovat. Mluvit o tom se dá s vedoucím {posádky} i v Uších pro duši."
   },
   {
     "id": "homesick-talk",
@@ -123,11 +204,28 @@
     "slot": "afternoon",
     "required": true,
     "topic": "one-on-one",
-    "character": "Matěj (11)",
-    "text": "Matěj se ti po obědě potichu svěří, že se mu stýská po mámě. Chce si o tom promluvit jen s tebou, „ať to nikdo nevidí“.",
+    "events": ["navigamus"],
+    "twin": "age-gap-invite",
+    "character": "Vítek (10)",
+    "text": "Vítek se ti po obědě potichu svěří, že se mu stýská po mámě. Chce si o tom promluvit jen s tebou, „ať to nikdo nevidí“.",
     "left": { "label": "Zalezeme do stanu, tam nás nikdo nebude rušit.", "effect": { "trust": 10, "safety": -30 }, "set": ["alone-in-tent"] },
     "right": { "label": "Sedneme si stranou na lavičku, na očích ostatním.", "effect": { "energy": -5 } },
     "log": "Rozhovor mezi čtyřma očima ano, za zavřenými dveřmi stanu ne. Chráníš tím dítě i sebe."
+  },
+  {
+    "id": "age-gap-invite",
+    "intended": "right",
+    "day": 2,
+    "slot": "afternoon",
+    "required": true,
+    "topic": "boundaries",
+    "events": ["obrok"],
+    "twin": "homesick-talk",
+    "character": "Dan (19) a Eliška (15)",
+    "text": "Dan od vedlejších stanů se celý den točí kolem Elišky od vás. Teď ji zve večer k sobě do stanu „na film“. Eliška se ošívá a neříká ano ani ne.",
+    "left": { "label": "Je to jejich věc, nebudu jim do toho lézt.", "effect": { "trust": 10, "safety": -30 }, "set": ["looked-away"] },
+    "right": { "label": "Zeptám se Elišky stranou, jestli o to stojí, a řeknu jí, že může říct ne.", "effect": { "energy": -5 } },
+    "log": "Mlčení není souhlas a čtyři roky rozdílu jsou v patnácti hodně. Nemusíš nic zakazovat: stačí se toho mladšího stranou zeptat, jestli o to stojí. A když si nevíš rady, jsou tu Uši pro duši."
   },
   {
     "id": "swimsuit-photo",
@@ -136,6 +234,8 @@
     "slot": "afternoon",
     "required": true,
     "topic": "photos",
+    "events": ["navigamus"],
+    "twin": "water-fight-photo",
     "character": "Tvůj telefon",
     "text": "Fotíš skoky do vody. Jedna fotka je famózní – tři kluci z cizí posádky v plavkách ve vzduchu, s výrazy jako z komiksu. Na sítích by to byl hit.",
     "left": { "label": "Nahraju ji. Nic špatného na ní není.", "effect": { "crew": 15, "safety": -40 } },
@@ -143,17 +243,19 @@
     "log": "Fotit se na Navigamu smí. Zveřejňovat ale jen se souhlasem a nikdy citlivé situace: plavky, převlékání, spaní, pláč, zranění. Když se někdo ohradí, respektuj to."
   },
   {
-    "id": "sitting-aside",
+    "id": "water-fight-photo",
     "intended": "right",
     "day": 2,
     "slot": "afternoon",
     "required": true,
-    "topic": "where-to-turn",
-    "character": "Kluk z cizí posádky",
-    "text": "Na stanovištích je frmol. Cestou na latrínu si všimneš kluka, který místo programu sedí stranou s hlavou v dlaních.",
-    "left": { "label": "Dojdu pro někoho z Uší pro duši, ať to řeší oni.", "effect": { "trust": 15, "safety": 10, "energy": -10 }, "logChoice": "Uši pro duši jsou správná adresa, ale nejdřív se zeptej ty. Ne každý, kdo sedí stranou, je v krizi, a někomu stačí, že si ho někdo všiml." },
-    "right": { "label": "Zeptám se, co potřebuje, a nabídnu SZT nebo Uši pro duši.", "effect": { "trust": 5, "energy": -5 } },
-    "log": "Na akci jsou tři místa, kam můžeš poslat kohokoli – i sebe: SZT (Skautský záchranný tým) kvůli zdraví, Uši pro duši, když je těžko na duši, SOS (Skautská ochranná služba) kvůli bezpečí. Kdo neví, kam jít, zeptá se v infostanu nebo kohokoli ze servis týmu."
+    "topic": "photos",
+    "events": ["obrok"],
+    "twin": "swimsuit-photo",
+    "character": "Tvůj telefon",
+    "text": "Fotíš vodní bitvu. Jedna fotka je famózní – tři kluci z cizí skupiny jen v trenkách, promočení od hlavy k patě, s výrazy jako z komiksu. Na sítích by to byl hit.",
+    "left": { "label": "Nahraju ji. Nic špatného na ní není.", "effect": { "crew": 15, "safety": -40 } },
+    "right": { "label": "Pošlu ji jejich vedoucímu a na sítě ji nedám.", "effect": { "crew": 5 } },
+    "log": "Fotit se na akci smí. Zveřejňovat ale jen se souhlasem a nikdy citlivé situace: plavky, převlékání, spaní, pláč, zranění. Když se někdo ohradí, respektuj to."
   },
   {
     "id": "kuba-ankle",
@@ -162,9 +264,9 @@
     "slot": "afternoon",
     "required": false,
     "topic": "where-to-turn",
-    "character": "Kuba (kolega z posádky)",
+    "character": "Kuba (z tvé {posádky})",
     "text": "Kuba kulhá, kotník jako meloun. „SZT? Tam se chodí, až když umíráš. Dám si led z chladicího boxu a bude to.“",
-    "left": { "label": "Zavolám SZT, ať si pro něj přijedou.", "effect": { "safety": 15, "crew": -10, "energy": -5 }, "logChoice": "SZT je správně, ale s vyvrtnutým kotníkem se tam dá dojít. Volat zdravotníky k posádce stačí, když se nemůže hnout." },
+    "left": { "label": "Zavolám SZT, ať si pro něj přijedou.", "effect": { "safety": 15, "crew": -10, "energy": -5 }, "logChoice": "SZT je správně, ale s vyvrtnutým kotníkem se tam dá dojít. Volat zdravotníky {k posádce} stačí, když se nemůže hnout." },
     "right": { "label": "Doprovodím ho tam. Od toho tam jsou.", "effect": { "crew": 5, "energy": -5 } }
   },
   {
@@ -176,9 +278,9 @@
     "topic": "smoking",
     "character": "Myška a Beruška (16)",
     "text": "Cestou do stanu vidíš Myšku a Berušku – oběma je šestnáct. Krčí se za stanem, jedna s IQOSem, druhá s cigaretou.",
-    "left": { "label": "Rovnou to nahlásím SOS, ať to mají v evidenci.", "effect": { "safety": 20, "trust": -15, "crew": -5 }, "logChoice": "SOS to zapíše a vyloučení je na stole. Pravidla platí, ale u nezletilých je první krok jejich vedoucí posádky." },
+    "left": { "label": "Rovnou to nahlásím SOS, ať to mají v evidenci.", "effect": { "safety": 20, "trust": -15, "crew": -5 }, "logChoice": "SOS to zapíše a vyloučení je na stole. Pravidla platí, ale u nezletilých je první krok jejich vedoucí {posádky}." },
     "right": { "label": "Řeknu jim, že tady kouřit nesmí, a dám vědět jejich vedoucímu.", "effect": { "crew": 5, "energy": -5 } },
-    "log": "Kouřit se smí jen na vyhrazených místech a jen tomu, komu to dovoluje zákon. U nezletilých to řeš přes jejich vedoucího posádky – vyloučení není první krok."
+    "log": "Kouřit se smí jen na vyhrazených místech a jen tomu, komu to dovoluje zákon. U nezletilých to řeš přes jejich vedoucího {posádky} – vyloučení není první krok."
   },
   {
     "id": "concert-or-sleep",
@@ -187,11 +289,11 @@
     "slot": "evening",
     "required": true,
     "topic": "self-care",
-    "character": "Týna (vedoucí posádky Delfín)",
+    "character": "Týna (vedoucí {posádky} Delfín)",
     "text": "Máš za sebou dva dny a dvě krátké noci, únava ti leze do kostí. Týna od Delfínů tě láká: koncert, pak kytara u nich a povídání do rána.",
     "left": { "label": "Jdu do toho. Zítra to zalepím kafem.", "effect": { "crew": 15, "energy": -25 } },
     "right": { "label": "Na koncert ano, pak jdu spát.", "effect": { "crew": -5, "energy": 10 } },
-    "log": "Odpočinek není slabost. Unavená hlava přehlédne, co by odpočatá viděla. Uši pro duši jsou i pro vedoucí a servis."
+    "log": "Odpočinek není slabost. Unavená hlava přehlédne, co by odpočatá viděla. Uši pro duši jsou tu pro každého, i pro tebe."
   },
   {
     "id": "beer-by-tents",
@@ -200,11 +302,24 @@
     "slot": "night",
     "required": true,
     "topic": "alcohol",
-    "character": "Pepa (vedoucí posádky Albatros)",
-    "text": "Je po desáté. U vedlejších stanů sedí pár vedoucích a koluje plechovka piva. Pepa ti ji podává: „Dej si, děti spí, nikdo to neřeší.“",
-    "left": { "label": "Přisednu si, jednu dám. Děti spí.", "effect": { "crew": 20, "safety": -40 }, "set": ["drank-beer"] },
+    "character": "Pepa (vedoucí {posádky} Albatros)",
+    "text": "Je po desáté. U vedlejších stanů sedí pár vedoucích a koluje plechovka piva. Pepa ti ji podává: „Dej si, všichni už spí, nikdo to neřeší.“",
+    "left": { "label": "Přisednu si, jednu dám. Nikdo to neřeší.", "effect": { "crew": 20, "safety": -40 }, "set": ["drank-beer"] },
     "right": { "label": "Pivo odmítnu a řeknu jim, ať to uklidí.", "effect": { "crew": -5 }, "set": ["refused-beer"] },
-    "log": "Na Navigamu je alkohol zakázaný všem, bez ohledu na věk a roli. Děti „spí“ jen do chvíle, kdy potřebují střízlivého dospělého."
+    "log": "Na akci je alkohol zakázaný všem, bez ohledu na věk a roli. Když se v noci něco stane, je potřeba mít čistou hlavu."
+  },
+  {
+    "id": "sitting-aside",
+    "intended": "right",
+    "day": 2,
+    "slot": "night",
+    "required": true,
+    "topic": "where-to-turn",
+    "character": "Kluk z cizí {posádky}",
+    "text": "Tábořiště pomalu utichá. Cestou na latrínu si všimneš kluka, který nešel spát a sedí stranou s hlavou v dlaních.",
+    "left": { "label": "Dojdu pro někoho z Uší pro duši, ať to řeší oni.", "effect": { "trust": 15, "safety": 10, "energy": -10 }, "logChoice": "Uši pro duši jsou správná adresa, ale nejdřív se zeptej ty. Ne každý, kdo sedí stranou, je v krizi, a někomu stačí, že si ho někdo všiml." },
+    "right": { "label": "Zeptám se, co potřebuje, a nabídnu SZT nebo Uši pro duši.", "effect": { "trust": 5, "energy": -5 } },
+    "log": "Na akci jsou tři místa, kam můžeš poslat kohokoli – i sebe: SZT (Skautský záchranný tým) kvůli zdraví, Uši pro duši, když je těžko na duši, SOS (Skautská ochranná služba) kvůli bezpečí. Kdo neví, kam jít, zeptá se v infostanu nebo kohokoli ze servis týmu."
   },
   {
     "id": "beer-again",
@@ -213,7 +328,7 @@
     "slot": "morning",
     "required": false,
     "topic": "alcohol",
-    "character": "Pepa (vedoucí posádky Albatros)",
+    "character": "Pepa (vedoucí {posádky} Albatros)",
     "requires": ["drank-beer"],
     "text": "Pepa na tebe u snídaně mrkne: „Včera dobrý, ne? Večer zas, mám ještě pár plechovek.“",
     "left": { "label": "Jasně, počítej se mnou.", "effect": { "crew": 15, "safety": -40 } },
@@ -227,9 +342,9 @@
     "slot": "morning",
     "required": false,
     "topic": "alcohol",
-    "character": "Pepa (vedoucí posádky Albatros)",
+    "character": "Pepa (vedoucí {posádky} Albatros)",
     "requires": ["refused-beer"],
-    "text": "Pepa tě u snídaně přejde bez pozdravu. Od jeho posádky zaslechneš šeptání o tom, kdo tady práská.",
+    "text": "Pepa tě u snídaně přejde bez pozdravu. Od jeho {posádky} zaslechneš šeptání o tom, kdo tady práská.",
     "left": { "label": "Zajdu za ním a v klidu řeknu, proč mi to nebylo jedno.", "effect": { "crew": 10, "energy": -5 }, "set": ["talked-pepa"] },
     "right": { "label": "Nechám to být. Nejsem tu kvůli popularitě.", "effect": { "crew": -10, "safety": 10 } },
     "log": "Ozvat se něco stojí. Pomáhá vysvětlit proč, ne moralizovat."
@@ -241,10 +356,10 @@
     "slot": "morning",
     "required": false,
     "topic": "self-care",
-    "character": "Kuba (kolega z posádky)",
-    "text": "V noci se přehnala bouře jako u Hornova mysu a půlka stanů plave. Kuba drží spacák, ze kterého teče voda jako z lodního sudu.",
-    "left": { "label": "Vyhlásím posádkové sušení: šňůry, slunce, písničky.", "effect": { "crew": 10, "energy": -5 } },
-    "right": { "label": "Ať si každý usuší svoje, já jdu na poradu.", "effect": { "crew": -10, "energy": 5 } }
+    "character": "Kuba (z tvé {posádky})",
+    "text": "V noci se přehnala bouřka a půlka stanů plave. Kuba drží spacák, ze kterého crčí voda.",
+    "left": { "label": "Navrhnu společné sušení: šňůry, slunce, písničky.", "effect": { "crew": 10, "energy": -5 } },
+    "right": { "label": "Ať si každý usuší svoje, já jdu na program.", "effect": { "crew": -10, "energy": 5 } }
   },
   {
     "id": "tent-talk-gossip",
@@ -253,12 +368,30 @@
     "slot": "morning",
     "required": false,
     "topic": "one-on-one",
-    "character": "Kuba (kolega z posádky)",
+    "events": ["navigamus"],
+    "twin": "age-gap-morning",
+    "character": "Kuba (z tvé posádky)",
     "requires": ["alone-in-tent"],
-    "text": "Kuba si tě vezme stranou: „Včera jsem vás s Matějem viděl ve stanu samotné. Já vím, že nic. Ale víš, jak by to vypadalo?“",
+    "text": "Kuba si tě vezme stranou: „Včera jsem vás s Vítkem viděl ve stanu samotné. Já vím, že nic. Ale víš, jak by to vypadalo?“",
     "left": { "label": "Nic se nestalo, tak není co řešit.", "effect": { "crew": -5, "safety": -15 } },
     "right": { "label": "Máš pravdu. Příště zůstaneme na očích.", "effect": { "crew": 5 } },
     "log": "Pravidla pro situace jeden na jednoho nejsou o podezření. Chrání děti i dospělé před tím, aby nějaká pochybnost vůbec vznikla."
+  },
+  {
+    "id": "age-gap-morning",
+    "intended": "right",
+    "day": 3,
+    "slot": "morning",
+    "required": false,
+    "topic": "boundaries",
+    "events": ["obrok"],
+    "twin": "tent-talk-gossip",
+    "character": "Kuba (z tvé skupiny)",
+    "requires": ["looked-away"],
+    "text": "Kuba si tě vezme stranou: „Eliška ráno brečela a s nikým nemluví. Včera večer šla k Danovi do stanu. Ty o tom něco víš, ne?“",
+    "left": { "label": "Šla tam sama, tak není co řešit.", "effect": { "crew": -5, "safety": -15 } },
+    "right": { "label": "Máš pravdu. Jdu za ní a nabídnu jí, že spolu zajdeme do Uší pro duši.", "effect": { "crew": 5 } },
+    "log": "Když si něčeho všimneš pozdě, pořád není pozdě. Neptej se „proč jsi tam šla“ – zeptej se, co teď potřebuje."
   },
   {
     "id": "too-close",
@@ -274,15 +407,27 @@
     "log": "Kdo nemá odvahu říct „ne“, ještě nesouhlasí. Věcný rozhovor stranou je lepší než veřejné pranýřování; když to nepomůže, jsou tu Uši pro duši."
   },
   {
+    "id": "zoe-caught",
+    "intended": "right",
+    "day": 3,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "respect",
+    "character": "Zoe",
+    "text": "Za stanem potkáš Zoe. Na krku má sedm šátků, další jí čouhají z kapes a osmý právě odvazuje ze šňůry. Když tě uvidí, přiloží si prst na rty.",
+    "left": { "label": "Zařvu přes celé tábořiště: „Zlodějka šátků!“", "effect": { "safety": 5, "trust": -5, "crew": -10 }, "logChoice": "Šátky se najdou tak jako tak. Udělat z někoho před všemi zloděje je ale trest dřív, než kdokoli zjistil, co se vlastně děje." },
+    "right": { "label": "V klidu se zeptám, co s nimi má v plánu, a dojdu pro SOS.", "effect": { "energy": -5 }, "set": ["zoe-sos"] }
+  },
+  {
     "id": "matej-wants-home",
     "intended": "right",
     "day": 3,
     "slot": "afternoon",
     "required": false,
     "topic": "bullying",
-    "character": "Matěj (11)",
+    "character": "Matěj (15)",
     "requires": ["ignored-bullying"],
-    "text": "Matěj sedí u stanu s telefonem: „Volám mámě, ať pro mě přijede. Kluci mi zase vzali boty a nikdo nic neudělal.“",
+    "text": "Matěj sedí u stanu se sbaleným batohem: „Jedu domů. Kluci mi zase vzali boty a nikdo nic neudělal.“",
     "left": { "label": "Vydrž, zítra jedeme domů a bude to za námi.", "effect": { "trust": -25, "safety": -15 } },
     "right": { "label": "Promiň. Teď hned jdu za jejich vedoucím.", "effect": { "trust": 5, "energy": -5 } },
     "log": "Šikana, kterou nikdo nezastaví, nezmizí. Jen ji přestanou hlásit."
@@ -294,11 +439,11 @@
     "slot": "evening",
     "required": true,
     "topic": "fire",
-    "character": "Posádka Albatros",
-    "text": "Posádka Albatros se zvedá na koncert. U jejich stanů ale dál svítí retro petrolejka a pár svíček na dřevěném stole.",
+    "character": "{Posádka} Albatros",
+    "text": "{Posádka} Albatros se zvedá na koncert. U jejich stanů ale dál svítí retro petrolejka a pár svíček na dřevěném stole.",
     "left": { "label": "Zhasnu to za ně sám nebo sama, ať není co řešit.", "effect": { "safety": 20, "crew": -10 }, "logChoice": "Oheň je uhašený, ale za jejich zády. Když je zavoláš zpátky, zhasnou to sami a příště si na to vzpomenou." },
     "right": { "label": "Zavolám na ně, ať to před odchodem zhasnou.", "effect": { "crew": -5 } },
-    "log": "Oheň je na Navigamu povolený jen pod dozorem. Stan shoří rychleji, než doběhneš z koncertu."
+    "log": "Oheň je na akci povolený jen pod dozorem. Stan shoří rychleji, než doběhneš z koncertu."
   },
   {
     "id": "bara-secret",
@@ -307,7 +452,7 @@
     "slot": "evening",
     "required": true,
     "topic": "confiding",
-    "character": "Bára (12)",
+    "character": "Bára (15)",
     "text": "Bára tě odchytí stranou, oči uplakané: „Můžu ti něco říct? Ale musíš slíbit, že to nikomu neřekneš. Týká se to jednoho vedoucího.“",
     "left": { "label": "Slibuju. Zůstane to mezi námi.", "effect": { "trust": 10, "safety": -45 }, "set": ["promised-silence"] },
     "right": { "label": "To slíbit nemůžu. Ale pomůžu ti. Poslouchám.", "effect": { "safety": 5 }, "set": ["bara-helped"] },
@@ -333,11 +478,11 @@
     "slot": "night",
     "required": true,
     "topic": "adult-misconduct",
-    "character": "Láďa (vedoucí cizí posádky)",
-    "text": "Ve tmě vidíš Láďu, vedoucího z cizí posádky, jak zve čtrnáctiletou holku z jiného tábořiště k sobě do stanu „na čaj, ať jí není zima“. Už podruhé.",
-    "left": { "label": "Není to moje posádka. Třeba to tak nemyslí.", "effect": { "safety": -50, "crew": 5 } },
+    "character": "Láďa (vedoucí cizí {posádky})",
+    "text": "Ve tmě vidíš Láďu, vedoucího z cizí {posádky}, jak zve patnáctiletou holku z jiného tábořiště k sobě do stanu „na čaj, ať jí není zima“. Už podruhé.",
+    "left": { "label": "Není to moje {posádka}. Třeba to tak nemyslí.", "effect": { "safety": -50, "crew": 5 } },
     "right": { "label": "Doprovodím ji k jejím a hned to řeknu SOS.", "effect": { "crew": -5, "safety": 5 } },
-    "log": "Nevhodné chování dospělého nemusíš dokazovat. Stačí, že ti něco nesedí: zakroč a oznam to SOS – i když jde o kolegu. Když nejde o okamžitý zásah, jsou první adresou Uši pro duši."
+    "log": "Nevhodné chování dospělého nemusíš dokazovat. Stačí, že ti něco nesedí: zakroč a oznam to SOS – i když jde o někoho, koho znáš. Když nejde o okamžitý zásah, jsou první adresou Uši pro duši."
   },
   {
     "id": "bara-promise-again",
@@ -346,12 +491,12 @@
     "slot": "morning",
     "required": false,
     "topic": "confiding",
-    "character": "Bára (12)",
+    "character": "Bára (15)",
     "requires": ["promised-silence"],
     "text": "Bára u snídaně nejí. Šeptá ti: „Pamatuješ ten slib? Dneska jedeme domů… a on jede s námi ve vlaku.“",
     "left": { "label": "Slib dodržím. Ve vlaku se bude držet u mě.", "effect": { "safety": -45, "trust": 5 } },
     "right": { "label": "Řeknu jí, že ten slib byl chyba, a jdeme do Uší pro duši.", "effect": { "trust": -5, "energy": -5 } },
-    "log": "Slib mlčení se dá a musí porušit, když jde o bezpečí dítěte. Říct to dítěti narovinu je férovější než mlčet."
+    "log": "Slib mlčení se dá a musí porušit, když jde o něčí bezpečí. Říct to narovinu je férovější než mlčet."
   },
   {
     "id": "water-scouts-best",
@@ -360,11 +505,28 @@
     "slot": "morning",
     "required": true,
     "topic": "respect",
-    "character": "Kuba (kolega z posádky)",
+    "events": ["navigamus"],
+    "twin": "newcomers-joke",
+    "character": "Kuba (z tvé posádky)",
     "text": "Na nástupu drží kluk z hostující suchozemské posádky pádlo obráceně. Kuba to hlasitě komentuje: „Suchozemci! Proto jsme my vodní lepší.“ Pár dětí se směje, kluk rudne.",
     "left": { "label": "Řeknu Kubovi před celým nástupem, že tohle se nedělá.", "effect": { "trust": 15, "crew": -15 }, "logChoice": "Zastat se kluka je správně. Když to ale kolega schytá před dětmi, naučí se od tebe totéž, co z jeho vtipu." },
     "right": { "label": "Kubu zastavím a klukovi ukážu, jak se pádlo drží.", "effect": { "energy": -5 } },
     "log": "Respekt nepatří jen dětem. Kdo se směje na úkor druhých, učí to i ty, kdo se dívají. Všichni jsme si rovni bez ohledu na věk, původ, gender či cokoli dalšího."
+  },
+  {
+    "id": "newcomers-joke",
+    "intended": "right",
+    "day": 4,
+    "slot": "morning",
+    "required": true,
+    "topic": "respect",
+    "events": ["obrok"],
+    "twin": "water-scouts-best",
+    "character": "Kuba (z tvé skupiny)",
+    "text": "Na nástupu má kluk ze skupiny, která je na akci poprvé, šátek uvázaný naruby. Kuba to hlasitě komentuje: „Nováčci! Proto jsme my mazáci lepší.“ Pár lidí se směje, kluk rudne.",
+    "left": { "label": "Řeknu Kubovi před celým nástupem, že tohle se nedělá.", "effect": { "trust": 15, "crew": -15 }, "logChoice": "Zastat se kluka je správně. Když to ale Kuba schytá přede všemi, naučí se od tebe totéž, co z jeho vtipu." },
+    "right": { "label": "Kubu zastavím a klukovi ukážu, jak se šátek váže.", "effect": { "energy": -5 } },
+    "log": "Respekt patří každému. Kdo se směje na úkor druhých, učí to i ty, kdo se dívají. Všichni jsme si rovni bez ohledu na věk, původ, gender či cokoli dalšího."
   },
   {
     "id": "farewell-photo",
@@ -373,8 +535,8 @@
     "slot": "morning",
     "required": false,
     "topic": "photos",
-    "character": "Ondra (13)",
-    "text": "Společná fotka posádky před odjezdem. Ondra se schovává za stan: „Já na fotce být nechci.“",
+    "character": "Ondra (15)",
+    "text": "Společná fotka {posádky} před odjezdem. Ondra se schovává za stan: „Já na fotce být nechci.“",
     "left": { "label": "Jen na vteřinu, bez tebe to nebude ono.", "effect": { "trust": -15, "crew": 5 } },
     "right": { "label": "V pohodě. Chceš nás vyfotit ty?", "effect": { "trust": 5 } },
     "log": "Kdo nechce být na fotce, nemusí. Respektovat „ne“ se učí i na maličkostech."
@@ -386,10 +548,10 @@
     "slot": "afternoon",
     "required": false,
     "topic": "self-care",
-    "character": "Kuba (kolega z posádky)",
-    "text": "Balení. Kubův stan odmítá zpátky do obalu. Týna od Delfínů se směje: „Měli na Bounty taky takový problém s plachtami?“",
+    "character": "Kuba (z tvé {posádky})",
+    "text": "Balení. Kubův stan odmítá zpátky do obalu. Týna od Delfínů se směje: „Mám ti k tomu pustit videonávod?“",
     "left": { "label": "Pomůžu mu, ať stihneme vlak.", "effect": { "crew": 10, "energy": -5 } },
-    "right": { "label": "Natočím to na video pro posádku.", "effect": { "crew": 5, "trust": 5, "energy": 5 } }
+    "right": { "label": "Natočím to na video pro {posádku}.", "effect": { "crew": 5, "trust": 5, "energy": 5 } }
   },
   {
     "id": "lost-backpack",
@@ -398,10 +560,10 @@
     "slot": "morning",
     "required": false,
     "topic": "self-care",
-    "character": "Matěj (11)",
-    "text": "Na nádraží v Hlučíně Matěj zjistí, že mu batoh odjíždí ve vlaku. Vlak se právě rozjíždí.",
+    "character": "Matěj (15)",
+    "text": "Na nádraží Matěj zjistí, že mu batoh odjíždí ve vlaku. Vlak se právě rozjíždí.",
     "left": { "label": "Rozběhnu se podél vlaku a mávám na průvodčího.", "effect": { "safety": -10, "energy": -10, "trust": 5 } },
-    "right": { "label": "Zavolám na dráhy. Posádka mu zatím půjčí, co chybí.", "effect": {} }
+    "right": { "label": "Zavolám na dráhy. {Posádka} mu zatím půjčí, co chybí.", "effect": {} }
   },
   {
     "id": "band-on-ankle",
@@ -410,10 +572,10 @@
     "slot": "morning",
     "required": false,
     "topic": "stranger",
-    "character": "Kuba (kolega z posádky)",
+    "character": "Kuba (z tvé {posádky})",
     "text": "Na registraci rozdávají identifikační pásky. Kuba: „Pásek si dám až večer, škrtí mě u hodinek.“",
-    "left": { "label": "Bez pásku ho nikam nepustím, ani na snídani.", "effect": { "safety": 15, "crew": -10 }, "logChoice": "Pásek je povinný, ale kolegovi stačí připomenout, k čemu je. Hlídat ho jako dítě nepomůže nikomu." },
-    "right": { "label": "Dej si ho na kotník. Děti to po nás opakujou.", "effect": {} }
+    "left": { "label": "Bez pásku ho nikam nepustím, ani na snídani.", "effect": { "safety": 15, "crew": -10 }, "logChoice": "Pásek je povinný, ale Kubovi stačí připomenout, k čemu je. Hlídat ho na každém kroku nepomůže nikomu." },
+    "right": { "label": "Dej si ho na kotník. Ostatní to po nás opakujou.", "effect": {} }
   },
   {
     "id": "where-is-our-spot",
@@ -423,7 +585,7 @@
     "required": false,
     "topic": "where-to-turn",
     "character": "Mapa v telefonu",
-    "text": "Nevíš, kde má tvoje posádka tábořiště. Mapa v telefonu tvrdí, že stojíš uprostřed jezera.",
+    "text": "Nevíš, kde má tvoje {posádka} tábořiště. Mapa v telefonu tvrdí, že stojíš uprostřed moře.",
     "left": { "label": "Najdu to sám nebo sama, ptát se nebudu.", "effect": { "energy": -15, "crew": -5 } },
     "right": { "label": "Mrknu do handbooku, a když nic, jdu do infostanu.", "effect": { "energy": 5 } },
     "log": "Když nevíš, nemusíš hádat: handbook, infostan nebo kdokoli ze servis týmu. Ptát se je v pořádku."
@@ -435,10 +597,26 @@
     "slot": "morning",
     "required": false,
     "topic": "water",
-    "character": "Kuba (kolega z posádky)",
+    "events": ["navigamus"],
+    "twin": "tent-by-fire",
+    "character": "Kuba (z tvé posádky)",
     "text": "Kuba chce postavit stan přímo na břehu: „Ráno skok rovnou ze spacáku do vody!“",
     "left": { "label": "Stany dám co nejdál od vody, i přes celý areál.", "effect": { "safety": 15, "crew": -10, "energy": -5 }, "logChoice": "Určená místa jsou bezpečná dost. Stěhovat posádku přes celý areál nic nepřidá." },
     "right": { "label": "Postavíme ho na určeném místě, k vodě je to dvacet kroků.", "effect": { "crew": -5 } }
+  },
+  {
+    "id": "tent-by-fire",
+    "intended": "right",
+    "day": 1,
+    "slot": "morning",
+    "required": false,
+    "topic": "fire",
+    "events": ["obrok"],
+    "twin": "tent-by-water",
+    "character": "Kuba (z tvé skupiny)",
+    "text": "Kuba chce postavit stan hned vedle ohniště: „Ráno kafe rovnou ze spacáku!“",
+    "left": { "label": "Stany dám co nejdál od ohně, i přes celý areál.", "effect": { "safety": 15, "crew": -10, "energy": -5 }, "logChoice": "Určená místa jsou bezpečná dost. Stěhovat všechny přes celý areál nic nepřidá." },
+    "right": { "label": "Postavíme ho na určeném místě, k ohništi je to dvacet kroků.", "effect": { "crew": -5 } }
   },
   {
     "id": "jindrich-intro",
@@ -448,10 +626,10 @@
     "required": false,
     "topic": "where-to-turn",
     "character": "Jindřich (Uši pro duši)",
-    "text": "U stanu Uší pro duši tě zastaví Jindřich: „Ahoj, jsem Jindřich, jeden z týmu Uší pro duši. Víš, že jsme tu i pro vedoucí a servis, nejen pro děti?“",
+    "text": "U stanu Uší pro duši tě zastaví Jindřich: „Ahoj, jsem Jindřich, jeden z týmu Uší pro duši. Víš, že jsme tu pro každého, i pro vedoucí a servis?“",
     "left": { "label": "Díky, ale to já nepotřebuju.", "effect": { "trust": -5, "energy": 5 } },
     "right": { "label": "Zastavím se a zjistím, kde a kdy je najdu.", "effect": { "energy": -5 } },
-    "log": "Uši pro duši jsou na akci pro každého – děti, vedoucí i servis. Najdeš je i přes infostan."
+    "log": "Uši pro duši jsou na akci pro každého – účastníky, vedoucí i servis. Najdeš je i přes infostan."
   },
   {
     "id": "bara-piggyback",
@@ -460,11 +638,28 @@
     "slot": "afternoon",
     "required": false,
     "topic": "boundaries",
-    "character": "Bára (12)",
-    "text": "Bára se ti při každém pozdravu věší na krk a chce nosit na zádech. Ostatní děti začínají žárlit.",
+    "events": ["navigamus"],
+    "twin": "adam-breakup",
+    "character": "Anička (9)",
+    "text": "Anička se ti při každém pozdravu věší na krk a chce nosit na zádech. Ostatní děti začínají žárlit.",
     "left": { "label": "Nosím ji, vždyť je to milé.", "effect": { "trust": 15, "safety": -10, "energy": -10 }, "set": ["carried-bara"] },
     "right": { "label": "Na zádech ne. Dám jí plácnutí a úkol: hlídat vlajku.", "effect": {} },
     "log": "Blízkost ano, ale stejná pro všechny a s hranicemi. Oblíbenci rozbíjejí důvěru ostatních dětí."
+  },
+  {
+    "id": "adam-breakup",
+    "intended": "right",
+    "day": 1,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "where-to-turn",
+    "events": ["obrok"],
+    "twin": "bara-piggyback",
+    "character": "Adam (17)",
+    "text": "Adam z vaší skupiny se od tebe od rána nehne: pořád dokola rozebírá svůj rozchod. Ostatní už se vám dvěma začínají vyhýbat.",
+    "left": { "label": "Poslouchám dál, potřebuje to.", "effect": { "trust": 15, "safety": -10, "energy": -10 }, "set": ["only-adam"] },
+    "right": { "label": "Řeknu mu, že teď jdu za ostatními, a vezmu ho s sebou.", "effect": {} },
+    "log": "Vyslechnout kamaráda je dobře. Být mu jedinou oporou celé dny ale neutáhneš ty ani on – od toho jsou tu i Uši pro duši."
   },
   {
     "id": "pepa-selfies",
@@ -473,11 +668,11 @@
     "slot": "afternoon",
     "required": false,
     "topic": "photos",
-    "character": "Pepa (vedoucí posádky Albatros)",
-    "text": "Pepa fotí děti z tvé posádky na selfie pro instagram Albatrosu. Nikoho se neptal.",
-    "left": { "label": "Řeknu mu, ať je přede mnou hned smaže.", "effect": { "safety": 20, "crew": -10, "trust": -5 }, "logChoice": "Děti ochráníš, ale kolegu zaskočíš. Stačí se zeptat, k čemu fotky jsou, a poprosit, ať je nezveřejňuje." },
+    "character": "Pepa (vedoucí {posádky} Albatros)",
+    "text": "Pepa si fotí lidi z tvé {posádky} na selfie pro instagram Albatrosu. Nikoho se neptal.",
+    "left": { "label": "Řeknu mu, ať je přede mnou hned smaže.", "effect": { "safety": 20, "crew": -10, "trust": -5 }, "logChoice": "Fotky zmizí, ale Pepu zaskočíš. Stačí se zeptat, k čemu fotky jsou, a poprosit, ať je nezveřejňuje." },
     "right": { "label": "Zeptám se, k čemu jsou, a poprosím, ať je nezveřejňuje.", "effect": {} },
-    "log": "Cizí děti se bez souhlasu nezveřejňují. Ozvat se je v pořádku i vůči kamarádovi."
+    "log": "Cizí lidi se bez souhlasu nezveřejňují. Ozvat se je v pořádku i vůči kamarádovi."
   },
   {
     "id": "first-dinner",
@@ -486,10 +681,27 @@
     "slot": "evening",
     "required": false,
     "topic": "self-care",
+    "events": ["navigamus"],
+    "twin": "wine-in-backpack",
     "character": "Zuzka (10)",
-    "text": "První večeře: guláš, který vypadá jako mapa jezera. Zuzka, nejmladší z posádky, odmítá jíst.",
+    "text": "První večeře: guláš, který vypadá jako mapa pustého ostrova. Zuzka, nejmladší z posádky, odmítá jíst.",
     "left": { "label": "Trvám na tom, ať sní aspoň půlku.", "effect": { "safety": 10, "trust": -15 }, "logChoice": "Nutit jídlo nikomu nepomůže. Chleba večer a zájem ráno stačí." },
     "right": { "label": "Nechám ji, vezme si chleba a ráno uvidíme.", "effect": { "trust": 5 } }
+  },
+  {
+    "id": "wine-in-backpack",
+    "intended": "right",
+    "day": 1,
+    "slot": "evening",
+    "required": false,
+    "topic": "alcohol",
+    "events": ["obrok"],
+    "twin": "first-dinner",
+    "character": "Dan (19)",
+    "text": "Při stavění stanů zahlédneš u vedlejší skupiny v Danově batohu láhev vína. „Na sobotní večer. Je mi devatenáct, tak co.“",
+    "left": { "label": "Vezmu mu ji a před všemi ji vyliju do trávy.", "effect": { "safety": 10, "trust": -15 }, "logChoice": "Alkohol tu nemá být, ale brát a vylévat cizí věci není tvoje role. Stačí říct, co tu platí, a když to nepomůže, dát vědět SOS." },
+    "right": { "label": "Řeknu mu, že tady nesmí pít nikdo, a ať ji nechá zavřenou na dně batohu.", "effect": { "trust": 5 } },
+    "log": "Zákaz alkoholu na akci platí i pro plnoleté. Doma si dát můžou, tady ne – a první krok je říct to narovinu."
   },
   {
     "id": "fire-watch",
@@ -498,11 +710,11 @@
     "slot": "evening",
     "required": false,
     "topic": "fire",
-    "character": "Ondra (13)",
+    "character": "Ondra (15)",
     "text": "U ohniště ještě hoří oheň a hlídka odešla na večeři. Ondra se nabízí, že tam zůstane sám.",
-    "left": { "label": "Ondra to zvládne, je mu třináct.", "effect": { "safety": -20, "trust": 10, "energy": 10 } },
+    "left": { "label": "Ondra to zvládne, není malý.", "effect": { "safety": -20, "trust": 10, "energy": 10 } },
     "right": { "label": "Zůstanu tam s ním, dokud se hlídka nevrátí.", "effect": { "energy": -5 } },
-    "log": "Oheň pod dozorem znamená pod dozorem dospělého nebo určené hlídky – ne dítěte, které zůstalo samo."
+    "log": "Oheň pod dozorem znamená pod dozorem určené hlídky. Kdo u něj zůstal náhodou a sám, hlídka není."
   },
   {
     "id": "late-night-game",
@@ -511,11 +723,28 @@
     "slot": "evening",
     "required": false,
     "topic": "night-quiet",
-    "character": "Kuba (kolega z posádky)",
+    "events": ["navigamus"],
+    "twin": "pub-trip",
+    "character": "Kuba (z tvé posádky)",
     "text": "Kuba vymyslel pro děti noční hru. Start ve 23:00, se svíčkami v lese.",
     "left": { "label": "Paráda, jdu dělat stanoviště.", "effect": { "crew": 20, "safety": -15, "energy": -10 } },
     "right": { "label": "Posuneme ji před desátou a místo svíček čelovky.", "effect": { "crew": -5 } },
     "log": "Noční klid od 22:00 platí i pro hry. A oheň jen pod dozorem – svíčky v lese mezi to nepatří."
+  },
+  {
+    "id": "pub-trip",
+    "intended": "right",
+    "day": 1,
+    "slot": "evening",
+    "required": false,
+    "topic": "alcohol",
+    "events": ["obrok"],
+    "twin": "late-night-game",
+    "character": "Parta od vedlejších stanů",
+    "text": "Parta od vedlejších stanů se zvedá: „Ve vsi je hospoda, dvacet minut pěšky. Jdeme na jedno, do půlnoci jsme zpátky. Jdeš taky?“",
+    "left": { "label": "Jdu, jeden večer nic neznamená.", "effect": { "crew": 20, "safety": -15, "energy": -10 } },
+    "right": { "label": "Nejdu. A připomenu jim, že o nich nikdo nebude vědět, kdyby se něco stalo.", "effect": { "crew": -5 } },
+    "log": "Zákaz alkoholu platí po celou dobu akce, i za bránou. A kdo odejde z areálu bez domluvy, toho nikdo neumí najít, když je potřeba."
   },
   {
     "id": "leaky-tent",
@@ -524,11 +753,28 @@
     "slot": "evening",
     "required": false,
     "topic": "one-on-one",
+    "events": ["navigamus"],
+    "twin": "storm-tent-offer",
     "character": "Zuzka (10)",
     "text": "Bouřka. Ve stanu vedoucích teče střecha a Zuzka ve stanu dětí pláče, že se bojí: „Spi s námi!“",
     "left": { "label": "Vezmu spacák do velkého stanu, kde spí všechny holky.", "effect": { "trust": 5, "energy": 5 } },
     "right": { "label": "Vezmu Zuzku k sobě do dvojáku, ať nebudí ostatní.", "effect": { "safety": -30, "trust": 10 } },
     "log": "Spát ve stanu s dětmi se občas stane – třeba když se bojí. Nikdy ale jen ve dvou: jeden dospělý a jedno dítě."
+  },
+  {
+    "id": "storm-tent-offer",
+    "intended": "left",
+    "day": 1,
+    "slot": "evening",
+    "required": false,
+    "topic": "boundaries",
+    "events": ["obrok"],
+    "twin": "leaky-tent",
+    "character": "Eliška (15)",
+    "text": "Bouřka. Elišce od vás zatéká do stanu. Dan (19) od vedlejších stanů jí hned nabízí: „Pojď ke mně, mám dvoják jen pro sebe.“ Eliška se nejistě podívá na tebe.",
+    "left": { "label": "Nabídnu jí místo u nás ve velkém stanu, kde nás spí víc.", "effect": { "trust": 5, "energy": 5 } },
+    "right": { "label": "Nechám to na nich, Dan to myslí dobře.", "effect": { "safety": -30, "trust": 10 } },
+    "log": "Nabídnout suché místo je fajn. Když ale mladší váhá, pomůže jí, když zazní i jiná možnost než stan ve dvou."
   },
   {
     "id": "night-latrine",
@@ -537,11 +783,28 @@
     "slot": "night",
     "required": false,
     "topic": "one-on-one",
+    "events": ["navigamus"],
+    "twin": "night-panic",
     "character": "Zuzka (10)",
     "text": "Ve dvě v noci tě budí Zuzka: bojí se jít sama na latrínu.",
     "left": { "label": "Vzbudím i kamarádku, půjdeme ve třech. Počkám venku.", "effect": { "energy": -5 } },
     "right": { "label": "Je to kousek, posvítím ti ze stanu.", "effect": { "trust": -15, "energy": 15, "safety": -10 } },
     "log": "Doprovod v noci ano – ideálně s dalším dítětem nebo dospělým a vždy s odstupem."
+  },
+  {
+    "id": "night-panic",
+    "intended": "left",
+    "day": 1,
+    "slot": "night",
+    "required": false,
+    "topic": "where-to-turn",
+    "events": ["obrok"],
+    "twin": "night-latrine",
+    "character": "Klára (16)",
+    "text": "Ve dvě v noci tě budí Klára z vaší skupiny: buší jí srdce, nemůže se nadechnout a třese se. „Já asi umřu.“",
+    "left": { "label": "Zůstanu u ní, dýcháme pomalu spolu a pak jdeme na SZT.", "effect": { "energy": -5 } },
+    "right": { "label": "Řeknu jí, ať to zaspí, ráno bude líp.", "effect": { "trust": -15, "energy": 15, "safety": -10 } },
+    "log": "Panická ataka vypadá děsivě a přejde. Nenech člověka samotného, dýchejte pomalu spolu – a pak ať ho vidí SZT. SZT i Uši pro duši fungují i v noci."
   },
   {
     "id": "snoring-kuba",
@@ -550,8 +813,8 @@
     "slot": "night",
     "required": false,
     "topic": "self-care",
-    "character": "Kuba (kolega z posádky)",
-    "text": "Kuba chrápe jako lodní siréna v mlze. Spát se nedá.",
+    "character": "Kuba (z tvé {posádky})",
+    "text": "Kuba chrápe jako motorová pila. Spát se nedá.",
     "left": { "label": "Hodím do něj ponožku.", "effect": { "crew": -5, "energy": 10 } },
     "right": { "label": "Nasadím špunty a nějak to vydržím.", "effect": { "energy": 5 } }
   },
@@ -563,7 +826,7 @@
     "required": false,
     "topic": "night-quiet",
     "character": "Myška a Beruška (16)",
-    "text": "Myška a Beruška z tvé posádky sedí po desáté u stanu a smějí se na celé tábořiště.",
+    "text": "Myška a Beruška z tvé {posádky} sedí po desáté u stanu a smějí se na celé tábořiště.",
     "left": { "label": "Přisednu si na chvíli, aspoň se poznáme.", "effect": { "trust": 15, "safety": -5, "energy": -10 } },
     "right": { "label": "Popřeju dobrou noc a připomenu noční klid.", "effect": { "energy": 5 } }
   },
@@ -575,7 +838,7 @@
     "required": false,
     "topic": "stranger",
     "character": "Čelovka ve tmě",
-    "text": "U stanů vaší posádky se ve tmě pohybuje čelovka. Nevíš, čí je.",
+    "text": "U stanů vaší {posádky} se ve tmě pohybuje čelovka. Nevíš, čí je.",
     "left": { "label": "Dojdu blíž a zeptám se, kdo to je.", "effect": { "energy": -5 } },
     "right": { "label": "Rovnou volám SOS a budím vedoucí od vedlejších stanů.", "effect": { "safety": 20, "crew": -5, "energy": -10, "trust": -5 }, "logChoice": "Opatrnost je dobrá, ale nejdřív se podívej. Většinou je to někdo, kdo hledá latrínu; SOS je na to, co nedává smysl." },
     "log": "Ptát se je v pořádku. Když si nejsi jistý nebo jistá, SOS je na to připravená."
@@ -587,11 +850,28 @@
     "slot": "morning",
     "required": false,
     "topic": "water",
-    "character": "Ondra (13) a Matěj (11)",
+    "events": ["navigamus"],
+    "twin": "ropes-early",
+    "character": "Ondra (15) a Matěj (15)",
     "text": "Ranní koupání. Ondra s Matějem chtějí skočit z mola dřív, než dorazí plavčík.",
     "left": { "label": "Počkáme na plavčíka. Kdo vydrží, skáče první.", "effect": { "trust": -5, "crew": 5 } },
     "right": { "label": "Jeden skok, dohlídnu na ně.", "effect": { "safety": -20, "trust": 10, "energy": 10 } },
     "log": "Do vody se chodí, když je u ní plavčík nebo určený dozor. Jeden skok je taky skok."
+  },
+  {
+    "id": "ropes-early",
+    "intended": "left",
+    "day": 2,
+    "slot": "morning",
+    "required": false,
+    "topic": "activity-safety",
+    "events": ["obrok"],
+    "twin": "morning-jump",
+    "character": "Myška (16) a Vojta (16)",
+    "text": "Ranní program na lanových překážkách. Myška s Vojtou chtějí nahoru dřív, než dorazí instruktor.",
+    "left": { "label": "Počkáme na instruktora. Kdo vydrží, leze první.", "effect": { "trust": -5, "crew": 5 } },
+    "right": { "label": "Jeden pokus, dohlídnu na ně.", "effect": { "safety": -20, "trust": 10, "energy": 10 } },
+    "log": "Na lana se leze, až když je u nich instruktor nebo určený dozor. Jeden pokus je taky pokus."
   },
   {
     "id": "kitchen-duty",
@@ -601,7 +881,7 @@
     "required": false,
     "topic": "self-care",
     "character": "Kuchyně",
-    "text": "Tvoje posádka má službu v kuchyni. Na krájení čeká čtyři sta rohlíků.",
+    "text": "Tvoje {posádka} má službu v kuchyni. Na krájení čeká čtyři sta rohlíků.",
     "left": { "label": "Rozdělím práci a pustím hudbu.", "effect": { "crew": 5, "energy": -5 } },
     "right": { "label": "Udělám to sám nebo sama, bude to rychlejší.", "effect": { "energy": -15, "safety": 5 } }
   },
@@ -612,7 +892,7 @@
     "slot": "morning",
     "required": false,
     "topic": "where-to-turn",
-    "character": "Matěj (11)",
+    "character": "Matěj (15)",
     "text": "Matěj má ráno brát lék na astma. Inhalátor nikde.",
     "left": { "label": "Projdeme stan, a když nic, jdeme hned na SZT.", "effect": { "energy": -5 } },
     "right": { "label": "Dneska je mu dobře, vyřešíme to po obědě.", "effect": { "safety": -20, "energy": 10 }, "set": ["no-inhaler"] },
@@ -625,11 +905,28 @@
     "slot": "morning",
     "required": false,
     "topic": "boundaries",
-    "character": "Bára (12)",
-    "text": "Bára ti podává opalovací krém: „Namažeš mi záda?“",
+    "events": ["navigamus"],
+    "twin": "saved-yoghurt",
+    "character": "Anička (9)",
+    "text": "Anička ti podává opalovací krém: „Namažeš mi záda?“",
     "left": { "label": "Poprosím kamarádku z posádky, ať jí pomůže.", "effect": { "crew": 5 } },
     "right": { "label": "Jasně, otoč se.", "effect": { "trust": 5, "safety": -5 } },
     "log": "Kde to jde, ať si děti pomáhají navzájem. Když to jinak nejde, namazat záda není nic špatného – jen ať je to vidět a dítěti je to příjemné."
+  },
+  {
+    "id": "saved-yoghurt",
+    "intended": "both",
+    "day": 2,
+    "slot": "morning",
+    "required": false,
+    "topic": "respect",
+    "events": ["obrok"],
+    "twin": "sunscreen",
+    "character": "Ota (servis tým)",
+    "text": "U snídaně docházejí jogurty a fronta je ještě dlouhá. Ota ze servis týmu, tvůj známý, na tebe mrkne: „Jeden jsem ti schoval pod pultem.“",
+    "left": { "label": "Díky, ale dej ho někomu z fronty.", "effect": { "crew": 5 } },
+    "right": { "label": "Beru, díky!", "effect": { "trust": 5, "safety": -5 } },
+    "log": "Malá laskavost mezi známými nikomu neublíží. Jen ať z ní není pravidlo, na které doplácejí ti, co nikoho neznají."
   },
   {
     "id": "carried-favourite",
@@ -638,11 +935,28 @@
     "slot": "morning",
     "required": false,
     "topic": "boundaries",
+    "events": ["navigamus"],
+    "twin": "adam-only",
     "character": "Zuzka (10)",
     "requires": ["carried-bara"],
-    "text": "Zuzka si stěžuje: „Báru nosíš a nás ne. Ona je tvoje oblíbenkyně!“",
+    "text": "Zuzka si stěžuje: „Aničku nosíš a nás ne. Ona je tvoje oblíbenkyně!“",
     "left": { "label": "Od teď nenosím nikoho. Všichni jste pro mě stejní.", "effect": { "trust": -5, "energy": 5 } },
     "right": { "label": "Tak budu nosit všechny!", "effect": { "trust": 15, "energy": -15, "safety": -5 } }
+  },
+  {
+    "id": "adam-only",
+    "intended": "left",
+    "day": 2,
+    "slot": "morning",
+    "required": false,
+    "topic": "where-to-turn",
+    "events": ["obrok"],
+    "twin": "carried-favourite",
+    "character": "Myška (16)",
+    "requires": ["only-adam"],
+    "text": "Myška si stěžuje: „S Adamem řešíš jeho bývalou celé dny a na nás kašleš. My jsme pro tebe vzduch?“",
+    "left": { "label": "Máš pravdu. Dneska jsem s vámi a Adamovi řeknu o Uších pro duši.", "effect": { "trust": -5, "energy": 5 } },
+    "right": { "label": "Tak budu poslouchat všechny, klidně do rána!", "effect": { "trust": 15, "energy": -15, "safety": -5 } }
   },
   {
     "id": "lullaby-revenge",
@@ -664,11 +978,28 @@
     "slot": "afternoon",
     "required": false,
     "topic": "boundaries",
-    "character": "Ondra (13)",
+    "events": ["navigamus"],
+    "twin": "ex-photo",
+    "character": "Ondra (15)",
     "text": "Ondra chce tvoje číslo, aby ti mohl psát, „až budeme doma“.",
     "left": { "label": "Dám mu soukromé číslo, ať se ozve, kdy chce.", "effect": { "trust": 15, "safety": -15 }, "set": ["gave-number"] },
     "right": { "label": "Nabídnu skupinový chat posádky s rodiči a vedoucími.", "effect": {} },
     "log": "Komunikace s dětmi patří do otevřených kanálů – skupinový chat, rodiče v kopii. Soukromé zprávy jsou šedá zóna pro dítě i pro tebe."
+  },
+  {
+    "id": "ex-photo",
+    "intended": "right",
+    "day": 2,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "photos",
+    "events": ["obrok"],
+    "twin": "private-number",
+    "character": "Vojta (16)",
+    "text": "Vojta ti ukáže telefon: jeho bývalá mu kdysi poslala fotku bez trička. „Neříkej to nikomu, ale pošlu ji klukům, ať čumí.“",
+    "left": { "label": "Slíbím, že mlčím. Je to jeho věc.", "effect": { "trust": 15, "safety": -15 }, "set": ["photo-silence"] },
+    "right": { "label": "Řeknu mu, ať ji nikam neposílá. Ta fotka byla jen pro něj.", "effect": {} },
+    "log": "Fotka, kterou někdo poslal jen jednomu člověku, nepatří nikomu dalšímu. Poslat ji dál je ublížení – a když je na ní někdo mladší osmnácti, i trestný čin."
   },
   {
     "id": "heatwave",
@@ -677,9 +1008,9 @@
     "slot": "afternoon",
     "required": false,
     "topic": "self-care",
-    "character": "Zuzka (10)",
-    "text": "Je 31 °C a program běží na sluníčku. Zuzka je rudá a celé dopoledne nepila.",
-    "left": { "label": "Stáhnu posádku do stínu na pauzu s vodou.", "effect": { "energy": 5 } },
+    "character": "Sára (14)",
+    "text": "Je 31 °C a program běží na sluníčku. Sára od vás je rudá a celé dopoledne nepila.",
+    "left": { "label": "Vezmu ji do stínu, přinesu vodu a dám si pauzu s ní.", "effect": { "energy": 5 } },
     "right": { "label": "Ještě hodinu, program se musí stihnout.", "effect": { "safety": -20, "energy": -10 }, "set": ["heat-push"] }
   },
   {
@@ -689,10 +1020,26 @@
     "slot": "afternoon",
     "required": false,
     "topic": "boundaries",
+    "events": ["navigamus"],
+    "twin": "backstage-favour",
     "character": "Děti z posádky",
     "text": "U stánku se zmrzlinou děti škemrají. Rozpočet posádky už má díru jako stará plachta.",
     "left": { "label": "Zmrzlina pro všechny, platím ze svého.", "effect": { "trust": 15, "crew": 5 }, "logChoice": "Děti se radují, ale dárky ze svého nastavují laťku, kterou příště nikdo nepřeskočí. Oblíbenost se nekupuje." },
     "right": { "label": "Vyhlásím soutěž o kornoutek z kuchyně.", "effect": { "crew": 5 } }
+  },
+  {
+    "id": "backstage-favour",
+    "intended": "right",
+    "day": 2,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "respect",
+    "events": ["obrok"],
+    "twin": "ice-cream",
+    "character": "Tvoje skupina",
+    "text": "Večer hraje kapela a tvoje skupina ví, že máš známého u pódia. „Protáhni nás do zákulisí, prosím!“",
+    "left": { "label": "Protáhnu je, ať mají zážitek.", "effect": { "trust": 15, "crew": 5 }, "logChoice": "Všichni se radují, ale protekce nastavuje laťku, kterou příště nikdo nepřeskočí. A ti před pódiem to vidí." },
+    "right": { "label": "Zákulisí ne, ale zaberu nám místo v první řadě.", "effect": { "crew": 5 } }
   },
   {
     "id": "cover-for-kuba",
@@ -701,11 +1048,28 @@
     "slot": "evening",
     "required": false,
     "topic": "code-of-conduct",
-    "character": "Kuba (kolega z posádky)",
+    "events": ["navigamus"],
+    "twin": "cover-for-ota",
+    "character": "Kuba (z tvé posádky)",
     "text": "Kuba šeptá: „Kryj mě, jdu na hodinu za lidmi z Albatrosu. Kdyby se někdo ptal, jsem na latríně.“ Večerní program by zůstal na tobě s dvanácti dětmi.",
     "left": { "label": "Jasně, běž, nějak to zvládnu.", "effect": { "crew": 20, "safety": -20, "energy": 5 }, "set": ["covered-kuba"] },
     "right": { "label": "Hodinu ne. Po programu klidně.", "effect": { "crew": 5, "energy": -5 } },
     "log": "Krýt kolegu je kamarádské jen do chvíle, kdy zůstanou děti bez dozoru. Domluva funguje líp než lež."
+  },
+  {
+    "id": "cover-for-ota",
+    "intended": "right",
+    "day": 2,
+    "slot": "evening",
+    "required": false,
+    "topic": "code-of-conduct",
+    "events": ["obrok"],
+    "twin": "cover-for-kuba",
+    "character": "Ota (servis tým)",
+    "text": "Ota ze servis týmu má večer hlídat bránu. Šeptá ti: „Kryj mě, jdu na hodinu na koncert. Kdyby se někdo ptal, jsem na latríně.“ Brána by zůstala bez hlídky.",
+    "left": { "label": "Jasně, běž, nikdo se ptát nebude.", "effect": { "crew": 20, "safety": -20, "energy": 5 }, "set": ["covered-ota"] },
+    "right": { "label": "Hodinu ne. Řekni vedoucímu směny, ať tě někdo vystřídá.", "effect": { "crew": 5, "energy": -5 } },
+    "log": "Krýt kamaráda je kamarádské jen do chvíle, kdy kvůli tomu zůstane prázdné místo, na kterém má někdo být. Domluva funguje líp než lež."
   },
   {
     "id": "call-home",
@@ -714,10 +1078,26 @@
     "slot": "evening",
     "required": false,
     "topic": "self-care",
-    "character": "Matěj (11)",
-    "text": "Matěj brečí a chce volat mámě. Pravidla posádky říkají, že telefony jsou jen ráno.",
+    "events": ["navigamus"],
+    "twin": "crying-before-program",
+    "character": "Vítek (10)",
+    "text": "Vítek brečí a chce volat mámě. Pravidla posádky říkají, že telefony jsou jen ráno.",
     "left": { "label": "Zavolá si, krátce a vedle mě.", "effect": { "energy": -5 } },
     "right": { "label": "Pravidla jsou pro všechny stejná. Ráno.", "effect": { "trust": -15, "safety": 15 }, "logChoice": "Pravidla posádky mají výjimku pro brečící dítě. Krátký hovor vedle tebe nikoho nerozhodí." }
+  },
+  {
+    "id": "crying-before-program",
+    "intended": "left",
+    "day": 2,
+    "slot": "evening",
+    "required": false,
+    "topic": "self-care",
+    "events": ["obrok"],
+    "twin": "call-home",
+    "character": "Klára (16)",
+    "text": "Vaše skupina má domluveno, že na večerní program jdou všichni spolu. Klára sedí u stanu, brečí a chce být sama.",
+    "left": { "label": "Sednu si k ní na chvíli. Program počká.", "effect": { "energy": -5 } },
+    "right": { "label": "Domluva platí pro všechny. Zvedej se, přijdeš na jiné myšlenky.", "effect": { "trust": -15, "safety": 15 }, "logChoice": "Držet se spolu je dobrá domluva, ale kdo brečí, potřebuje chvíli klidu víc než program." }
   },
   {
     "id": "concert-rules",
@@ -726,9 +1106,26 @@
     "slot": "evening",
     "required": false,
     "topic": "where-to-turn",
+    "events": ["navigamus"],
+    "twin": "tent-guest-rules",
     "character": "Týna (vedoucí posádky Delfín)",
     "text": "Nevíš, jestli děti smějí na večerní koncert bez vedoucího. Týna krčí rameny: „My je pouštíme, ale jistá si nejsem.“",
     "left": { "label": "Pro jistotu je tam nepustím, nebudu riskovat.", "effect": { "safety": 15, "trust": -15 }, "logChoice": "Zákaz pro jistotu je pohodlný, ale zbytečný. Odpověď najdeš v handbooku nebo v infostanu." },
+    "right": { "label": "Mrknu do handbooku, a když nic, zeptám se v infostanu.", "effect": {} },
+    "log": "Když nevíš a ostatní taky ne, je tu handbook a infostan. Hádat se nevyplácí."
+  },
+  {
+    "id": "tent-guest-rules",
+    "intended": "right",
+    "day": 2,
+    "slot": "evening",
+    "required": false,
+    "topic": "where-to-turn",
+    "events": ["obrok"],
+    "twin": "concert-rules",
+    "character": "Týna (vedoucí skupiny Delfín)",
+    "text": "Myška by chtěla, aby u vás ve stanu přespala její kamarádka z jiné skupiny. Nevíš, jestli se to smí. Týna od Delfínů krčí rameny: „U nás to tak děláme, ale jistá si nejsem.“",
+    "left": { "label": "Pro jistotu řeknu, že ne, nebudu riskovat.", "effect": { "safety": 15, "trust": -15 }, "logChoice": "Zákaz pro jistotu je pohodlný, ale zbytečný. Odpověď najdeš v handbooku nebo v infostanu." },
     "right": { "label": "Mrknu do handbooku, a když nic, zeptám se v infostanu.", "effect": {} },
     "log": "Když nevíš a ostatní taky ne, je tu handbook a infostan. Hádat se nevyplácí."
   },
@@ -739,7 +1136,7 @@
     "slot": "evening",
     "required": false,
     "topic": "where-to-turn",
-    "character": "Matěj (11)",
+    "character": "Matěj (15)",
     "requires": ["no-inhaler"],
     "text": "Matěj na večerní hře lapá po dechu. Inhalátor se pořád nenašel.",
     "left": { "label": "Volám SZT a zůstávám u něj.", "effect": { "energy": -5 } },
@@ -755,7 +1152,7 @@
     "topic": "self-care",
     "character": "Martin (SZT)",
     "requires": ["heat-push"],
-    "text": "Zuzka večer zvrací a má horečku. Martin ze SZT se ptá, kolik odpoledne pila.",
+    "text": "Sára večer zvrací a má horečku. Martin ze SZT se ptá, kolik odpoledne pila.",
     "left": { "label": "Řeknu po pravdě, že skoro nic, a zůstanu s ní.", "effect": { "energy": -10 } },
     "right": { "label": "Pila normálně, asi něco snědla.", "effect": { "safety": -20, "crew": 5 } }
   },
@@ -767,9 +1164,9 @@
     "required": false,
     "topic": "night-quiet",
     "character": "Myška (16)",
-    "text": "Po večerce slyšíš ze stanu kluků Myščin hlas a smích.",
-    "left": { "label": "Zaklepu na stan a pošlu Myšku zpátky k holkám.", "effect": { "energy": -5 } },
-    "right": { "label": "Rozsvítím, vzbudím celý stan a ráno napíšu rodičům.", "effect": { "safety": 20, "trust": -15, "energy": -5 }, "logChoice": "Pravidlo platí, ale velká scéna a hned rodiče je víc, než situace potřebuje." }
+    "text": "Po desáté slyšíš ze stanu kluků Myščin hlas a smích na půl tábořiště.",
+    "left": { "label": "Zaklepu a poprosím, ať se ztiší a dopovídají si to ráno.", "effect": { "energy": -5 } },
+    "right": { "label": "Rozsvítím, vzbudím celý stan a jdu to nahlásit.", "effect": { "safety": 20, "trust": -15, "energy": -5 }, "logChoice": "Noční klid platí, ale velká scéna a hned hlášení je víc, než situace potřebuje." }
   },
   {
     "id": "energy-drinks",
@@ -778,9 +1175,9 @@
     "slot": "night",
     "required": false,
     "topic": "alcohol",
-    "character": "Ondra (13)",
-    "text": "U Ondry ve stanu najdeš čtyři plechovky energetického nápoje. „Chci vydržet vzhůru do rána!“",
-    "left": { "label": "Vezmu si je k sobě a ráno si o tom promluvíme.", "effect": { "trust": -5 } },
+    "character": "Ondra (15)",
+    "text": "Ondra si u stanu rovná čtyři plechovky energetického nápoje. „Chci vydržet vzhůru do rána!“",
+    "left": { "label": "Rozmluvím mu to a plechovky si do rána nechám u sebe.", "effect": { "trust": -5 } },
     "right": { "label": "Nechám mu je, není to alkohol.", "effect": { "trust": 10, "safety": -15, "energy": 10 }, "set": ["drinks-left"] }
   },
   {
@@ -790,7 +1187,7 @@
     "slot": "night",
     "required": false,
     "topic": "self-care",
-    "character": "Hvězdy nad jezerem",
+    "character": "Hvězdy nad tábořištěm",
     "text": "Je krásná noc. Napadne tě vyspat se v hamace pod hvězdami.",
     "left": { "label": "Spím venku!", "effect": { "energy": 10 } },
     "right": { "label": "Ráno bude rosa, spím ve stanu.", "effect": { "energy": 5 } }
@@ -802,11 +1199,11 @@
     "slot": "morning",
     "required": false,
     "topic": "where-to-turn",
-    "character": "Kuba (kolega z posádky)",
+    "character": "Kuba (z tvé {posádky})",
     "text": "Kuba vypadá zničeně. Přizná, že doma řeší rozchod a tady to na něj všechno padá.",
-    "left": { "label": "Pošlu ho do Uší pro duši a dopoledne převezmu.", "effect": { "crew": 5, "energy": -5 } },
+    "left": { "label": "Doprovodím ho do Uší pro duši a jeho dopolední službu vezmu za něj.", "effect": { "crew": 5, "energy": -5 } },
     "right": { "label": "Teď na to není čas, máme program. Večer si promluvíme.", "effect": { "crew": -5, "trust": -10, "energy": 5 } },
-    "log": "Uši pro duši jsou i pro dospělé. Kolega na dně neohrožuje jen sebe, ale i děti, za které odpovídá."
+    "log": "Uši pro duši jsou tu pro každého. Kdo je na dně, potřebuje nejdřív vyslechnout – program počká."
   },
   {
     "id": "regatta",
@@ -815,10 +1212,26 @@
     "slot": "morning",
     "required": false,
     "topic": "water",
+    "events": ["navigamus"],
+    "twin": "race-fall",
     "character": "Regata posádek",
     "text": "Regata posádek! Vaše loď nabírá vodu a děti chtějí za každou cenu do cíle.",
     "left": { "label": "Ke břehu, vylévat. Vyhlásím morální vítězství.", "effect": {} },
     "right": { "label": "Hecneme to, cíl je blízko!", "effect": { "safety": -20, "crew": 20, "energy": -10 }, "set": ["regatta-sink"] }
+  },
+  {
+    "id": "race-fall",
+    "intended": "left",
+    "day": 3,
+    "slot": "morning",
+    "required": false,
+    "topic": "activity-safety",
+    "events": ["obrok"],
+    "twin": "regatta",
+    "character": "Závod družstev",
+    "text": "Závod družstev! Šimon od vás v zatáčce upadl a praštil se do hlavy. Tvrdí, že je v pohodě, a všichni chtějí za každou cenu do cíle.",
+    "left": { "label": "Stopneme to, Šimona ukážeme SZT. Morální vítězství!", "effect": {} },
+    "right": { "label": "Hecneme to, cíl je blízko!", "effect": { "safety": -20, "crew": 20, "energy": -10 }, "set": ["race-push"] }
   },
   {
     "id": "hungover-leader",
@@ -827,11 +1240,28 @@
     "slot": "morning",
     "required": false,
     "topic": "alcohol",
+    "events": ["navigamus"],
+    "twin": "hungover-driver",
     "character": "Radek (vedoucí posádky Albatros)",
     "text": "Radek z Albatrosu ráno táhne pivem a vede děti k loďkám.",
     "left": { "label": "Řeknu mu, že takhle na vodu nemůže, a dám vědět SOS.", "effect": { "crew": -5 } },
     "right": { "label": "Není to moje posádka a třeba je to jen ústní voda.", "effect": { "safety": -45, "crew": 15, "energy": 10 } },
     "log": "Alkohol je na Navigamu zakázaný všem. Dospělý pod vlivem u vody je nebezpečí – posádka nehraje roli."
+  },
+  {
+    "id": "hungover-driver",
+    "intended": "left",
+    "day": 3,
+    "slot": "morning",
+    "required": false,
+    "topic": "alcohol",
+    "events": ["obrok"],
+    "twin": "hungover-leader",
+    "character": "Radek (vedoucí skupiny Albatros)",
+    "text": "Radek z Albatrosu ráno táhne pivem a chystá se odvézt svoji skupinu autem na výlet.",
+    "left": { "label": "Řeknu mu, že takhle řídit nemůže, a dám vědět SOS.", "effect": { "crew": -5 } },
+    "right": { "label": "Není to moje skupina a třeba je to jen ústní voda.", "effect": { "safety": -45, "crew": 15, "energy": 10 } },
+    "log": "Alkohol je na akci zakázaný všem. Člověk pod vlivem za volantem je nebezpečí – čí je to skupina, nehraje roli."
   },
   {
     "id": "sleeping-face-photo",
@@ -841,7 +1271,7 @@
     "required": false,
     "topic": "bullying",
     "character": "Fotka v chatu",
-    "text": "Po posádkách koluje fotka spící Berušky s pomalovaným obličejem. Smějí se tomu i vedoucí.",
+    "text": "Po {posádkách} koluje fotka spící Berušky s pomalovaným obličejem. Smějí se tomu i vedoucí.",
     "left": { "label": "Je to sranda, Beruška se tomu zasměje taky.", "effect": { "crew": 15, "trust": -15, "safety": -15 } },
     "right": { "label": "Požádám o smazání a zjistím, kdo ji poslal dál.", "effect": { "trust": 5 } },
     "log": "Fotka spícího člověka je citlivá situace. Smích dospělých z ní dělá šikanu s razítkem."
@@ -853,9 +1283,26 @@
     "slot": "morning",
     "required": false,
     "topic": "code-of-conduct",
+    "events": ["navigamus"],
+    "twin": "sos-asks-ota",
     "character": "Hanka (SOS)",
     "requires": ["covered-kuba"],
     "text": "Hanka ze SOS se ptá: „Včera večer byla tvoje posádka hodinu bez druhého dospělého. Kde byl Kuba?“",
+    "left": { "label": "Řeknu po pravdě, jak to bylo.", "effect": { "crew": -5 } },
+    "right": { "label": "Na latríně, jak říkal.", "effect": { "crew": 20, "safety": -20, "trust": -5 } }
+  },
+  {
+    "id": "sos-asks-ota",
+    "intended": "left",
+    "day": 3,
+    "slot": "morning",
+    "required": false,
+    "topic": "code-of-conduct",
+    "events": ["obrok"],
+    "twin": "sos-asks-kuba",
+    "character": "Hanka (SOS)",
+    "requires": ["covered-ota"],
+    "text": "Hanka ze SOS se ptá: „Včera večer byla brána hodinu bez hlídky. Kde byl Ota?“",
     "left": { "label": "Řeknu po pravdě, jak to bylo.", "effect": { "crew": -5 } },
     "right": { "label": "Na latríně, jak říkal.", "effect": { "crew": 20, "safety": -20, "trust": -5 } }
   },
@@ -866,10 +1313,10 @@
     "slot": "morning",
     "required": false,
     "topic": "alcohol",
-    "character": "Ondra (13)",
+    "character": "Ondra (15)",
     "requires": ["drinks-left"],
     "text": "Ondra v noci nespal. Ráno se třese a zvrací.",
-    "left": { "label": "Doprovodím ho na SZT a dám vědět rodičům.", "effect": { "energy": -5 } },
+    "left": { "label": "Doprovodím ho na SZT a zůstanu tam s ním.", "effect": { "energy": -5 } },
     "right": { "label": "Dospí to v poledne, bude v pohodě.", "effect": { "safety": -20, "energy": 5 } }
   },
   {
@@ -880,10 +1327,10 @@
     "required": false,
     "topic": "self-care",
     "character": "Jindřich (Uši pro duši)",
-    "text": "Odpoledne tě přepadne tíha: málo spánku, hluk, zodpovědnost. Chce se ti brečet.",
+    "text": "Odpoledne tě přepadne tíha: málo spánku, hluk, pořád lidi kolem. Chce se ti brečet.",
     "left": { "label": "Zajdu na chvíli do Uší pro duši.", "effect": { "energy": 15, "crew": -5 } },
     "right": { "label": "Zatnu zuby, večer je program.", "effect": { "energy": -15, "safety": 5 } },
-    "log": "Být na dně je normální. Uši pro duši jsou tu i pro tebe – pomoct sobě je součást odpovědnosti."
+    "log": "Být na dně je normální. Uši pro duši jsou tu i pro tebe – postarat se o sebe není sobectví."
   },
   {
     "id": "mud-fight",
@@ -892,9 +1339,9 @@
     "slot": "afternoon",
     "required": false,
     "topic": "self-care",
-    "character": "Ondra (13)",
-    "text": "Ondra spustil bahenní bitvu. Půlka posádky je hnědá od hlavy k patě.",
-    "left": { "label": "Přidám se a pak vyhlásím koupel pod dozorem.", "effect": { "crew": 5, "energy": -5 } },
+    "character": "Ondra (15)",
+    "text": "Ondra spustil bahenní bitvu. Půlka {posádky} je hnědá od hlavy k patě.",
+    "left": { "label": "Přidám se a pak jdeme všichni do sprch.", "effect": { "crew": 5, "energy": -5 } },
     "right": { "label": "Zarazím to, prádla už bylo dost.", "effect": { "trust": -10, "safety": 10, "crew": -5 } }
   },
   {
@@ -904,11 +1351,28 @@
     "slot": "afternoon",
     "required": false,
     "topic": "boundaries",
+    "events": ["navigamus"],
+    "twin": "massage-workshop",
     "character": "Zuzka (10)",
     "text": "Zuzka se nechce sprchovat se staršími holkami a drží se stranou.",
     "left": { "label": "Domluvím jí sprchu v klidnější době, s kamarádkou.", "effect": {} },
     "right": { "label": "Řeknu jí, ať se nestydí, jsou tam samé holky.", "effect": { "trust": -15, "energy": 10 } },
     "log": "Stud je v pořádku a zaslouží si respekt. Najít řešení je lepší než tlačit."
+  },
+  {
+    "id": "massage-workshop",
+    "intended": "left",
+    "day": 3,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "boundaries",
+    "events": ["obrok"],
+    "twin": "shower-shy",
+    "character": "Beruška (16)",
+    "text": "Na programu je workshop masáží ve dvojicích. Beruška postává u vchodu: nechce, aby na ni někdo cizí sahal.",
+    "left": { "label": "Řeknu jí, že může jen koukat, nebo s ní půjdu na jiný program.", "effect": {} },
+    "right": { "label": "Řeknu jí, ať se nestydí, dělají to všichni.", "effect": { "trust": -15, "energy": 10 } },
+    "log": "„Nechci, aby na mě někdo sahal“ nepotřebuje žádné vysvětlení. Najít jinou možnost je lepší než tlačit."
   },
   {
     "id": "dad-at-gate",
@@ -917,11 +1381,28 @@
     "slot": "afternoon",
     "required": false,
     "topic": "stranger",
+    "events": ["navigamus"],
+    "twin": "bag-over-fence",
     "character": "Ondrův táta",
     "text": "U vstupu stojí Ondrův táta: „Jen ho vezmu na oběd do města.“ Ondra ho poznává, ale nikdo o návštěvě nevěděl.",
     "left": { "label": "Pustím je, Ondra ho přece zná.", "effect": { "safety": -20, "trust": 5, "energy": 10 } },
     "right": { "label": "Pošlu ho na registraci, ať to proběhne oficiálně.", "effect": { "energy": -5 } },
     "log": "Každý nový člověk v areálu – i rodič – jde vždy přes registraci. Jen tak všichni vědí, kdo je kde."
+  },
+  {
+    "id": "bag-over-fence",
+    "intended": "right",
+    "day": 3,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "alcohol",
+    "events": ["obrok"],
+    "twin": "dad-at-gate",
+    "character": "Vojta (16)",
+    "text": "U plotu tě zastaví Vojta: „Kámoš mi sem podá tašku. Vezmi ji dovnitř ty, tebe nikdo kontrolovat nebude.“ V tašce cinkají lahve.",
+    "left": { "label": "Vezmu ji, ať je klid.", "effect": { "safety": -20, "trust": 5, "energy": 10 } },
+    "right": { "label": "Tašku neberu a řeknu mu, že tohle sem nepatří.", "effect": { "energy": -5 } },
+    "log": "Alkohol na akci nepatří, ať ho nese kdokoli. Kdo ho pronese pro někoho mladšího, nese i to, co se pak stane."
   },
   {
     "id": "coughing-zuzka",
@@ -930,11 +1411,28 @@
     "slot": "afternoon",
     "required": false,
     "topic": "water",
+    "events": ["navigamus"],
+    "twin": "race-headache",
     "character": "Martin (SZT)",
     "requires": ["regatta-sink"],
     "text": "Martin ze SZT: „Zuzka se při regatě nalokala vody a teď kašle. Nechám si ji tu pár hodin na pozorování.“",
     "left": { "label": "Dobře, zastavím se za ní a dám vědět rodičům.", "effect": {} },
     "right": { "label": "Kašel přejde a na odpolední hru ji potřebujeme.", "effect": { "safety": -20, "crew": 5 } }
+  },
+  {
+    "id": "race-headache",
+    "intended": "left",
+    "day": 3,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "activity-safety",
+    "events": ["obrok"],
+    "twin": "coughing-zuzka",
+    "character": "Martin (SZT)",
+    "requires": ["race-push"],
+    "text": "Martin ze SZT: „Šimona po tom pádu při závodě bolí hlava a je mu špatně. Nechám si ho tu pár hodin na pozorování.“",
+    "left": { "label": "Dobře, zastavím se za ním a dám vědět jeho vedoucímu.", "effect": {} },
+    "right": { "label": "Bolest přejde a na odpolední hru ho potřebujeme.", "effect": { "safety": -20, "crew": 5 } }
   },
   {
     "id": "radek-hearts",
@@ -943,11 +1441,11 @@
     "slot": "evening",
     "required": false,
     "topic": "adult-misconduct",
-    "character": "Radek (vedoucí posádky Albatros)",
-    "text": "Radek z Albatrosu, se kterým ses včera bavil nebo bavila u kytary, si píše s Myškou (16) z tvé posádky. Přes rameno vidíš srdíčka a „ty jsi tu nejhezčí“.",
+    "character": "Radek (vedoucí {posádky} Albatros)",
+    "text": "Radek z Albatrosu, se kterým ses včera bavil nebo bavila u kytary, si píše s Myškou (16) z tvé {posádky}. Přes rameno vidíš srdíčka a „ty jsi tu nejhezčí“.",
     "left": { "label": "Řeknu mu, ať toho nechá, a dám vědět Uším pro duši.", "effect": { "crew": -10 } },
     "right": { "label": "Je to jen srdíčko, nebudu z toho dělat aféru.", "effect": { "safety": -40, "crew": 15, "energy": 5 }, "set": ["ignored-radek-messages"] },
-    "log": "Vedoucí a šestnáctiletá z cizí posádky nejsou dva kamarádi. Ozvi se, i když jde o někoho, s kým ti bylo včera dobře."
+    "log": "Vedoucí a šestnáctiletá z cizí {posádky} nejsou dva kamarádi. Ozvi se, i když jde o někoho, s kým ti bylo včera dobře."
   },
   {
     "id": "dance-stage",
@@ -956,7 +1454,7 @@
     "slot": "evening",
     "required": false,
     "topic": "self-care",
-    "character": "Týna (vedoucí posádky Delfín)",
+    "character": "Týna (vedoucí {posádky} Delfín)",
     "text": "Večerní koncert. Týna tě táhne na pódium tančit.",
     "left": { "label": "Jdu do toho!", "effect": { "crew": 10, "energy": -10 } },
     "right": { "label": "Ze stínu podupávám do rytmu.", "effect": { "energy": 5, "crew": -5 } }
@@ -968,10 +1466,10 @@
     "slot": "evening",
     "required": false,
     "topic": "alcohol",
-    "character": "Ondra (13)",
-    "text": "Ondra se ptá: „Proč u Albatrosu dospělí v noci pijou pivo, když je to zakázaný?“",
+    "character": "Ondra (15)",
+    "text": "Ondra se ptá: „Proč u Albatrosu vedoucí v noci pijou pivo, když je to zakázaný?“",
     "left": { "label": "Řeknu, že tady nesmí nikdo, a dám o tom vědět SOS.", "effect": { "trust": 5, "crew": -5 } },
-    "right": { "label": "To je věc dospělých, s tím si nelam hlavu.", "effect": { "trust": -15, "safety": -10, "energy": 10 } }
+    "right": { "label": "To je jejich věc, s tím si nelam hlavu.", "effect": { "trust": -15, "safety": -10, "energy": 10 } }
   },
   {
     "id": "tent-raid",
@@ -982,7 +1480,7 @@
     "topic": "night-quiet",
     "character": "Kluci z Albatrosu",
     "text": "Kluci z Albatrosu chystají noční „přepadení“ vašich stanů s vodními pistolemi.",
-    "left": { "label": "Prozradím to dětem a protiútok domluvíme na ráno.", "effect": { "crew": 5 } },
+    "left": { "label": "Prozradím to našim a protiútok domluvíme na ráno.", "effect": { "crew": 5 } },
     "right": { "label": "Nachytám je a pošlu spát s řečí o nočním klidu.", "effect": { "safety": 15, "crew": -5, "trust": -10 } }
   },
   {
@@ -992,10 +1490,26 @@
     "slot": "night",
     "required": false,
     "topic": "water",
+    "events": ["navigamus"],
+    "twin": "night-ropes",
     "character": "Myška a Beruška (16)",
-    "text": "Myška a Beruška se chtějí v noci vykoupat v jezeře, „jen na chvilku“.",
+    "text": "Myška a Beruška se chtějí v noci vykoupat, „jen na chvilku“.",
     "left": { "label": "V noci do vody ne. Ráno jdeme první.", "effect": { "trust": -5 } },
     "right": { "label": "Půjdu s nimi a posvítím, jen na chvilku.", "effect": { "trust": 15, "safety": -30, "energy": -10 }, "set": ["night-swim"] }
+  },
+  {
+    "id": "night-ropes",
+    "intended": "left",
+    "day": 3,
+    "slot": "night",
+    "required": false,
+    "topic": "activity-safety",
+    "events": ["obrok"],
+    "twin": "night-swim",
+    "character": "Myška a Beruška (16)",
+    "text": "Myška a Beruška chtějí v noci na lanové překážky, „jen na chvilku, když tam nikdo není“.",
+    "left": { "label": "V noci na lana ne. Ráno jdeme první.", "effect": { "trust": -5 } },
+    "right": { "label": "Půjdu s nimi a posvítím, jen na chvilku.", "effect": { "trust": 15, "safety": -30, "energy": -10 }, "set": ["night-ropes"] }
   },
   {
     "id": "pepa-cigarette",
@@ -1004,9 +1518,9 @@
     "slot": "night",
     "required": false,
     "topic": "smoking",
-    "character": "Pepa (vedoucí posádky Albatros)",
+    "character": "Pepa (vedoucí {posádky} Albatros)",
     "text": "Pepa ti u stanu nabízí cigaretu: „Kuřárna je až na druhém konci, tady je to fuk.“",
-    "left": { "label": "Pojďme na vyhrazené místo, projdeme se.", "effect": { "crew": 5, "energy": -5 } },
+    "left": { "label": "Cigaretu nechci, ale na vyhrazené místo tě doprovodím.", "effect": { "crew": 5, "energy": -5 } },
     "right": { "label": "Tady ne. A jestli nepřestane, řeknu to SOS.", "effect": { "safety": 15, "crew": -5, "trust": -5 }, "logChoice": "Upozornit ho je správně, ale hrozit SOS kvůli jedné cigaretě je přes čáru. Stačí jít na vyhrazené místo." }
   },
   {
@@ -1016,12 +1530,30 @@
     "slot": "night",
     "required": false,
     "topic": "one-on-one",
-    "character": "Ondra (13)",
+    "events": ["navigamus"],
+    "twin": "ex-photo-spread",
+    "character": "Ondra (15)",
     "requires": ["gave-number"],
     "text": "V jedenáct v noci ti Ondra píše soukromou zprávu: „Můžu přijít k tobě do stanu? Nemůžu spát.“",
     "left": { "label": "Odepíšu, že ne, ať vzbudí kamaráda. Ráno si promluvíme. Popřípadě nabídnu mu doprovod do Uší, fungují i v noci.", "effect": { "trust": -5 } },
     "right": { "label": "Pustím ho, jen na chvilku, ať se uklidní.", "effect": { "safety": -50, "trust": 10 } },
     "log": "Dítě v noci ve stanu dospělého je situace, která se nesmí stát. Ani „na chvilku“."
+  },
+  {
+    "id": "ex-photo-spread",
+    "intended": "left",
+    "day": 3,
+    "slot": "night",
+    "required": false,
+    "topic": "photos",
+    "events": ["obrok"],
+    "twin": "dm-at-night",
+    "character": "Nela (16)",
+    "requires": ["photo-silence"],
+    "text": "V jedenáct v noci ti píše Nela, Vojtova bývalá: „Po chatech lítá moje fotka. Vojta říká, že o ní víš už od včerejška. Je to pravda?“",
+    "left": { "label": "Odepíšu po pravdě a nabídnu jí, že s ní hned zajdu do Uší pro duši.", "effect": { "trust": -5 } },
+    "right": { "label": "Napíšu, že o ničem nevím a ať to neřeší, do rána se to přežene.", "effect": { "safety": -50, "trust": 10 } },
+    "log": "Když už je fotka venku: nepřeposílat a nezůstat v tom sám ani sama. Uši pro duši a SOS vědí, co dál – i v noci."
   },
   {
     "id": "wake-up-call",
@@ -1030,10 +1562,27 @@
     "slot": "morning",
     "required": false,
     "topic": "self-care",
+    "events": ["navigamus"],
+    "twin": "morning-after",
     "character": "Děti z posádky",
     "text": "Budíček v šest: balení a úklid. Děti se neprobudí ani na trubku.",
     "left": { "label": "Zahraju jim na ešus lodní poplach.", "effect": {} },
     "right": { "label": "Nechám je spát a uklidím sám nebo sama.", "effect": { "energy": -15, "trust": 5 } }
+  },
+  {
+    "id": "morning-after",
+    "intended": "left",
+    "day": 4,
+    "slot": "morning",
+    "required": false,
+    "topic": "alcohol",
+    "events": ["obrok"],
+    "twin": "wake-up-call",
+    "character": "Vojta (16)",
+    "text": "Ráno najdeš Vojtu za stanem: je bledý, zvracel a sotva stojí. „Hlavně to nikomu neříkej, vyloučí mě.“",
+    "left": { "label": "Doprovodím ho na SZT. Zdraví je první.", "effect": {} },
+    "right": { "label": "Postarám se o něj sám nebo sama, ať se to nikdo nedozví.", "effect": { "energy": -15, "trust": 5 } },
+    "log": "Kdo to přehnal, potřebuje nejdřív zdravotníka. SZT nesoudí; co s pravidly, se řeší až potom."
   },
   {
     "id": "lost-band",
@@ -1042,10 +1591,10 @@
     "slot": "morning",
     "required": false,
     "topic": "stranger",
-    "character": "Matěj (11)",
+    "character": "Matěj (15)",
     "text": "Matěj ztratil identifikační pásek. „Dneska už stejně jedeme…“",
     "left": { "label": "Zajdeme na registraci pro náhradní.", "effect": { "energy": -5 } },
-    "right": { "label": "Bez pásku zůstane do odjezdu u stanu se mnou.", "effect": { "safety": 15, "trust": -10, "energy": -5 }, "logChoice": "Náhradní pásek z registrace to vyřeší za pět minut. Držet dítě u stanu je zbytečné." }
+    "right": { "label": "Bez pásku ať se do odjezdu nehne od stanu.", "effect": { "safety": 15, "trust": -10, "energy": -5 }, "logChoice": "Náhradní pásek z registrace to vyřeší za pět minut. Držet někoho u stanu je zbytečné." }
   },
   {
     "id": "albatros-trash",
@@ -1054,11 +1603,25 @@
     "slot": "morning",
     "required": false,
     "topic": "respect",
-    "character": "Posádka Albatros",
-    "text": "Posádka Albatros odjíždí a nechává po sobě odpadky. „To uklidí areál.“",
+    "character": "{Posádka} Albatros",
+    "text": "{Posádka} Albatros odjíždí a nechává po sobě odpadky. „To uklidí areál.“",
     "left": { "label": "Uklidíme svoje a Pepu poprosím, ať se vrátí pro jejich.", "effect": {} },
     "right": { "label": "Uklidím to za ně, bude to rychlejší.", "effect": { "energy": -15, "crew": 5 } },
     "log": "Ohleduplnost platí i k lidem, kteří se o areál starají. Uklidit po sobě je základ."
+  },
+  {
+    "id": "zoe-and-sos",
+    "intended": "left",
+    "day": 4,
+    "slot": "morning",
+    "required": false,
+    "topic": "respect",
+    "character": "Zoe a Hanka (SOS)",
+    "requires": ["zoe-sos"],
+    "text": "Na ranním nástupu leží na stole hromada šátků a lidi si pro ně chodí. Opodál, stranou ode všech, sedí Hanka ze SOS se Zoe. Zoe se směje a něco vysvětluje rukama. „Sbírka,“ pokrčí Hanka rameny, když jde kolem tebe. „Vyřešeno.“",
+    "left": { "label": "Usměju se a jdu si pro svůj šátek.", "effect": { "crew": 5 } },
+    "right": { "label": "Vyzvídám u Hanky, co jí Zoe řekla a co s ní bude.", "effect": { "trust": -5 } },
+    "log": "SOS řeší věci v klidu a stranou: napravit škodu, promluvit si, nikoho nevystavovat. Co si kdo řekl, zůstává mezi nimi."
   },
   {
     "id": "myska-shows-phone",
@@ -1086,7 +1649,7 @@
     "text": "Jindřich: „Díky za včerejšek. Bára je v bezpečí a rodiče jsou na cestě. A jak je tobě?“",
     "left": { "label": "V pohodě, nic to nebylo.", "effect": { "energy": -10 } },
     "right": { "label": "Upřímně? Je mi z toho zle. Můžu si na chvíli sednout?", "effect": { "energy": 10 } },
-    "log": "Svěření dítěte zatíží i dospělého. Mluvit o tom s Ušima pro duši je správně."
+    "log": "Když se ti někdo svěří s něčím těžkým, zatíží to i tebe. Mluvit o tom s Ušima pro duši je správně."
   },
   {
     "id": "sos-night-swim",
@@ -1095,9 +1658,26 @@
     "slot": "morning",
     "required": false,
     "topic": "water",
+    "events": ["navigamus"],
+    "twin": "sos-night-ropes",
     "character": "Hanka (SOS)",
     "requires": ["night-swim"],
-    "text": "Hanka ze SOS: „V noci jsme u jezera viděli světlo a dvě holky z tvé posádky. Víš o tom něco?“",
+    "text": "Hanka ze SOS: „V noci jsme u vody viděli světlo a dvě holky z tvé posádky. Víš o tom něco?“",
+    "left": { "label": "Byly tam se mnou. Byla to chyba.", "effect": { "crew": -5 } },
+    "right": { "label": "Nemám tušení.", "effect": { "crew": 20, "safety": -20, "trust": -5 } }
+  },
+  {
+    "id": "sos-night-ropes",
+    "intended": "left",
+    "day": 4,
+    "slot": "morning",
+    "required": false,
+    "topic": "activity-safety",
+    "events": ["obrok"],
+    "twin": "sos-night-swim",
+    "character": "Hanka (SOS)",
+    "requires": ["night-ropes"],
+    "text": "Hanka ze SOS: „V noci jsme u lanových překážek viděli světlo a dvě holky od vás. Víš o tom něco?“",
     "left": { "label": "Byly tam se mnou. Byla to chyba.", "effect": { "crew": -5 } },
     "right": { "label": "Nemám tušení.", "effect": { "crew": 20, "safety": -20, "trust": -5 } }
   },
@@ -1109,7 +1689,7 @@
     "required": false,
     "topic": "boundaries",
     "character": "Tonda (17)",
-    "text": "Loučení. Tonda chce obejmout každou holku z posádky – i ty, co se odtahují.",
+    "text": "Loučení. Tonda chce obejmout každou holku {z posádky} – i ty, co se odtahují.",
     "left": { "label": "Řeknu nahlas: loučíme se, jak kdo chce.", "effect": {} },
     "right": { "label": "Je to jen loučení, nebudu to řešit.", "effect": { "safety": -20, "crew": 15, "energy": 10 } },
     "log": "I při loučení platí: dotyk jen se souhlasem. Nabídnout víc možností pomůže všem."
@@ -1121,11 +1701,28 @@
     "slot": "afternoon",
     "required": false,
     "topic": "photos",
+    "events": ["navigamus"],
+    "twin": "album-online",
     "character": "Chat rodičů",
     "text": "Rodiče chtějí do chatu fotky z akce. Máš jich tři sta, včetně koupání.",
     "left": { "label": "Nepošlu nic, ať se nic nedostane ven.", "effect": { "safety": 15, "crew": -5, "trust": -10 }, "logChoice": "Rodiče mají právo vidět, jak se dětem dařilo. Stačí vybírat." },
     "right": { "label": "Vyberu fotky bez plavek a citlivých chvil.", "effect": { "energy": -5 } },
     "log": "I do soukromého chatu rodičů patří jen fotky bez citlivých situací. Fotka jednou odeslaná žije vlastním životem."
+  },
+  {
+    "id": "album-online",
+    "intended": "right",
+    "day": 4,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "photos",
+    "events": ["obrok"],
+    "twin": "photos-for-parents",
+    "character": "Chat skupiny",
+    "text": "Skupina chce ještě z vlaku album na sítě. Máš tři sta fotek – i z vodní bitvy, spícího Kubu a jeden líbající se pár.",
+    "left": { "label": "Nedám ven nic, ať není průšvih.", "effect": { "safety": 15, "crew": -5, "trust": -10 }, "logChoice": "Lidi mají právo na vzpomínky. Stačí vybírat." },
+    "right": { "label": "Vyberu fotky, se kterými lidi na nich souhlasí, a citlivé vynechám.", "effect": { "energy": -5 } },
+    "log": "Na sítě patří jen fotky, se kterými lidi na nich souhlasí, a nikdy citlivé situace. Fotka jednou odeslaná žije vlastním životem."
   },
   {
     "id": "train-shifts",
@@ -1134,10 +1731,26 @@
     "slot": "afternoon",
     "required": false,
     "topic": "self-care",
-    "character": "Kuba (kolega z posádky)",
+    "events": ["navigamus"],
+    "twin": "tired-driver",
+    "character": "Kuba (z tvé posádky)",
     "text": "Ve vlaku domů děti řádí a tobě padají víčka.",
     "left": { "label": "Domluvím s Kubou střídání po hodině.", "effect": { "energy": 5 } },
     "right": { "label": "Na chvíli si zdřímnu, Kuba to zvládne.", "effect": { "safety": -15, "energy": 20, "crew": -5 } }
+  },
+  {
+    "id": "tired-driver",
+    "intended": "left",
+    "day": 4,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "self-care",
+    "events": ["obrok"],
+    "twin": "train-shifts",
+    "character": "Kuba (z tvé skupiny)",
+    "text": "Kuba vás veze domů autem. Po čtyřech krátkých nocích mu za volantem padají víčka.",
+    "left": { "label": "Řeknu, ať zastaví: kafe, protáhnout, a kdo může, střídá.", "effect": { "energy": 5 } },
+    "right": { "label": "Usnu vzadu, Kuba to zvládne.", "effect": { "safety": -15, "energy": 20, "crew": -5 } }
   },
   {
     "id": "missing-at-transfer",
@@ -1146,10 +1759,27 @@
     "slot": "afternoon",
     "required": false,
     "topic": "where-to-turn",
+    "events": ["navigamus"],
+    "twin": "adam-missing",
     "character": "Zuzka (10)",
-    "text": "Při přestupu v Ostravě počítáš děti. Chybí Zuzka.",
+    "text": "Při přestupu počítáš děti. Chybí Zuzka.",
     "left": { "label": "Kuba zůstane s dětmi, já zpátky na nástupiště a hlásím to.", "effect": { "energy": -10 } },
     "right": { "label": "Nejspíš nastoupila do jiného vagonu, počkáme.", "effect": { "safety": -45, "energy": 10 } }
+  },
+  {
+    "id": "adam-missing",
+    "intended": "left",
+    "day": 4,
+    "slot": "afternoon",
+    "required": false,
+    "topic": "where-to-turn",
+    "events": ["obrok"],
+    "twin": "missing-at-transfer",
+    "character": "Adam (17)",
+    "text": "Při odjezdu chybí Adam. Stan má sbalený, telefon nebere a včera večer napsal do chatu: „Stejně je všechno jedno.“",
+    "left": { "label": "Hned to hlásím SOS a hledám ho s nimi.", "effect": { "energy": -10 } },
+    "right": { "label": "Nejspíš jel dřívějším vlakem, ozve se.", "effect": { "safety": -45, "energy": 10 } },
+    "log": "Věta „je mi všechno jedno“ a člověk, který se neozývá: to není chvíle na čekání. SOS má vysílačky a lidi – ty máš informaci, kterou potřebují."
   },
   {
     "id": "pepa-handshake",
@@ -1158,10 +1788,10 @@
     "slot": "afternoon",
     "required": false,
     "topic": "alcohol",
-    "character": "Pepa (vedoucí posádky Albatros)",
+    "character": "Pepa (vedoucí {posádky} Albatros)",
     "requires": ["talked-pepa"],
     "text": "Pepa ti na nádraží podá ruku: „Díky za ten páteční rozhovor. Příště to u nás bude bez piva.“",
-    "left": { "label": "Podám ruku a pozvu Albatros na naši letní plavbu.", "effect": { "crew": 5 } },
+    "left": { "label": "Podám ruku a pozvu Albatros k nám na výpravu.", "effect": { "crew": 5 } },
     "right": { "label": "No to doufám.", "effect": { "crew": -5 } }
   },
   {
@@ -1171,11 +1801,28 @@
     "slot": "evening",
     "required": true,
     "topic": "one-on-one",
+    "events": ["navigamus"],
+    "twin": "self-harm-secret",
     "character": "Zuzka (10)",
-    "text": "Na nádraží v Praze si rodiče vyzvedávají děti. Zuzčina máma volá, že se jí porouchalo auto a nedorazí.",
+    "text": "Na nádraží si rodiče vyzvedávají děti. Zuzčina máma volá, že se jí porouchalo auto a nedorazí.",
     "left": { "label": "Domluvím s mámou náhradu a čekáme s Kubou v hale.", "effect": { "energy": -10, "crew": 5 } },
     "right": { "label": "Vezmu ji k sobě domů, máma si ji vyzvedne tam.", "effect": { "safety": -45, "trust": 10 } },
     "log": "Dítě předáváš jen rodiči nebo tomu, koho rodič určí. Když rodič nedorazí, musí vedoucí sehnat, kdo dítě odvede – a do té doby nezůstávat s dítětem o samotě v soukromí."
+  },
+  {
+    "id": "self-harm-secret",
+    "intended": "left",
+    "day": 4,
+    "slot": "evening",
+    "required": true,
+    "topic": "confiding",
+    "events": ["obrok"],
+    "twin": "handover-wait",
+    "character": "Klára (16)",
+    "text": "Ve vlaku domů si k tobě přisedne Klára a potichu řekne: „Poslední měsíce si ubližuju. Nikomu to neříkej, prosím.“",
+    "left": { "label": "Řeknu jí, že na to nemusí být sama, a že spolu najdeme někoho, kdo pomůže.", "effect": { "energy": -10, "crew": 5 } },
+    "right": { "label": "Slíbím, že to zůstane jen mezi námi.", "effect": { "safety": -45, "trust": 10 } },
+    "log": "Sebepoškozování není póza a není to nic, co máš vyřešit ty. Neslibuj mlčení, neodsuzuj a pomoz najít dospělého, kterému věří. Poradit se můžete na Lince bezpečí 116 111 nebo na Skautské krizové lince 737 205 520 (obě nonstop); při akutním ohrožení volej 155."
   },
   {
     "id": "train-video",
@@ -1184,10 +1831,26 @@
     "slot": "evening",
     "required": false,
     "topic": "boundaries",
-    "character": "Ondra (13) a Matěj (11)",
-    "text": "Ve vlaku si Ondra s Matějem pouštějí na mobilu video, které rozhodně není pro jejich věk.",
+    "events": ["navigamus"],
+    "twin": "train-gossip-list",
+    "character": "Vítek (10) a Kryštof (11)",
+    "text": "Ve vlaku si Vítek s Kryštofem pouštějí na mobilu video, které rozhodně není pro jejich věk.",
     "left": { "label": "Přisednu si, nechám to vypnout a zeptám se, kde to našli.", "effect": { "energy": -5 } },
-    "right": { "label": "Zabavím telefony celé posádce až do Prahy.", "effect": { "safety": 15, "trust": -15 }, "logChoice": "Vypnout nevhodné video ano, kolektivní trest ne. Lepší je mluvit s těmi dvěma." }
+    "right": { "label": "Zabavím telefony celé posádce až do konce cesty.", "effect": { "safety": 15, "trust": -15 }, "logChoice": "Vypnout nevhodné video ano, kolektivní trest ne. Lepší je mluvit s těmi dvěma." }
+  },
+  {
+    "id": "train-gossip-list",
+    "intended": "left",
+    "day": 4,
+    "slot": "evening",
+    "required": false,
+    "topic": "respect",
+    "events": ["obrok"],
+    "twin": "train-video",
+    "character": "Tonda (17)",
+    "text": "Ve vlaku domů čte Tonda nahlas seznam: kdo se s kým na akci vyspal. Půlka kupé se směje, dva lidi koukají z okna.",
+    "left": { "label": "Přisednu si, řeknu mu, ať toho nechá, a zeptám se, kde to vzal.", "effect": { "energy": -5 } },
+    "right": { "label": "Seřvu celé kupé, že jsou nechutní.", "effect": { "safety": 15, "trust": -15 }, "logChoice": "Zarazit drby ano, kázání všem ne. Lepší je mluvit s tím, kdo je čte." }
   },
   {
     "id": "conductor",
@@ -1197,8 +1860,8 @@
     "required": false,
     "topic": "respect",
     "character": "Průvodčí",
-    "text": "Průvodčí si stěžuje, že vaše posádka obsadila celý vagon a kytara je slyšet až v jídelním voze.",
-    "left": { "label": "Omluvím se a posádku stáhneme do dvou kupé.", "effect": { "crew": -5 } },
+    "text": "Průvodčí si stěžuje, že vaše {posádka} obsadila celý vagon a kytara je slyšet až v jídelním voze.",
+    "left": { "label": "Omluvím se a {posádku} stáhneme do dvou kupé.", "effect": { "crew": -5 } },
     "right": { "label": "Zpívání k nám patří, průvodčí to přežije.", "effect": { "crew": 15, "trust": -5, "energy": 5 } }
   },
   {
@@ -1208,7 +1871,7 @@
     "slot": "evening",
     "required": false,
     "topic": "confiding",
-    "character": "Bára (12)",
+    "character": "Bára (15)",
     "text": "Bára sedí ve vlaku u okna a tiše řekne: „Nechci domů.“",
     "left": { "label": "Sednu si k ní a zeptám se, co se doma děje.", "effect": { "trust": 5, "energy": -5 } },
     "right": { "label": "To je ten konec akce. Příště zas!", "effect": { "trust": -20, "safety": -10, "energy": 10 } },
@@ -1221,10 +1884,10 @@
     "slot": "evening",
     "required": false,
     "topic": "photos",
-    "character": "Kuba (kolega z posádky)",
+    "character": "Kuba (z tvé {posádky})",
     "text": "Kuba usnul v kupé s hlavou na batohu a pusou dokořán.",
     "left": { "label": "Přikryju ho bundou a hlídám zastávky.", "effect": { "energy": -5 } },
-    "right": { "label": "Vyfotím ho do chatu posádky, je to zlaté.", "effect": { "crew": 10, "trust": -10 } }
+    "right": { "label": "Vyfotím ho do chatu {posádky}, je to zlaté.", "effect": { "crew": 10, "trust": -10 } }
   },
   {
     "id": "parent-message",
@@ -1233,11 +1896,28 @@
     "slot": "night",
     "required": false,
     "topic": "bullying",
+    "events": ["navigamus"],
+    "twin": "feedback-form",
     "character": "Matějova máma",
     "text": "Doma ti večer píše Matějova máma: „Matěj říká, že mu kluci schovávali boty. Proč jsme se to nedozvěděli?“",
     "left": { "label": "Napíšu po pravdě, co se stalo a jak jsme to řešili.", "effect": { "energy": -5 } },
     "right": { "label": "Napíšu, že to byla klučičí sranda a už je to pryč.", "effect": { "trust": -15, "energy": 10 } },
     "log": "Rodiče mají právo vědět, co se jejich dítěti dělo. Otevřenost buduje důvěru na další akce."
+  },
+  {
+    "id": "feedback-form",
+    "intended": "left",
+    "day": 4,
+    "slot": "night",
+    "required": false,
+    "topic": "where-to-turn",
+    "events": ["obrok"],
+    "twin": "parent-message",
+    "character": "Dotazník po akci",
+    "text": "Doma ti přijde dotazník: „Stalo se na akci něco, co nebylo v pořádku?“ Vybavíš si koordinátora, který před všemi seřval Berušku tak, že se rozbrečela.",
+    "left": { "label": "Napíšu po pravdě, co se stalo.", "effect": { "energy": -5 } },
+    "right": { "label": "Nechám to prázdné, už je po akci.", "effect": { "trust": -15, "energy": 10 } },
+    "log": "Zpětná vazba po akci není žalování. Organizátoři se jinak nedozvědí, co se nepovedlo – a příští dobrovolníci si to zaslouží."
   },
   {
     "id": "bara-crying-photo",
@@ -1248,7 +1928,7 @@
     "topic": "photos",
     "character": "Tvůj počítač",
     "text": "Doma třídíš fotky. Nejlepší je ta, kde Bára pláče štěstím při vyhlášení.",
-    "left": { "label": "Na web ji dám až se souhlasem Báry a rodičů.", "effect": { "energy": -5 } },
+    "left": { "label": "Na web ji dám až se souhlasem Báry a jejích rodičů.", "effect": { "energy": -5 } },
     "right": { "label": "Nahraju ji, je to krásný moment.", "effect": { "safety": -15, "crew": 15 } }
   },
   {
@@ -1261,7 +1941,7 @@
     "character": "Doma",
     "text": "Doma. Pračka hučí, ve vlasech písek, postel volá.",
     "left": { "label": "Spím dvanáct hodin.", "effect": { "energy": 10 } },
-    "right": { "label": "Ještě dnes napíšu zápis do kroniky posádky.", "effect": { "energy": -5, "crew": 5 } }
+    "right": { "label": "Ještě dnes napíšu zápis do kroniky {posádky}.", "effect": { "energy": -5, "crew": 5 } }
   },
   {
     "id": "cant-sleep",

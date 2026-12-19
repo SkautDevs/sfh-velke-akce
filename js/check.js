@@ -1,10 +1,22 @@
 // Content checker: validates event cards/endings, simulates games for balance,
 // and renders all cards as a readable script for reviewers.
-import { METERS, SLOTS, DAYS, SLOT_SIZE, simulate } from './engine.js';
+import {
+  METERS, SLOTS, DAYS, SLOT_SIZE, simulate, cardsForEvent, invalidEventTags, fillWords, unknownWords, twinProblems,
+  neverDrawn,
+} from './engine.js';
 import { EVENTS, TOPICS, resolveEvent, DAY_NAMES, SLOT_NAMES, METER_ICONS } from './events.js';
 import { $, el, setEventParam } from './dom.js';
 
 const SIM_RUNS = 2000;
+
+// engine.twinProblems codes, in the words of a card author.
+const TWIN_PROBLEMS = {
+  none: 'karta jen pro jednu akci nemá dvojče (twin)',
+  missing: 'dvojče (twin) v balíčku není',
+  'same-event': 'dvojče (twin) patří do stejné akce',
+  'one-way': 'dvojče (twin) neukazuje zpátky na tuto kartu',
+  differs: 'liší se od dvojčete v:',
+};
 
 function validate(cards, endings, topics) {
   const errors = [];
@@ -44,6 +56,9 @@ function validate(cards, endings, topics) {
 
   for (const t of topics) {
     if (!cards.some((c) => c.topic === t && c.required)) warnings.push(`téma ${t} nemá povinnou kartu`);
+  }
+  for (const id of neverDrawn(cards)) {
+    warnings.push(`„${id}“: karta nikdy nepadne (povinné karty zaplní celý její čas, nebo její příznak nastavuje jen taková karta)`);
   }
   for (const d of DAYS) for (const s of SLOTS) {
     const n = cards.filter((c) => c.day === d && c.slot === s && !(c.requires || []).length).length;
@@ -139,7 +154,7 @@ function renderScript(cards) {
       root.append(el('h3', '', SLOT_NAMES[s]));
       for (const c of slotCards) {
         const art = el('article', 'card');
-        const meta = [c.id, c.topic, c.required ? 'POVINNÁ' : null, c.intended ? `zamýšleno: ${c.intended}` : null,
+        const meta = [c.id, c.topic, c.events ? `jen: ${c.events.join(', ')}` : null, c.twin ? `dvojče: ${c.twin}` : null, c.required ? 'POVINNÁ' : null, c.intended ? `zamýšleno: ${c.intended}` : null,
           c.requires ? `vyžaduje: ${c.requires.join(', ')}` : null,
           c.excludes ? `vylučuje: ${c.excludes.join(', ')}` : null].filter(Boolean).join(' · ');
         art.append(el('p', 'meta', meta));
@@ -177,13 +192,27 @@ function renderSwitcher(activeEvent) {
 async function boot(ev = resolveEvent()) {
   renderSwitcher(ev);
   $('sim').textContent = 'Počítám…';
-  const [cards, endings] = await Promise.all([
+  const [allCards, endings] = await Promise.all([
     fetch(ev.cards).then((r) => r.json()),
     fetch(ev.endings).then((r) => r.json()),
   ]);
+  const cards = fillWords(cardsForEvent(allCards, ev.id), ev.words);
   const required = cards.filter((c) => c.required).length;
-  $('summary').textContent = `${ev.title}: ${cards.length} karet, z toho ${required} povinných.`;
-  const { errors, warnings } = validate(cards, endings, TOPICS);
+  const elsewhere = allCards.length - cards.length;
+  $('summary').textContent = `${ev.title}: ${cards.length} karet, z toho ${required} povinných.`
+    + (elsewhere ? ` Dalších ${elsewhere} karet je jen pro jiné akce.` : '');
+  // A topic whose cards all belong to other events is left out on purpose, not missing.
+  const topics = TOPICS.filter((t) => cards.some((c) => c.topic === t) || !allCards.some((c) => c.topic === t));
+  const { errors, warnings } = validate(cards, endings, topics);
+  for (const c of invalidEventTags(allCards, Object.keys(EVENTS))) {
+    errors.push(`„${c.id}“: neplatné events ${JSON.stringify(c.events)} (povolené: ${Object.keys(EVENTS).join(', ')})`);
+  }
+  for (const { id, words } of unknownWords(allCards, ev.words)) {
+    errors.push(`„${id}“: neznámé slovo v závorkách ${words.map((w) => `{${w}}`).join(', ')} (seznam je v events.js)`);
+  }
+  for (const { id, problem, fields } of twinProblems(allCards)) {
+    errors.push(`„${id}“: ${TWIN_PROBLEMS[problem]}${fields ? ` ${fields.join(', ')}` : ''}`);
+  }
   renderList($('errors'), errors, 'errors');
   renderList($('warnings'), warnings, 'warnings');
   renderScript(cards);

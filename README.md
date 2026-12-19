@@ -36,21 +36,22 @@ až ten člověk trénink příště otevře.
 
 Větev vyzkoušíš tak, že ji spustíš lokálně, vezmeš odkaz z lokální nebo
 staging nástěnky a jeho adresu nahradíš za `http://localhost:8000/<akce>/`;
-část za `#` ponech. Testy: `node --test tests/kissj.test.js`.
+část za `#` ponech. Testy: `node --test tests/*.test.js`.
 
 ## Kde se co najde
 
 | Soubor | Co v něm je |
 | --- | --- |
-| `data/cards.json` | Všech 100 karet: texty, volby, dopady, zápisy do deníku |
+| `data/cards.json` | Všech 141 karet: texty, volby, dopady, zápisy do deníku. Každá akce hraje 103: 65 společných a 38 vlastních (pole `events`), každá vlastní karta má v druhé akci dvojče se stejnými dopady (pole `twin`). Texty nejmenují místo konání; slovo „posádka“ se ve společných kartách píše jako `{posádka}` a na Obroku se zobrazí „skupina“ |
 | `data/endings.json` | Konce hry: pády, dobré konce, tajný Kormidelník |
 | `index.html`, `js/hub.js` | Rozcestník akcí v kořeni projektu |
 | `navigamus/`, `obrok/` | Samostatné cesty pro jednotlivé akce |
 | `style.css`, `themes/` | Základní vzhled a motivy jednotlivých akcí |
 | `js/engine.js` | Pravidla hry bez UI: ukazatele, balíček, konce |
-| `js/game.js`, `js/events.js` | Ovládání, vykreslování hry a konfigurace akcí |
+| `js/game.js`, `js/events.js` | Ovládání, vykreslování hry a konfigurace akcí (včetně slov, která se mezi akcemi liší) |
 | `js/kissj.js` | Odkaz z registrace, volání KISSJ, úložiště podle osoby, texty o zápisu |
 | `tests/kissj.test.js` | Testy pro `js/kissj.js` |
+| `tests/engine.test.js` | Testy pro balíček podle akce, slova podle akce a dvojčata (`js/engine.js`) a kontrola `data/cards.json` (včetně toho, že každá karta může padnout) |
 | `check.html`, `js/check.js` | Validace karet, simulace 2000 her a čitelný scénář pro sekci |
 | `DESIGN.md` | Návrh hry, pravidla psaní karet, schéma karty, otevřené body |
 

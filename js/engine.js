@@ -50,8 +50,113 @@ export function isEligible(card, flags) {
   return (card.requires || []).every(has) && !(card.excludes || []).some(has);
 }
 
+// The deck one event plays with: cards without an `events` tag belong to every event,
+// tagged cards only to the events they list.
+export function cardsForEvent(cards, eventId) {
+  return cards.filter((c) => !('events' in c) || c.events.includes(eventId));
+}
+
+// Cards whose `events` tag is not a non-empty list of known event ids.
+// A mistyped id would silently remove the card from every event.
+export function invalidEventTags(cards, eventIds) {
+  return cards.filter((c) => 'events' in c
+    && !(Array.isArray(c.events) && c.events.length && c.events.every((e) => eventIds.includes(e))));
+}
+
 // Draws the cards for one slot: all required + all eligible chained cards,
 // then random filler up to SLOT_SIZE. `rng` returns a float in [0, 1).
+// ---------- words that differ between events ----------
+// A card text may hold placeholders such as {posádka} or {s posádkou}. Each event gives its own
+// word for every placeholder (events.js), so one shared card reads right on every event.
+
+const PLACEHOLDER = /\{([^{}]+)\}/g;
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const upperFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function mapTexts(value, fn) {
+  if (typeof value === 'string') return fn(value);
+  if (Array.isArray(value)) return value.map((v) => mapTexts(v, fn));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, mapTexts(v, fn)]));
+  }
+  return value;
+}
+
+// The word for one placeholder, or null when the list has none.
+// A placeholder that starts with a capital letter gets its word with a capital letter.
+function wordFor(key, words) {
+  if (Object.hasOwn(words, key)) return words[key];
+  const lower = lowerFirst(key);
+  return lower !== key && Object.hasOwn(words, lower) ? upperFirst(words[lower]) : null;
+}
+
+// Copies of the cards with every known placeholder replaced by the event's word.
+export function fillWords(cards, words = {}) {
+  return cards.map((c) => mapTexts(c, (text) => text.replace(PLACEHOLDER, (whole, key) => wordFor(key, words) ?? whole)));
+}
+
+// Cards with placeholders that the word list does not cover: [{ id, words }].
+// The player would see such a placeholder with its braces.
+export function unknownWords(cards, words = {}) {
+  return cards.map((c) => {
+    const found = new Set();
+    mapTexts(c, (text) => {
+      for (const [, key] of text.matchAll(PLACEHOLDER)) if (wordFor(key, words) === null) found.add(key);
+      return text;
+    });
+    return { id: c.id, words: [...found] };
+  }).filter((x) => x.words.length);
+}
+
+// ---------- twins ----------
+// A card that belongs to one event only (`events`) names its counterpart in the other event (`twin`).
+// Twins tell different stories with the same numbers, so every event has the same balance.
+
+const sameEffect = (a = {}, b = {}) => METERS.every((m) => (a[m] || 0) === (b[m] || 0));
+const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+// Problems with twins: [{ id, problem, fields? }]. `problem` is one of
+// 'none' (no twin named), 'missing' (the twin is not in the deck), 'same-event' (the twin is played
+// in the same event), 'one-way' (the twin names another card) and 'differs' (`fields` say where).
+export function twinProblems(cards) {
+  const byId = new Map(cards.map((c) => [c.id, c]));
+  const own = cards.filter((c) => 'events' in c);
+  const flagsOf = (c, side) => c[side]?.set || [];
+
+  // A flag set by one twin stands for the flag set at the same place by the other twin.
+  const counterpart = new Map();
+  for (const c of own) {
+    const t = byId.get(c.twin);
+    if (!t) continue;
+    for (const side of ['left', 'right']) {
+      flagsOf(c, side).forEach((f, i) => { if (flagsOf(t, side)[i] !== undefined) counterpart.set(f, flagsOf(t, side)[i]); });
+    }
+  }
+  const translated = (flags = []) => flags.map((f) => counterpart.get(f) ?? f).sort();
+
+  const problems = [];
+  for (const c of own) {
+    const t = byId.get(c.twin);
+    const events = Array.isArray(c.events) ? c.events : [];
+    if (!c.twin) problems.push({ id: c.id, problem: 'none' });
+    else if (!t) problems.push({ id: c.id, problem: 'missing' });
+    else if (!Array.isArray(t.events) || t.events.some((e) => events.includes(e))) problems.push({ id: c.id, problem: 'same-event' });
+    else if (t.twin !== c.id) problems.push({ id: c.id, problem: 'one-way' });
+    else {
+      const fields = [];
+      for (const f of ['day', 'slot', 'intended']) if (c[f] !== t[f]) fields.push(f);
+      if (Boolean(c.required) !== Boolean(t.required)) fields.push('required');
+      for (const side of ['left', 'right']) {
+        if (!sameEffect(c[side]?.effect, t[side]?.effect)) fields.push(`${side}.effect`);
+        if (flagsOf(c, side).length !== flagsOf(t, side).length) fields.push(`${side}.set`);
+      }
+      for (const f of ['requires', 'excludes']) if (!sameList(translated(c[f]), [...(t[f] || [])].sort())) fields.push(f);
+      if (fields.length) problems.push({ id: c.id, problem: 'differs', fields });
+    }
+  }
+  return problems;
+}
+
 export function drawSlot(cards, day, slot, flags, usedToday, rng = Math.random) {
   const pool = cards.filter(
     (c) => c.day === day && c.slot === slot && !usedToday.includes(c.id) && isEligible(c, flags),
@@ -159,4 +264,28 @@ export function simulate(cards, policy, rng = Math.random, maxRetries = 20) {
     else state.day++;
   }
   return { ending: goodEndingId(state), falls, played };
+}
+
+// Ids of the cards in one event's deck that no game can draw. drawSlot takes required and chained
+// cards first and adds optional ones only up to SLOT_SIZE, so an optional card is lost when required
+// cards alone fill its slot. A chained card is lost when only lost cards set a flag it needs.
+export function neverDrawn(cards) {
+  const requiredIn = (c) => cards.filter((x) => x.day === c.day && x.slot === c.slot && x.required).length;
+  const chained = (c) => (c.requires || []).length > 0;
+  const lost = new Set(
+    cards.filter((c) => !c.required && !chained(c) && requiredIn(c) >= SLOT_SIZE).map((c) => c.id),
+  );
+  for (let grew = true; grew;) {
+    grew = false;
+    const reachable = new Set(
+      cards.filter((c) => !lost.has(c.id)).flatMap((c) => [...(c.left?.set || []), ...(c.right?.set || [])]),
+    );
+    for (const c of cards) {
+      if (!lost.has(c.id) && (c.requires || []).some((f) => !reachable.has(f))) {
+        lost.add(c.id);
+        grew = true;
+      }
+    }
+  }
+  return cards.filter((c) => lost.has(c.id)).map((c) => c.id);
 }

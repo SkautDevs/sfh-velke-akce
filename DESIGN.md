@@ -11,9 +11,19 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 
 ## Hráč
 
-- Hrají všichni (vedoucí, členové oddílů, servis tým od 15 let), jedna hra, jedna role.
-- Neutrální „ty na Navigamu“ – situace, které může potkat kdokoli. Děti jsou
-  „děti na akci“, ne „tvoje děti“.
+- Kdo hraje, určuje registrace (KISSJ, `getEventDeals` v typu akce):
+  - **Navigamus**: vedoucí posádek, servis tým a organizátoři. Děti z posádek
+    a hosté hru nehrají.
+  - **Obrok**: všichni – účastníci (od 15 let), vedoucí skupin, servis tým
+    i organizátoři. Jen hosté ne.
+- Jedna hra, jedna role. Společné karty jsou proto **neutrální k roli**: nikde
+  neříkají, jestli hráč někoho vede. Lidé kolem jsou „lidi z tvé posádky“
+  (kolem 15 let), ne „tvoje děti“. Kartu si musí umět přečíst dospělý vedoucí
+  z Navigamu i patnáctiletý účastník Obroku.
+- Pohled vedoucího (malé děti, rodiče, předávání dětí, dva dospělí u posádky)
+  patří jen do karet Navigamu. Pohled vrstevníka mezi staršími (vztahy
+  a souhlas, alkohol a jiné látky, duševní zdraví kamarádů, servis tým a moc)
+  patří jen do karet Obroku.
 - Tykání. Rod: psát tak, aby nebyl potřeba (1. osoba přítomného času ve volbách,
   2. osoba přítomného času v popisech). Kde to nejde, oba tvary celé
   („unavený nebo unavená“), nikdy hvězdička ani lomítko.
@@ -37,7 +47,7 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 
 - 4 dny (čtvrtek → neděle), každý den ráno / odpoledne / večer / noc.
 - Průchod ~35–40 karet, ~10 minut.
-- Balíček: cíl 100 karet = povinné (každé téma aspoň jednou, pevně v daném dni)
+- Balíček: cíl kolem 100 karet na akci (95–110) = povinné (každé téma aspoň jednou, pevně v daném dni)
   + náhodné + navazující.
 - Na konci každého dne **Lodní deník**: shrnutí rozhodnutí u karet s polem
   `denik` – jedna věta komentáře + odkaz.
@@ -79,10 +89,17 @@ Pravidla akce (z testu): noční klid; otevřený oheň; cizí osoba bez šátku
 kouření nezletilých; péče o sebe a únava; Kodex jednání dospělých.
 Podpůrné služby jako opakující se postavy: Jindřich (Uši pro duši), Hanka (SOS),
 Martin (SZT), Vendula (servis tým), infostan.
-Dospělí kolem hráče: Kuba (kolega z posádky, nedokonalý, ale slušný), Pepa
+Dospělí kolem hráče: Kuba (z tvé posádky, nedokonalý, ale slušný), Pepa
 (Albatros: pivo, selfie, cigareta, podání ruky), Radek (Albatros: opilé ráno,
 srdíčka Myšce – jediný „zlý“ dospělý vedle Ládi), Týna (Delfín, kamarádská
-sousedka), Láďa (stan a čtrnáctiletá).
+sousedka), Láďa (stan a patnáctiletá).
+Mladší kolem hráče ve společných kartách: Ondra, Matěj a Bára (15), Sára (14),
+Myška a Beruška (16), Tonda (17). Jedno jméno má v celém balíčku jeden věk.
+Jen Navigamus: malé děti Zuzka a Vítek (10), Anička (9), Kryštof (11).
+Jen Obrok: Vojta, Klára a Nela (16), Eliška (15), Adam (17), Dan (19), Šimon,
+Ota a Radka (servis tým).
+Zoe (krycí jméno, vtip pro zasvěcené): na obou akcích sbírá cizí šátky; tři
+nepovinné karty ukazují, že SOS řeší věci v klidu a stranou, bez pranýřování.
 
 ## Volby a dopady (revize po testování)
 
@@ -140,7 +157,9 @@ s humorem, vážné bez vtipů.
 - Čisté HTML + CSS + JS, bez frameworku, bez build kroku, bez externích závislostí.
 - Kód (identifikátory, komentáře, JSON klíče) anglicky, texty pro hráče česky.
 - Karty v JSON. `check.html` zobrazí karty jako scénář a validuje
-  (povinné karty dosažitelné, konce dosažitelné, příznaky navazujících karet existují).
+  (povinné karty dosažitelné, konce dosažitelné, příznaky navazujících karet existují,
+  každá karta může padnout: v jednom čase smí být nejvýš dvě povinné karty, jinak se
+  nepovinné karty toho času nikdy nevylosují).
 - Postup v `localStorage`, uložený zvlášť pro každou osobu podle odkazu z registrace.
 - Upozornění na obsah na začátku hry.
 
@@ -168,12 +187,46 @@ Code, JSON keys and comments in English; player-facing texts in Czech.
 - `effect` keys: `safety` 🛡️, `trust` 🤝, `crew` 👥, `energy` 🔋 (−50…+50).
 - Optional on a choice: `"set": ["flag"]`, `"logChoice": "…"` (text do deníku pro tuto volbu).
 - Optional on a card: `"requires": ["flag"]`, `"excludes": ["flag"]` (navazující karty),
-  `"log"` (text do večerního deníku).
+  `"log"` (text do večerního deníku),
+  `"events": ["navigamus"]` (karta jen pro vyjmenované akce; bez `events` patří
+  do všech), `"twin": "id"` (dvojče karty v druhé akci, viz níž). Příznak, který
+  navazující karta vyžaduje, musí nastavovat karta ze stejného balíčku.
+- Každá akce hraje 103 karet: 65 společných + 38 vlastních. Počet není pevný
+  (rozmezí 95–110), ale obě akce musí hrát stejně karet.
+- **Dvojčata.** Každá karta jen pro jednu akci má v druhé akci dvojče (`twin`,
+  oboustranně): stejný den, čas, `required`, `intended`, stejné dopady obou
+  voleb a stejný řetěz příznaků – jiný je jen příběh, postava, téma a texty
+  do deníku. Vyvážení obou balíčků je tak stejné a ladí se jednou. Kdo změní
+  čísla jedné karty z dvojice, změní je i u druhé; rozdíl ohlásí `check.html`
+  jako chybu a neprojde test.
+  - Navigamus: voda (téma `water`), Kodex jednání dospělých a péče vedoucího
+    o malé děti (noční latrína, stesk, rodiče, přestup, předání na nádraží).
+  - Obrok: sekera, lana a závod místo vody; mezi staršími souhlas a věkový
+    rozdíl, fotka poslaná dál, víno v batohu, hospoda, panická ataka,
+    sebepoškozování, protekce a krytí v servis týmu. Dvě z nich jsou povinné
+    (`age-gap-invite`, `self-harm-secret`).
+  - Citlivá témata se jmenují rovnou („ubližuju si“, „fotka bez trička“), ale
+    nikdy se nepopisuje způsob, tělo ani čin. Zápis do deníku vždy říká, kdo
+    na akci nebo po ní pomůže.
+- **Slova podle akce.** Jednotka hráče je na Navigamu „posádka“, na Obroku
+  „skupina“. Společné karty ji píší v závorkách: `{posádka}`, `{posádky}`,
+  `{Posádka}` (velké písmeno se zachová). Když se s jiným slovem mění
+  i předložka, patří do závorek taky: `{s posádkou}` → „se skupinou“,
+  `{z posádky}`, `{k posádce}`, `{v posádce}`. Seznam tvarů je v `js/events.js`
+  (`UNIT_WORDS`), doplňuje je `fillWords` v `js/engine.js`. Karty jen pro jednu
+  akci píší slovo své akce rovnou.
+- Karty Obroku nemluví o „dětech“ ani o „posádce“ a společné karty
+  nepoužívají námořnické vtipy – ty patří do karet Navigamu.
+- Texty nejmenují místo konání ani města cestou (žádné „jezero“, „v Hlučíně“,
+  „v Praze“), aby šly použít pro další ročníky. Společné karty říkají „na akci“,
+  jméno akce smí být jen v kartách a koncích té akce. Hlídá to
+  `tests/engine.test.js`.
 - `intended`: `left | right | both | neither` – přiměřená volba; používá ji
   simulace v `check.html` a tajný konec. Hra strany náhodně prohazuje.
 - `topic` values: `alcohol, one-on-one, boundaries, photos, bullying, confiding,
   adult-misconduct, where-to-turn, water, night-quiet, fire, stranger, smoking,
-  self-care, code-of-conduct, respect`.
+  self-care, code-of-conduct, respect, activity-safety` (bezpečnost při programu
+  – obroková obdoba tématu `water`).
 
 ### Vyvážení ukazatelů
 
@@ -191,6 +244,9 @@ První verzi karet píšeme společně, sekce odpovědnosti ji kontroluje
 ## Otevřené body
 
 - Anonymní statistiky (které konce padají) jako podklad pro brífink na místě.
+- Karty jen pro Obrok (38) a tři karty se Zoe jsou návrh: čekají na schválení
+  sekcí odpovědnosti a na ověření proti pravidlům Obroku (noční hlídky
+  dobrovolníků, odchod z areálu, lanové překážky, linky pomoci v zápisech).
 - Termíny.
 - Volitelné rozšíření: volba „jak jedeš“ (oddíl/servis) přimíchá pár karet;
   třetí gesto „obrátím se na někoho“.
