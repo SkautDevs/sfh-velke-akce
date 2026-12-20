@@ -32,7 +32,9 @@ jedna z `ALLOWED_APIS` v `js/kissj.js`. Zařízení si poslední odkaz pamatuje
 pro každou akci, takže když tentýž člověk později otevře veřejnou adresu,
 pokračuje jako on a splnění se zapíše. Jen ukázka je běh na zařízení, které
 odkaz nikdy neotevřelo. Když se zápis nepovede, trénink ho pošle znovu sám,
-až ten člověk trénink příště otevře.
+až ten člověk trénink příště otevře. Tlačítko „Otevřít registraci“ otevře
+registraci na tom KISSJ, odkud odkaz přišel (jeho `api`), a bez platného
+odkazu na ostrém KISSJ.
 
 Větev vyzkoušíš tak, že ji spustíš lokálně, vezmeš odkaz z lokální nebo
 staging nástěnky a jeho adresu nahradíš za `http://localhost:8000/<akce>/`;

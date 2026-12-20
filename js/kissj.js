@@ -126,7 +126,14 @@ export function reportCompletion(link, fetchImpl = fetch) {
 
 // ---------- session ----------
 
-const notLinked = (kind, eventId) => ({ kind, prefix: storagePrefix(eventId), link: null, deal: null, pending: false });
+const notLinked = (kind, eventId, api = null) => ({
+  kind, prefix: storagePrefix(eventId), link: null, deal: null, pending: false, api,
+});
+
+export function registrationUrl(session, fallbackUrl) {
+  if (session.api === null) return fallbackUrl;
+  return `${session.api}${new URL(fallbackUrl).pathname}`;
+}
 
 function chooseLink(hash, storage, eventId) {
   const parsed = parseLink(hash);
@@ -152,14 +159,16 @@ export async function openSession({ hash, storage, eventId, fetchImpl = fetch })
 
   if (result.kind === 'invalid') {
     forgetIfRemembered(storage, eventId, link);
-    return notLinked('invalid', eventId);
+    return notLinked('invalid', eventId, link.api);
   }
   if (chosen.fromAddress) rememberLink(storage, eventId, link);
-  if (result.kind === 'unreachable') return { kind: 'linked', prefix, link, deal: null, pending: wasPending };
+  if (result.kind === 'unreachable') {
+    return { kind: 'linked', prefix, link, deal: null, pending: wasPending, api: link.api };
+  }
 
   removeItem(storage, `${prefix}:pending`);
   if (result.deal.isDone) writeItem(storage, `${prefix}:done`, 'true');
-  return { kind: 'linked', prefix, link, deal: result.deal, pending: false };
+  return { kind: 'linked', prefix, link, deal: result.deal, pending: false, api: link.api };
 }
 
 // ---------- end of a run ----------

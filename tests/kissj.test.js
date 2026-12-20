@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ALLOWED_APIS, parseLink, storagePrefix, rememberLink, recallLink, forgetLink,
-  fetchDeal, reportCompletion, openSession, finishRun, startNotice, endNotice,
+  fetchDeal, reportCompletion, openSession, finishRun, startNotice, endNotice, registrationUrl,
 } from '../js/kissj.js';
 
 const TOKEN_A = '0123456789abcdef'.repeat(4);
@@ -18,10 +18,10 @@ const DONE_BODY = { ...DEAL_BODY, isDone: true };
 const DEAL = { eventName: 'Navigamus 2027', name: 'Kuba', isDone: false };
 const DONE_DEAL = { ...DEAL, isDone: true };
 const UNKNOWN_BODY = { error: 'unknownToken', message: 'x' };
-const NO_SESSION = { kind: 'none', prefix: PREFIX, link: null, deal: null, pending: false };
-const INVALID_SESSION = { kind: 'invalid', prefix: PREFIX, link: null, deal: null, pending: false };
+const NO_SESSION = { kind: 'none', prefix: PREFIX, link: null, deal: null, pending: false, api: null };
+const INVALID_SESSION = { kind: 'invalid', prefix: PREFIX, link: null, deal: null, pending: false, api: null };
 const hashOf = (token, api = API) => `#token=${token}&api=${encodeURIComponent(api)}`;
-const linked = (deal, pending = false) => ({ kind: 'linked', prefix: PREFIX_A, link: LINK_A, deal, pending });
+const linked = (deal, pending = false) => ({ kind: 'linked', prefix: PREFIX_A, link: LINK_A, deal, pending, api: API });
 
 function fakeStorage(initial = {}) {
   const data = new Map(Object.entries(initial));
@@ -204,7 +204,7 @@ test('a link that KISSJ refuses is forgotten', async () => {
   const storage = fakeStorage();
   const fetchImpl = fakeFetch(404, UNKNOWN_BODY);
   const session = await openSession({ hash: hashOf(TOKEN_A), storage, eventId: 'navigamus', fetchImpl });
-  assert.deepEqual(session, INVALID_SESSION);
+  assert.deepEqual(session, { ...INVALID_SESSION, api: API });
   assert.equal(recallLink(storage, 'navigamus'), null);
 });
 
@@ -245,7 +245,7 @@ test('a link that KISSJ refuses does not wipe the link remembered for another pe
   const storage = fakeStorage({ [LINK_KEY]: JSON.stringify(LINK_A) });
   const fetchImpl = fakeFetch(404, UNKNOWN_BODY);
   const session = await openSession({ hash: hashOf(TOKEN_B), storage, eventId: 'navigamus', fetchImpl });
-  assert.deepEqual(session, INVALID_SESSION);
+  assert.deepEqual(session, { ...INVALID_SESSION, api: API });
   assert.deepEqual(recallLink(storage, 'navigamus'), LINK_A);
 });
 
@@ -397,4 +397,51 @@ test('the end says what happened to the report', () => {
     text: NOT_RECORDED, registration: true, seal: false, retry: false,
   });
   assert.deepEqual(endNotice(INVALID_SESSION, 'demo'), endNotice(NO_SESSION, 'demo'));
+});
+
+// ---------- registration button ----------
+
+const FALLBACK = 'https://kissj.net/v2/event/navigamus27';
+const STAGING = 'https://staging.kissj.net';
+
+test('the registration button follows the KISSJ of the link', () => {
+  const session = { ...linked(DEAL), api: STAGING };
+  assert.equal(registrationUrl(session, FALLBACK), 'https://staging.kissj.net/v2/event/navigamus27');
+});
+
+test('the registration button keeps the port of a local KISSJ', () => {
+  const session = { ...linked(DEAL), api: 'http://localhost:8080' };
+  assert.equal(registrationUrl(session, FALLBACK), 'http://localhost:8080/v2/event/navigamus27');
+});
+
+test('without a link the registration button goes to production', () => {
+  assert.equal(registrationUrl(NO_SESSION, FALLBACK), FALLBACK);
+});
+
+test('a link KISSJ refuses still opens the registration it came from', async () => {
+  const session = await openSession({
+    hash: hashOf(TOKEN_A, STAGING), storage: fakeStorage(), eventId: 'navigamus',
+    fetchImpl: fakeFetch(404, UNKNOWN_BODY),
+  });
+  assert.equal(session.kind, 'invalid');
+  assert.equal(registrationUrl(session, FALLBACK), 'https://staging.kissj.net/v2/event/navigamus27');
+});
+
+test('a link with a foreign api sends the registration button to production', async () => {
+  const fetchImpl = fakeFetch(200, DEAL_BODY);
+  const session = await openSession({
+    hash: hashOf(TOKEN_A, 'https://evil.example'), storage: fakeStorage(), eventId: 'navigamus', fetchImpl,
+  });
+  assert.equal(fetchImpl.calls.length, 0);
+  assert.equal(registrationUrl(session, FALLBACK), FALLBACK);
+});
+
+test('a remembered link KISSJ refuses still decides the registration button', async () => {
+  const storage = fakeStorage({ [LINK_KEY]: JSON.stringify({ token: TOKEN_A, api: STAGING }) });
+  const session = await openSession({
+    hash: '', storage, eventId: 'navigamus',
+    fetchImpl: fakeFetch(404, UNKNOWN_BODY),
+  });
+  assert.equal(session.kind, 'invalid');
+  assert.equal(registrationUrl(session, FALLBACK), 'https://staging.kissj.net/v2/event/navigamus27');
 });

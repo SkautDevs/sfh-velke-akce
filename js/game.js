@@ -8,7 +8,7 @@ import {
   METER_ICONS, METER_NAMES,
 } from './events.js';
 import { $, el } from './dom.js';
-import { parseLink, storagePrefix, openSession, finishRun, startNotice, endNotice } from './kissj.js';
+import { parseLink, storagePrefix, openSession, finishRun, startNotice, endNotice, registrationUrl } from './kissj.js';
 
 const SWIPE_THRESHOLD = 90; // px of horizontal drag that commits a choice
 
@@ -23,7 +23,9 @@ let current = null;
 let presented = null; // { left: 'left'|'right', right: 'left'|'right' } mapping shown side -> data side
 let usedToday = [];
 let busy = false;
-let session = { kind: 'none', prefix: storagePrefix(activeEvent.id), link: null, deal: null, pending: false };
+let session = {
+  kind: 'none', prefix: storagePrefix(activeEvent.id), link: null, deal: null, pending: false, api: null,
+};
 
 function storageKey(suffix) {
   return `${session.prefix}:${suffix}`;
@@ -214,7 +216,7 @@ function showIntro() {
   $('link-status-note').textContent = notice.note ?? '';
   const registrationLink = $('link-registration');
   registrationLink.hidden = notice.registration === false;
-  registrationLink.href = activeEvent.registrationUrl;
+  registrationLink.href = registrationUrl(session, activeEvent.registrationUrl);
   btnContinue.hidden = !saved;
   btnContinue.classList.toggle('primary', notice.registration === false);
   if (saved) {
@@ -434,7 +436,7 @@ function renderReport(notice) {
   $('report-text').textContent = notice.text;
   const registrationLink = $('report-registration');
   registrationLink.hidden = notice.registration === false;
-  registrationLink.href = activeEvent.registrationUrl;
+  registrationLink.href = registrationUrl(session, activeEvent.registrationUrl);
   $('btn-report-retry').hidden = notice.retry === false;
   $('seal').hidden = notice.seal === false;
   $('btn-ending-next').classList.toggle('primary', notice.registration === false);
