@@ -3,7 +3,7 @@
 Tréninková swipe hra o bezpečí a pravidlech na Navigamu 2027. Nahrazuje povinný
 test „Bezpečný Navigamus“.
 
-**Hrát:** https://skautdevs.github.io/bezpecny-navigamus/
+**Hrát:** https://skautdevs.github.io/sfh-velke-akce/
 
 ## Spuštění lokálně
 
