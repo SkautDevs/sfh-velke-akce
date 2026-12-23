@@ -191,6 +191,8 @@ export async function finishRun(session, storage, fetchImpl = fetch) {
 
 const NOT_RECORDED = 'Tenhle průchod se ti nezapíše. Aby se ti trénink započítal, otevři ho tlačítkem ve své registraci.';
 const DEMO_LABEL = 'Projít jen na zkoušku';
+const OPEN_REGISTRATION = 'Otevřít registraci';
+const CHECK_REGISTRATION = 'Zkontrolovat v registraci';
 
 export function startNotice(session) {
   if (session.kind === 'none') {
@@ -241,13 +243,16 @@ export function startNotice(session) {
 
 export function endNotice(session, outcome) {
   if (outcome === 'sending') {
-    return { text: 'Zapisuji splnění do registrace…', registration: false, seal: false, retry: false };
+    return {
+      text: 'Zapisuji splnění do registrace…', registrationLabel: null, success: false, seal: false, retry: false,
+    };
   }
   if (outcome === 'recorded') {
     const eventName = session.deal === null ? '' : session.deal.eventName;
     return {
-      text: `Zapsáno. Splnění tréninku máš v registraci na akci ${eventName}.`,
-      registration: false,
+      text: `Zapsáno. Splnění tréninku máš v registraci na akci ${eventName}. Mrkni tam, jestli je všechno zapsané správně.`,
+      registrationLabel: CHECK_REGISTRATION,
+      success: true,
       seal: false,
       retry: false,
     };
@@ -255,10 +260,11 @@ export function endNotice(session, outcome) {
   if (outcome === 'failed') {
     return {
       text: 'Splnění se nepodařilo zapsat do registrace. Zkusíme to znovu, až trénink příště otevřeš.',
-      registration: false,
+      registrationLabel: null,
+      success: false,
       seal: true,
       retry: true,
     };
   }
-  return { text: NOT_RECORDED, registration: true, seal: false, retry: false };
+  return { text: NOT_RECORDED, registrationLabel: OPEN_REGISTRATION, success: false, seal: false, retry: false };
 }

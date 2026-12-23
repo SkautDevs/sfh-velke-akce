@@ -379,22 +379,24 @@ test('the start without a name greets without one', () => {
 
 test('the end says what happened to the report', () => {
   assert.deepEqual(endNotice(linked(DEAL), 'sending'), {
-    text: 'Zapisuji splnění do registrace…', registration: false, seal: false, retry: false,
+    text: 'Zapisuji splnění do registrace…', registrationLabel: null, success: false, seal: false, retry: false,
   });
   assert.deepEqual(endNotice(linked(DONE_DEAL), 'recorded'), {
-    text: 'Zapsáno. Splnění tréninku máš v registraci na akci Navigamus 2027.',
-    registration: false,
+    text: 'Zapsáno. Splnění tréninku máš v registraci na akci Navigamus 2027. Mrkni tam, jestli je všechno zapsané správně.',
+    registrationLabel: 'Zkontrolovat v registraci',
+    success: true,
     seal: false,
     retry: false,
   });
   assert.deepEqual(endNotice(linked(DEAL), 'failed'), {
     text: 'Splnění se nepodařilo zapsat do registrace. Zkusíme to znovu, až trénink příště otevřeš.',
-    registration: false,
+    registrationLabel: null,
+    success: false,
     seal: true,
     retry: true,
   });
   assert.deepEqual(endNotice(NO_SESSION, 'demo'), {
-    text: NOT_RECORDED, registration: true, seal: false, retry: false,
+    text: NOT_RECORDED, registrationLabel: 'Otevřít registraci', success: false, seal: false, retry: false,
   });
   assert.deepEqual(endNotice(INVALID_SESSION, 'demo'), endNotice(NO_SESSION, 'demo'));
 });

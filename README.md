@@ -34,7 +34,9 @@ pokračuje jako on a splnění se zapíše. Jen ukázka je běh na zařízení, 
 odkaz nikdy neotevřelo. Když se zápis nepovede, trénink ho pošle znovu sám,
 až ten člověk trénink příště otevře. Tlačítko „Otevřít registraci“ otevře
 registraci na tom KISSJ, odkud odkaz přišel (jeho `api`), a bez platného
-odkazu na ostrém KISSJ.
+odkazu na ostrém KISSJ. Po úspěšném zápisu se na konci zvýrazní rámeček
+„Zapsáno“ a stejné tlačítko, tentokrát jako „Zkontrolovat v registraci“, vede
+zpět do registrace, aby si člověk zápis ověřil.
 
 Větev vyzkoušíš tak, že ji spustíš lokálně, vezmeš odkaz z lokální nebo
 staging nástěnky a jeho adresu nahradíš za `http://localhost:8000/<akce>/`;

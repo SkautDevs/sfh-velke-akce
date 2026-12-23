@@ -149,7 +149,7 @@ function mountShell() {
         </div>
         <div class="link-status" id="report" hidden>
           <p id="report-text" role="status" tabindex="-1"></p>
-          <a class="button primary" id="report-registration" hidden>Otevřít registraci</a>
+          <a class="button primary" id="report-registration" hidden></a>
           <button id="btn-report-retry" hidden>Zkusit znovu</button>
         </div>
         <div id="seal" class="seal" hidden>
@@ -432,14 +432,17 @@ function renderEndingDetails(e) {
 }
 
 function renderReport(notice) {
+  const hasRegistration = notice.registrationLabel !== null;
   $('report').hidden = false;
+  $('report').classList.toggle('success', notice.success);
   $('report-text').textContent = notice.text;
   const registrationLink = $('report-registration');
-  registrationLink.hidden = notice.registration === false;
+  registrationLink.hidden = !hasRegistration;
+  registrationLink.textContent = notice.registrationLabel ?? '';
   registrationLink.href = registrationUrl(session, activeEvent.registrationUrl);
   $('btn-report-retry').hidden = notice.retry === false;
   $('seal').hidden = notice.seal === false;
-  $('btn-ending-next').classList.toggle('primary', notice.registration === false);
+  $('btn-ending-next').classList.toggle('primary', !hasRegistration);
   if (notice.seal) $('seal-code').textContent = sealCode();
 }
 

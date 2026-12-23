@@ -11,6 +11,7 @@
   --accent-contrast: #ffffff;
   --fading: #dce6f0;
   --danger: #c92039;
+  --success: #1e7a46;
   --radius: 14px;
   --shadow: 0 10px 30px rgb(0 0 0 / 0.12);
   --font-heading: Georgia, "Iowan Old Style", serif;
@@ -166,6 +167,33 @@ a { color: var(--brand); text-underline-offset: 2px; }
 }
 .link-status[hidden], .link-status [hidden] { display: none; }
 .link-status p { margin: 0; }
+.link-status.success {
+  padding: 14px;
+  border: 2px solid var(--success);
+  background: color-mix(in srgb, var(--success) 12%, var(--surface));
+}
+.link-status.success > p:first-child {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+}
+.link-status.success > p:first-child::before {
+  content: '✓';
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--success);
+  color: var(--surface);
+  font-weight: 700;
+  line-height: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --success: #6fd49a; }
+}
 
 button, a.button {
   font: inherit;
