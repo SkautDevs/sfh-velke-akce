@@ -567,15 +567,16 @@
   },
   {
     "id": "band-on-ankle",
-    "intended": "right",
+    "intended": "left",
     "day": 1,
     "slot": "morning",
     "required": false,
     "topic": "stranger",
     "character": "Kuba (z tvé {posádky})",
     "text": "Na registraci rozdávají identifikační pásky. Kuba: „Pásek si dám až večer, škrtí mě u hodinek.“",
-    "left": { "label": "Bez pásku ho nikam nepustím, ani na snídani.", "effect": { "safety": 15, "crew": -10 }, "logChoice": "Pásek je povinný, ale Kubovi stačí připomenout, k čemu je. Hlídat ho na každém kroku nepomůže nikomu." },
-    "right": { "label": "Dej si ho na kotník. Ostatní to po nás opakujou.", "effect": {} }
+    "left": { "label": "Dej si ho hned, na ruku bez hodinek. Ať je vidět.", "effect": { "crew": -5 } },
+    "right": { "label": "Dej si ho aspoň na kotník, tam tě škrtit nebude.", "effect": { "safety": -20, "crew": 5 } },
+    "log": "Identifikační pásek patří na ruku, a to hned od registrace. Na kotníku ho nikdo nevidí a SOS pak nepozná, kdo na akci patří a kdo je cizí."
   },
   {
     "id": "where-is-our-spot",
