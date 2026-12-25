@@ -86,15 +86,22 @@ function mountShell() {
           <p class="note" id="link-status-note" hidden></p>
           <a class="button primary" id="link-registration" hidden>Otevřít registraci</a>
         </div>
-        <p class="note">Kartu táhni doleva nebo doprava, nebo klepni na volbu.</p>
-        <p class="note">Na akci ti pomůžou: <b>SOS</b> (Skautská ochranná služba) kvůli bezpečí, <b id="service-health">SZT</b> (Skautský záchranný tým) kvůli zdraví, <b>Uši pro duši</b>, když je těžko na duši, <b>infostan</b> a <b id="service-info">registrace s informacemi</b>.</p>
-        <ul class="legend">
-          <li><span aria-hidden="true">🛡️</span> <b>Bezpečí</b> – jsou lidé kolem tebe v bezpečí</li>
-          <li><span aria-hidden="true">🤝</span> <b>Důvěra</b> – dá se za tebou přijít</li>
-          <li><span aria-hidden="true">👥</span> <b>Parta</b> – vztahy s ostatními</li>
-          <li><span aria-hidden="true">🔋</span> <b>Síly</b> – tvoje energie</li>
+        <p>Kartu táhni doleva nebo doprava, nebo klepni na volbu.</p>
+        <div class="meters" id="intro-meters" aria-hidden="true"></div>
+        <ul class="bullets">
+          <li><b>Bezpečí</b> - jsou lidé kolem tebe v bezpečí</li>
+          <li><b>Důvěra</b> - dá se za tebou přijít</li>
+          <li><b>Parta</b> - vztahy s ostatními</li>
+          <li><b>Energie</b> - kolik máš sil</li>
         </ul>
-        <p class="note">Pozor: ani prázdný, ani přetékající ukazatel nevěstí nic dobrého.</p>
+        <p>Pozor: ani prázdný, ani přetékající ukazatel nevěstí nic dobrého.</p>
+        <p class="subhead">Na akci ti pomůžou</p>
+        <ul class="bullets">
+          <li><b>SOS</b> (Skautská ochranná služba) - kvůli bezpečí</li>
+          <li><b id="service-health">SZT</b> (Skautský záchranný tým) - kvůli zdraví</li>
+          <li><b>Uši pro duši</b> - když je těžko na duši</li>
+          <li><b>Infostan</b> a <b id="service-info">registrace</b> - pro všechno ostatní</li>
+        </ul>
         <p class="note warning-note">Hra obsahuje situace týkající se alkoholu, šikany, nevhodného chování a zneužívání. Pokud tě něco z toho tíží, zavolej na Skautskou krizovou linku <a href="tel:+420737205520">737 205 520</a> (nonstop) nebo napiš na <a href="mailto:poradna@skaut.cz">poradna@skaut.cz</a>.</p>
         <div class="actions">
           <button id="btn-continue" class="primary" hidden></button>
@@ -233,6 +240,26 @@ function showIntro() {
 
 // ---------- meters ----------
 
+function gaugeEl(m) {
+  const gauge = el('span', 'gauge');
+  const icon = el('span', 'icon', METER_ICONS[m]);
+  icon.setAttribute('aria-hidden', 'true');
+  gauge.append(el('span', 'fill'), icon);
+  return gauge;
+}
+
+// The same gauges as in the game, at their starting level, with names. Decorative: the list below explains them.
+function renderIntroMeters() {
+  const { meters } = newState();
+  $('intro-meters').replaceChildren(...METERS.map((m) => {
+    const meter = el('div', 'meter');
+    const gauge = gaugeEl(m);
+    gauge.querySelector('.fill').style.height = `${meters[m]}%`;
+    meter.append(gauge, el('span', 'meter-name', METER_NAMES[m]));
+    return meter;
+  }));
+}
+
 function renderMeters() {
   const box = $('meters');
   if (!box.children.length) {
@@ -244,13 +271,9 @@ function renderMeters() {
       meter.setAttribute('aria-label', METER_NAMES[m]);
       meter.setAttribute('aria-valuemin', '0');
       meter.setAttribute('aria-valuemax', '100');
-      const gauge = el('span', 'gauge');
-      const icon = el('span', 'icon', METER_ICONS[m]);
-      icon.setAttribute('aria-hidden', 'true');
-      gauge.append(el('span', 'fill'), icon);
       const dot = el('span', 'dot');
       dot.setAttribute('aria-hidden', 'true');
-      meter.append(gauge, dot);
+      meter.append(gaugeEl(m), dot);
       box.append(meter);
     }
   }
@@ -388,7 +411,7 @@ function renderCauses(history, meter, edge, onlyRisky = false) {
 // so it is used only when a risky choice actually pushed the meter there.
 function nearSentence({ meter, edge }, blamed) {
   if (blamed) return endings.find((y) => y.id === `${meter}-${edge}`).near;
-  return `${METER_ICONS[meter]} ${METER_NAMES[meter]}: na konci blízko kraje (${state.meters[meter]}) – spíš cena za správné kroky než chyba.`;
+  return `${METER_ICONS[meter]} ${METER_NAMES[meter]}: na konci blízko kraje (${state.meters[meter]}) - spíš cena za správné kroky než chyba.`;
 }
 
 // Meters outside GOOD_RANGE at the end, worst first, as { meter, edge, distance }.
@@ -576,6 +599,7 @@ async function boot() {
   ]);
   session = opened;
   setupSwipe();
+  renderIntroMeters();
   $('btn-new').onclick = () => { state = newState(); startDay(); };
   $('btn-continue').onclick = () => {
     state = { ...newState(), ...load(storageKey('state'), null) };

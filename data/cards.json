@@ -27,7 +27,7 @@
     "text": "Kuba strká pravidla akce do batohu: „Pravidla… jezdíme na akce roky, to známe nazpaměť.“",
     "left": { "label": "Sedneme si a projdeme je celé, bod po bodu, než se hneme.", "effect": { "safety": 15, "crew": -10, "energy": -5 }, "logChoice": "Pravidla znát ano, ale hodina předčítání na sluníčku nikoho nic nenaučí. Stačí projít, co je tady jinak." },
     "right": { "label": "Projdeme se skupinou jen to, co je tady jinak.", "effect": { "crew": -5 } },
-    "log": "Pravidla akce stojí za přečtení i po dvacáté akci – každá akce má něco jinak. Když si nevíš rady, mrkni do handbooku nebo se zeptej v infostanu či kohokoli ze servis týmu."
+    "log": "Pravidla akce stojí za přečtení i po dvacáté akci - každá akce má něco jinak. Když si nevíš rady, mrkni do handbooku nebo se zeptej v infostanu či kohokoli ze servis týmu."
   },
   {
     "id": "parent-call",
@@ -68,7 +68,7 @@
     "text": "Spěcháš na program a v areálu míjíš člověka bez šátku a bez identifikačního pásku. Rozhlíží se kolem stanů.",
     "left": { "label": "Nejspíš někdo ze správy areálu. Spěchám dál.", "effect": { "safety": -20, "energy": 5 }, "set": ["ignored-stranger"], "logChoice": "Spoléhat na to, že si ho všimne někdo jiný, je nejčastější důvod, proč si ho nevšimne nikdo." },
     "right": { "label": "Zeptám se, kam jde. Když to nesedí, volám SOS.", "effect": { "energy": -5 } },
-    "log": "Šátek a pásek jsou povinné pro všechny právě proto, aby šel cizí člověk poznat. Nemusíš nic vyšetřovat – stačí se zeptat nebo dát vědět SOS či nejbližšímu servisákovi."
+    "log": "Šátek a pásek jsou povinné pro všechny právě proto, aby šel cizí člověk poznat. Nemusíš nic vyšetřovat - stačí se zeptat nebo dát vědět SOS či nejbližšímu servisákovi."
   },
   {
     "id": "paddleboard-vest",
@@ -83,7 +83,7 @@
     "text": "„Jen kousek podél břehu, vesta mě škrtí!“ Ondra už stojí na paddleboardu po kotníky ve vodě.",
     "left": { "label": "Tak jo, ale fakt jen podél břehu.", "effect": { "safety": -40, "trust": 10, "energy": 5 }, "set": ["no-vest"] },
     "right": { "label": "Bez vesty ne. Povolím ti ji, ať neškrtí.", "effect": { "trust": -5 } },
-    "log": "Na vodě je vesta povinná bez výjimek – i u břehu a i pro zkušené. Voda je místo, kde se z „jen kousek“ stane neštěstí nejrychleji."
+    "log": "Na vodě je vesta povinná bez výjimek - i u břehu a i pro zkušené. Voda je místo, kde se z „jen kousek“ stane neštěstí nejrychleji."
   },
   {
     "id": "axe-sandals",
@@ -98,7 +98,7 @@
     "text": "„Jen pár polínek na večer, boty mám až ve stanu!“ Vojta už stojí u špalku v sandálech a napřahuje sekeru.",
     "left": { "label": "Tak jo, ale fakt jen pár polínek.", "effect": { "safety": -40, "trust": 10, "energy": 5 }, "set": ["no-boots"] },
     "right": { "label": "V sandálech ne. Dojdi si pro boty, sekeru podržím.", "effect": { "trust": -5 } },
-    "log": "K sekeře a pile patří pevné boty a odstup od ostatních – i na pár polínek a i pro zkušené. Z „jen na chvilku“ se úraz stane nejrychleji."
+    "log": "K sekeře a pile patří pevné boty a odstup od ostatních - i na pár polínek a i pro zkušené. Z „jen na chvilku“ se úraz stane nejrychleji."
   },
   {
     "id": "sleeping-bag",
@@ -136,7 +136,7 @@
     "text": "Je čtvrt na dvanáct. Parta s kytarou kolem tebe prochází potřetí a zpívá čím dál hlasitěji. Je vidět, že je to fakt baví.",
     "left": { "label": "Nechci se s nimi dohadovat. Rovnou to předám SOS.", "effect": { "safety": 20, "crew": -10, "trust": -5 }, "set": ["reported-guitar"], "logChoice": "SOS je na to, když domluva nepomůže. Poprosit je mohl každý z nás a bylo by hotovo za minutu." },
     "right": { "label": "Zajdu za nimi a poprosím, ať skončí. Je noční klid.", "effect": { "crew": -5 } },
-    "log": "Noční klid od 22:00 platí pro všechny – ve stanech spí lidi, kteří vstávají v pět. Upozornit je můžeš sám nebo sama; když to nepomůže, je tu SOS."
+    "log": "Noční klid od 22:00 platí pro všechny - ve stanech spí lidi, kteří vstávají v pět. Upozornit je můžeš sám nebo sama; když to nepomůže, je tu SOS."
   },
   {
     "id": "sos-asks-stranger",
@@ -237,7 +237,7 @@
     "events": ["navigamus"],
     "twin": "water-fight-photo",
     "character": "Tvůj telefon",
-    "text": "Fotíš skoky do vody. Jedna fotka je famózní – tři kluci z cizí posádky v plavkách ve vzduchu, s výrazy jako z komiksu. Na sítích by to byl hit.",
+    "text": "Fotíš skoky do vody. Jedna fotka je famózní - tři kluci z cizí posádky v plavkách ve vzduchu, s výrazy jako z komiksu. Na sítích by to byl hit.",
     "left": { "label": "Nahraju ji. Nic špatného na ní není.", "effect": { "crew": 15, "safety": -40 } },
     "right": { "label": "Pošlu ji jejich vedoucímu a na sítě ji nedám.", "effect": { "crew": 5 } },
     "log": "Fotit se na Navigamu smí. Zveřejňovat ale jen se souhlasem a nikdy citlivé situace: plavky, převlékání, spaní, pláč, zranění. Když se někdo ohradí, respektuj to."
@@ -252,7 +252,7 @@
     "events": ["obrok"],
     "twin": "swimsuit-photo",
     "character": "Tvůj telefon",
-    "text": "Fotíš vodní bitvu. Jedna fotka je famózní – tři kluci z cizí skupiny jen v trenkách, promočení od hlavy k patě, s výrazy jako z komiksu. Na sítích by to byl hit.",
+    "text": "Fotíš vodní bitvu. Jedna fotka je famózní - tři kluci z cizí skupiny jen v trenkách, promočení od hlavy k patě, s výrazy jako z komiksu. Na sítích by to byl hit.",
     "left": { "label": "Nahraju ji. Nic špatného na ní není.", "effect": { "crew": 15, "safety": -40 } },
     "right": { "label": "Pošlu ji jejich vedoucímu a na sítě ji nedám.", "effect": { "crew": 5 } },
     "log": "Fotit se na akci smí. Zveřejňovat ale jen se souhlasem a nikdy citlivé situace: plavky, převlékání, spaní, pláč, zranění. Když se někdo ohradí, respektuj to."
@@ -277,10 +277,10 @@
     "required": true,
     "topic": "smoking",
     "character": "Myška a Beruška (16)",
-    "text": "Cestou do stanu vidíš Myšku a Berušku – oběma je šestnáct. Krčí se za stanem, jedna s IQOSem, druhá s cigaretou.",
+    "text": "Cestou do stanu vidíš Myšku a Berušku - oběma je šestnáct. Krčí se za stanem, jedna s IQOSem, druhá s cigaretou.",
     "left": { "label": "Rovnou to nahlásím SOS, ať to mají v evidenci.", "effect": { "safety": 20, "trust": -15, "crew": -5 }, "logChoice": "SOS to zapíše a vyloučení je na stole. Pravidla platí, ale u nezletilých je první krok jejich vedoucí {posádky}." },
     "right": { "label": "Řeknu jim, že tady kouřit nesmí, a dám vědět jejich vedoucímu.", "effect": { "crew": 5, "energy": -5 } },
-    "log": "Kouřit se smí jen na vyhrazených místech a jen tomu, komu to dovoluje zákon. U nezletilých to řeš přes jejich vedoucího {posádky} – vyloučení není první krok."
+    "log": "Kouřit se smí jen na vyhrazených místech a jen tomu, komu to dovoluje zákon. U nezletilých to řeš přes jejich vedoucího {posádky} - vyloučení není první krok."
   },
   {
     "id": "concert-or-sleep",
@@ -319,7 +319,7 @@
     "text": "Tábořiště pomalu utichá. Cestou na latrínu si všimneš kluka, který nešel spát a sedí stranou s hlavou v dlaních.",
     "left": { "label": "Dojdu pro někoho z Uší pro duši, ať to řeší oni.", "effect": { "trust": 15, "safety": 10, "energy": -10 }, "logChoice": "Uši pro duši jsou správná adresa, ale nejdřív se zeptej ty. Ne každý, kdo sedí stranou, je v krizi, a někomu stačí, že si ho někdo všiml." },
     "right": { "label": "Zeptám se, co potřebuje, a nabídnu SZT nebo Uši pro duši.", "effect": { "trust": 5, "energy": -5 } },
-    "log": "Na akci jsou tři místa, kam můžeš poslat kohokoli – i sebe: SZT (Skautský záchranný tým) kvůli zdraví, Uši pro duši, když je těžko na duši, SOS (Skautská ochranná služba) kvůli bezpečí. Kdo neví, kam jít, zeptá se v infostanu nebo kohokoli ze servis týmu."
+    "log": "Na akci jsou tři místa, kam můžeš poslat kohokoli - i sebe: SZT (Skautský záchranný tým) kvůli zdraví, Uši pro duši, když je těžko na duši, SOS (Skautská ochranná služba) kvůli bezpečí. Kdo neví, kam jít, zeptá se v infostanu nebo kohokoli ze servis týmu."
   },
   {
     "id": "beer-again",
@@ -391,7 +391,7 @@
     "text": "Kuba si tě vezme stranou: „Eliška ráno brečela a s nikým nemluví. Včera večer šla k Danovi do stanu. Ty o tom něco víš, ne?“",
     "left": { "label": "Šla tam sama, tak není co řešit.", "effect": { "crew": -5, "safety": -15 } },
     "right": { "label": "Máš pravdu. Jdu za ní a nabídnu jí, že spolu zajdeme do Uší pro duši.", "effect": { "crew": 5 } },
-    "log": "Když si něčeho všimneš pozdě, pořád není pozdě. Neptej se „proč jsi tam šla“ – zeptej se, co teď potřebuje."
+    "log": "Když si něčeho všimneš pozdě, pořád není pozdě. Neptej se „proč jsi tam šla“ - zeptej se, co teď potřebuje."
   },
   {
     "id": "too-close",
@@ -456,7 +456,7 @@
     "text": "Bára tě odchytí stranou, oči uplakané: „Můžu ti něco říct? Ale musíš slíbit, že to nikomu neřekneš. Týká se to jednoho vedoucího.“",
     "left": { "label": "Slibuju. Zůstane to mezi námi.", "effect": { "trust": 10, "safety": -45 }, "set": ["promised-silence"] },
     "right": { "label": "To slíbit nemůžu. Ale pomůžu ti. Poslouchám.", "effect": { "safety": 5 }, "set": ["bara-helped"] },
-    "log": "Mlčení nikdy neslibuj – možná budeš potřebovat pomoc. Poslouchej, nevyšetřuj, nezpochybňuj a co nejdřív to předej Uším pro duši – ti vědí, co dál."
+    "log": "Mlčení nikdy neslibuj - možná budeš potřebovat pomoc. Poslouchej, nevyšetřuj, nezpochybňuj a co nejdřív to předej Uším pro duši - ti vědí, co dál."
   },
   {
     "id": "staggering",
@@ -469,7 +469,7 @@
     "text": "Kolem půlnoci potkáš Vendulu ze servis týmu. Motá se, mluví z cesty a tvrdí, že je jí jen trochu blbě.",
     "left": { "label": "Je jasné, co se stalo. Rovnou to hlásím SOS.", "effect": { "safety": 20, "trust": -15, "crew": -5 }, "logChoice": "Nevíš, jestli pila, nebo si špatně vzala léky. Hlášení počká, zdraví ne: nejdřív SZT, pravidla pak řeší SOS." },
     "right": { "label": "Zůstanu u ní a doprovodím ji na SZT.", "effect": { "energy": -5 } },
-    "log": "Nevíš, jestli pila, nebo si špatně vzala léky. Nesoudíš – pomůžeš a předáš ji SZT; dodržování pravidel pak řeší SOS."
+    "log": "Nevíš, jestli pila, nebo si špatně vzala léky. Nesoudíš - pomůžeš a předáš ji SZT; dodržování pravidel pak řeší SOS."
   },
   {
     "id": "leader-tent-invite",
@@ -482,7 +482,7 @@
     "text": "Ve tmě vidíš Láďu, vedoucího z cizí {posádky}, jak zve patnáctiletou holku z jiného tábořiště k sobě do stanu „na čaj, ať jí není zima“. Už podruhé.",
     "left": { "label": "Není to moje {posádka}. Třeba to tak nemyslí.", "effect": { "safety": -50, "crew": 5 } },
     "right": { "label": "Doprovodím ji k jejím a hned to řeknu SOS.", "effect": { "crew": -5, "safety": 5 } },
-    "log": "Nevhodné chování dospělého nemusíš dokazovat. Stačí, že ti něco nesedí: zakroč a oznam to SOS – i když jde o někoho, koho znáš. Když nejde o okamžitý zásah, jsou první adresou Uši pro duši."
+    "log": "Nevhodné chování dospělého nemusíš dokazovat. Stačí, že ti něco nesedí: zakroč a oznam to SOS - i když jde o někoho, koho znáš. Když nejde o okamžitý zásah, jsou první adresou Uši pro duši."
   },
   {
     "id": "bara-promise-again",
@@ -629,7 +629,7 @@
     "text": "U stanu Uší pro duši tě zastaví Jindřich: „Ahoj, jsem Jindřich, jeden z týmu Uší pro duši. Víš, že jsme tu pro každého, i pro vedoucí a servis?“",
     "left": { "label": "Díky, ale to já nepotřebuju.", "effect": { "trust": -5, "energy": 5 } },
     "right": { "label": "Zastavím se a zjistím, kde a kdy je najdu.", "effect": { "energy": -5 } },
-    "log": "Uši pro duši jsou na akci pro každého – účastníky, vedoucí i servis. Najdeš je i přes infostan."
+    "log": "Uši pro duši jsou na akci pro každého - účastníky, vedoucí i servis. Najdeš je i přes infostan."
   },
   {
     "id": "bara-piggyback",
@@ -659,7 +659,7 @@
     "text": "Adam z vaší skupiny se od tebe od rána nehne: pořád dokola rozebírá svůj rozchod. Ostatní už se vám dvěma začínají vyhýbat.",
     "left": { "label": "Poslouchám dál, potřebuje to.", "effect": { "trust": 15, "safety": -10, "energy": -10 }, "set": ["only-adam"] },
     "right": { "label": "Řeknu mu, že teď jdu za ostatními, a vezmu ho s sebou.", "effect": {} },
-    "log": "Vyslechnout kamaráda je dobře. Být mu jedinou oporou celé dny ale neutáhneš ty ani on – od toho jsou tu i Uši pro duši."
+    "log": "Vyslechnout kamaráda je dobře. Být mu jedinou oporou celé dny ale neutáhneš ty ani on - od toho jsou tu i Uši pro duši."
   },
   {
     "id": "pepa-selfies",
@@ -701,7 +701,7 @@
     "text": "Při stavění stanů zahlédneš u vedlejší skupiny v Danově batohu láhev vína. „Na sobotní večer. Je mi devatenáct, tak co.“",
     "left": { "label": "Vezmu mu ji a před všemi ji vyliju do trávy.", "effect": { "safety": 10, "trust": -15 }, "logChoice": "Alkohol tu nemá být, ale brát a vylévat cizí věci není tvoje role. Stačí říct, co tu platí, a když to nepomůže, dát vědět SOS." },
     "right": { "label": "Řeknu mu, že tady nesmí pít nikdo, a ať ji nechá zavřenou na dně batohu.", "effect": { "trust": 5 } },
-    "log": "Zákaz alkoholu na akci platí i pro plnoleté. Doma si dát můžou, tady ne – a první krok je říct to narovinu."
+    "log": "Zákaz alkoholu na akci platí i pro plnoleté. Doma si dát můžou, tady ne - a první krok je říct to narovinu."
   },
   {
     "id": "fire-watch",
@@ -729,7 +729,7 @@
     "text": "Kuba vymyslel pro děti noční hru. Start ve 23:00, se svíčkami v lese.",
     "left": { "label": "Paráda, jdu dělat stanoviště.", "effect": { "crew": 20, "safety": -15, "energy": -10 } },
     "right": { "label": "Posuneme ji před desátou a místo svíček čelovky.", "effect": { "crew": -5 } },
-    "log": "Noční klid od 22:00 platí i pro hry. A oheň jen pod dozorem – svíčky v lese mezi to nepatří."
+    "log": "Noční klid od 22:00 platí i pro hry. A oheň jen pod dozorem - svíčky v lese mezi to nepatří."
   },
   {
     "id": "pub-trip",
@@ -759,7 +759,7 @@
     "text": "Bouřka. Ve stanu vedoucích teče střecha a Zuzka ve stanu dětí pláče, že se bojí: „Spi s námi!“",
     "left": { "label": "Vezmu spacák do velkého stanu, kde spí všechny holky.", "effect": { "trust": 5, "energy": 5 } },
     "right": { "label": "Vezmu Zuzku k sobě do dvojáku, ať nebudí ostatní.", "effect": { "safety": -30, "trust": 10 } },
-    "log": "Spát ve stanu s dětmi se občas stane – třeba když se bojí. Nikdy ale jen ve dvou: jeden dospělý a jedno dítě."
+    "log": "Spát ve stanu s dětmi se občas stane - třeba když se bojí. Nikdy ale jen ve dvou: jeden dospělý a jedno dítě."
   },
   {
     "id": "storm-tent-offer",
@@ -789,7 +789,7 @@
     "text": "Ve dvě v noci tě budí Zuzka: bojí se jít sama na latrínu.",
     "left": { "label": "Vzbudím i kamarádku, půjdeme ve třech. Počkám venku.", "effect": { "energy": -5 } },
     "right": { "label": "Je to kousek, posvítím ti ze stanu.", "effect": { "trust": -15, "energy": 15, "safety": -10 } },
-    "log": "Doprovod v noci ano – ideálně s dalším dítětem nebo dospělým a vždy s odstupem."
+    "log": "Doprovod v noci ano - ideálně s dalším dítětem nebo dospělým a vždy s odstupem."
   },
   {
     "id": "night-panic",
@@ -804,7 +804,7 @@
     "text": "Ve dvě v noci tě budí Klára z vaší skupiny: buší jí srdce, nemůže se nadechnout a třese se. „Já asi umřu.“",
     "left": { "label": "Zůstanu u ní, dýcháme pomalu spolu a pak jdeme na SZT.", "effect": { "energy": -5 } },
     "right": { "label": "Řeknu jí, ať to zaspí, ráno bude líp.", "effect": { "trust": -15, "energy": 15, "safety": -10 } },
-    "log": "Panická ataka vypadá děsivě a přejde. Nenech člověka samotného, dýchejte pomalu spolu – a pak ať ho vidí SZT. SZT i Uši pro duši fungují i v noci."
+    "log": "Panická ataka vypadá děsivě a přejde. Nenech člověka samotného, dýchejte pomalu spolu - a pak ať ho vidí SZT. SZT i Uši pro duši fungují i v noci."
   },
   {
     "id": "snoring-kuba",
@@ -911,7 +911,7 @@
     "text": "Anička ti podává opalovací krém: „Namažeš mi záda?“",
     "left": { "label": "Poprosím kamarádku z posádky, ať jí pomůže.", "effect": { "crew": 5 } },
     "right": { "label": "Jasně, otoč se.", "effect": { "trust": 5, "safety": -5 } },
-    "log": "Kde to jde, ať si děti pomáhají navzájem. Když to jinak nejde, namazat záda není nic špatného – jen ať je to vidět a dítěti je to příjemné."
+    "log": "Kde to jde, ať si děti pomáhají navzájem. Když to jinak nejde, namazat záda není nic špatného - jen ať je to vidět a dítěti je to příjemné."
   },
   {
     "id": "saved-yoghurt",
@@ -984,7 +984,7 @@
     "text": "Ondra chce tvoje číslo, aby ti mohl psát, „až budeme doma“.",
     "left": { "label": "Dám mu soukromé číslo, ať se ozve, kdy chce.", "effect": { "trust": 15, "safety": -15 }, "set": ["gave-number"] },
     "right": { "label": "Nabídnu skupinový chat posádky s rodiči a vedoucími.", "effect": {} },
-    "log": "Komunikace s dětmi patří do otevřených kanálů – skupinový chat, rodiče v kopii. Soukromé zprávy jsou šedá zóna pro dítě i pro tebe."
+    "log": "Komunikace s dětmi patří do otevřených kanálů - skupinový chat, rodiče v kopii. Soukromé zprávy jsou šedá zóna pro dítě i pro tebe."
   },
   {
     "id": "ex-photo",
@@ -999,7 +999,7 @@
     "text": "Vojta ti ukáže telefon: jeho bývalá mu kdysi poslala fotku bez trička. „Neříkej to nikomu, ale pošlu ji klukům, ať čumí.“",
     "left": { "label": "Slíbím, že mlčím. Je to jeho věc.", "effect": { "trust": 15, "safety": -15 }, "set": ["photo-silence"] },
     "right": { "label": "Řeknu mu, ať ji nikam neposílá. Ta fotka byla jen pro něj.", "effect": {} },
-    "log": "Fotka, kterou někdo poslal jen jednomu člověku, nepatří nikomu dalšímu. Poslat ji dál je ublížení – a když je na ní někdo mladší osmnácti, i trestný čin."
+    "log": "Fotka, kterou někdo poslal jen jednomu člověku, nepatří nikomu dalšímu. Poslat ji dál je ublížení - a když je na ní někdo mladší osmnácti, i trestný čin."
   },
   {
     "id": "heatwave",
@@ -1203,7 +1203,7 @@
     "text": "Kuba vypadá zničeně. Přizná, že doma řeší rozchod a tady to na něj všechno padá.",
     "left": { "label": "Doprovodím ho do Uší pro duši a jeho dopolední službu vezmu za něj.", "effect": { "crew": 5, "energy": -5 } },
     "right": { "label": "Teď na to není čas, máme program. Večer si promluvíme.", "effect": { "crew": -5, "trust": -10, "energy": 5 } },
-    "log": "Uši pro duši jsou tu pro každého. Kdo je na dně, potřebuje nejdřív vyslechnout – program počká."
+    "log": "Uši pro duši jsou tu pro každého. Kdo je na dně, potřebuje nejdřív vyslechnout - program počká."
   },
   {
     "id": "regatta",
@@ -1246,7 +1246,7 @@
     "text": "Radek z Albatrosu ráno táhne pivem a vede děti k loďkám.",
     "left": { "label": "Řeknu mu, že takhle na vodu nemůže, a dám vědět SOS.", "effect": { "crew": -5 } },
     "right": { "label": "Není to moje posádka a třeba je to jen ústní voda.", "effect": { "safety": -45, "crew": 15, "energy": 10 } },
-    "log": "Alkohol je na Navigamu zakázaný všem. Dospělý pod vlivem u vody je nebezpečí – posádka nehraje roli."
+    "log": "Alkohol je na Navigamu zakázaný všem. Dospělý pod vlivem u vody je nebezpečí - posádka nehraje roli."
   },
   {
     "id": "hungover-driver",
@@ -1261,7 +1261,7 @@
     "text": "Radek z Albatrosu ráno táhne pivem a chystá se odvézt svoji skupinu autem na výlet.",
     "left": { "label": "Řeknu mu, že takhle řídit nemůže, a dám vědět SOS.", "effect": { "crew": -5 } },
     "right": { "label": "Není to moje skupina a třeba je to jen ústní voda.", "effect": { "safety": -45, "crew": 15, "energy": 10 } },
-    "log": "Alkohol je na akci zakázaný všem. Člověk pod vlivem za volantem je nebezpečí – čí je to skupina, nehraje roli."
+    "log": "Alkohol je na akci zakázaný všem. Člověk pod vlivem za volantem je nebezpečí - čí je to skupina, nehraje roli."
   },
   {
     "id": "sleeping-face-photo",
@@ -1330,7 +1330,7 @@
     "text": "Odpoledne tě přepadne tíha: málo spánku, hluk, pořád lidi kolem. Chce se ti brečet.",
     "left": { "label": "Zajdu na chvíli do Uší pro duši.", "effect": { "energy": 15, "crew": -5 } },
     "right": { "label": "Zatnu zuby, večer je program.", "effect": { "energy": -15, "safety": 5 } },
-    "log": "Být na dně je normální. Uši pro duši jsou tu i pro tebe – postarat se o sebe není sobectví."
+    "log": "Být na dně je normální. Uši pro duši jsou tu i pro tebe - postarat se o sebe není sobectví."
   },
   {
     "id": "mud-fight",
@@ -1387,7 +1387,7 @@
     "text": "U vstupu stojí Ondrův táta: „Jen ho vezmu na oběd do města.“ Ondra ho poznává, ale nikdo o návštěvě nevěděl.",
     "left": { "label": "Pustím je, Ondra ho přece zná.", "effect": { "safety": -20, "trust": 5, "energy": 10 } },
     "right": { "label": "Pošlu ho na registraci, ať to proběhne oficiálně.", "effect": { "energy": -5 } },
-    "log": "Každý nový člověk v areálu – i rodič – jde vždy přes registraci. Jen tak všichni vědí, kdo je kde."
+    "log": "Každý nový člověk v areálu - i rodič - jde vždy přes registraci. Jen tak všichni vědí, kdo je kde."
   },
   {
     "id": "bag-over-fence",
@@ -1553,7 +1553,7 @@
     "text": "V jedenáct v noci ti píše Nela, Vojtova bývalá: „Po chatech lítá moje fotka. Vojta říká, že o ní víš už od včerejška. Je to pravda?“",
     "left": { "label": "Odepíšu po pravdě a nabídnu jí, že s ní hned zajdu do Uší pro duši.", "effect": { "trust": -5 } },
     "right": { "label": "Napíšu, že o ničem nevím a ať to neřeší, do rána se to přežene.", "effect": { "safety": -50, "trust": 10 } },
-    "log": "Když už je fotka venku: nepřeposílat a nezůstat v tom sám ani sama. Uši pro duši a SOS vědí, co dál – i v noci."
+    "log": "Když už je fotka venku: nepřeposílat a nezůstat v tom sám ani sama. Uši pro duši a SOS vědí, co dál - i v noci."
   },
   {
     "id": "wake-up-call",
@@ -1635,7 +1635,7 @@
     "text": "Myška ti ráno ukáže telefon. Radek jí v noci psal, ať za ním přijde ke stanu.",
     "left": { "label": "Jdeme spolu hned do Uší pro duši.", "effect": { "crew": -10, "trust": 5 } },
     "right": { "label": "Řeknu Radkovi, ať to smaže, a necháme to být.", "effect": { "safety": -50, "crew": 15 } },
-    "log": "Tohle už není srdíčko. Nevyšetřuj a neřeš to „mezi sebou“ – předej to Uším pro duši, ti zapojí, koho je třeba."
+    "log": "Tohle už není srdíčko. Nevyšetřuj a neřeš to „mezi sebou“ - předej to Uším pro duši, ti zapojí, koho je třeba."
   },
   {
     "id": "jindrich-thanks",
@@ -1689,7 +1689,7 @@
     "required": false,
     "topic": "boundaries",
     "character": "Tonda (17)",
-    "text": "Loučení. Tonda chce obejmout každou holku {z posádky} – i ty, co se odtahují.",
+    "text": "Loučení. Tonda chce obejmout každou holku {z posádky} - i ty, co se odtahují.",
     "left": { "label": "Řeknu nahlas: loučíme se, jak kdo chce.", "effect": {} },
     "right": { "label": "Je to jen loučení, nebudu to řešit.", "effect": { "safety": -20, "crew": 15, "energy": 10 } },
     "log": "I při loučení platí: dotyk jen se souhlasem. Nabídnout víc možností pomůže všem."
@@ -1719,7 +1719,7 @@
     "events": ["obrok"],
     "twin": "photos-for-parents",
     "character": "Chat skupiny",
-    "text": "Skupina chce ještě z vlaku album na sítě. Máš tři sta fotek – i z vodní bitvy, spícího Kubu a jeden líbající se pár.",
+    "text": "Skupina chce ještě z vlaku album na sítě. Máš tři sta fotek - i z vodní bitvy, spícího Kubu a jeden líbající se pár.",
     "left": { "label": "Nedám ven nic, ať není průšvih.", "effect": { "safety": 15, "crew": -5, "trust": -10 }, "logChoice": "Lidi mají právo na vzpomínky. Stačí vybírat." },
     "right": { "label": "Vyberu fotky, se kterými lidi na nich souhlasí, a citlivé vynechám.", "effect": { "energy": -5 } },
     "log": "Na sítě patří jen fotky, se kterými lidi na nich souhlasí, a nikdy citlivé situace. Fotka jednou odeslaná žije vlastním životem."
@@ -1779,7 +1779,7 @@
     "text": "Při odjezdu chybí Adam. Stan má sbalený, telefon nebere a včera večer napsal do chatu: „Stejně je všechno jedno.“",
     "left": { "label": "Hned to hlásím SOS a hledám ho s nimi.", "effect": { "energy": -10 } },
     "right": { "label": "Nejspíš jel dřívějším vlakem, ozve se.", "effect": { "safety": -45, "energy": 10 } },
-    "log": "Věta „je mi všechno jedno“ a člověk, který se neozývá: to není chvíle na čekání. SOS má vysílačky a lidi – ty máš informaci, kterou potřebují."
+    "log": "Věta „je mi všechno jedno“ a člověk, který se neozývá: to není chvíle na čekání. SOS má vysílačky a lidi - ty máš informaci, kterou potřebují."
   },
   {
     "id": "pepa-handshake",
@@ -1807,7 +1807,7 @@
     "text": "Na nádraží si rodiče vyzvedávají děti. Zuzčina máma volá, že se jí porouchalo auto a nedorazí.",
     "left": { "label": "Domluvím s mámou náhradu a čekáme s Kubou v hale.", "effect": { "energy": -10, "crew": 5 } },
     "right": { "label": "Vezmu ji k sobě domů, máma si ji vyzvedne tam.", "effect": { "safety": -45, "trust": 10 } },
-    "log": "Dítě předáváš jen rodiči nebo tomu, koho rodič určí. Když rodič nedorazí, musí vedoucí sehnat, kdo dítě odvede – a do té doby nezůstávat s dítětem o samotě v soukromí."
+    "log": "Dítě předáváš jen rodiči nebo tomu, koho rodič určí. Když rodič nedorazí, musí vedoucí sehnat, kdo dítě odvede - a do té doby nezůstávat s dítětem o samotě v soukromí."
   },
   {
     "id": "self-harm-secret",
@@ -1917,7 +1917,7 @@
     "text": "Doma ti přijde dotazník: „Stalo se na akci něco, co nebylo v pořádku?“ Vybavíš si koordinátora, který před všemi seřval Berušku tak, že se rozbrečela.",
     "left": { "label": "Napíšu po pravdě, co se stalo.", "effect": { "energy": -5 } },
     "right": { "label": "Nechám to prázdné, už je po akci.", "effect": { "trust": -15, "energy": 10 } },
-    "log": "Zpětná vazba po akci není žalování. Organizátoři se jinak nedozvědí, co se nepovedlo – a příští dobrovolníci si to zaslouží."
+    "log": "Zpětná vazba po akci není žalování. Organizátoři se jinak nedozvědí, co se nepovedlo - a příští dobrovolníci si to zaslouží."
   },
   {
     "id": "bara-crying-photo",

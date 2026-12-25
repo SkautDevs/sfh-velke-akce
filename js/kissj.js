@@ -223,7 +223,8 @@ export function startNotice(session) {
     };
   }
   const { eventName, name, isDone } = session.deal;
-  const greeting = name === '' ? 'Ahoj!' : `Ahoj, ${name}!`;
+  // KISSJ sends a nickname or a first name in the nominative, so the greeting must not need the vocative.
+  const greeting = name === '' ? 'Ahoj!' : `Ahoj! Hraješ jako ${name}.`;
   const note = name === '' ? null : `Nejsi ${name}? Otevři trénink odkazem ze své registrace.`;
   if (isDone) {
     return {
@@ -234,7 +235,7 @@ export function startNotice(session) {
     };
   }
   return {
-    text: `${greeting} Procházíš trénink pro akci ${eventName}. Až dojdeš do neděle, splnění se ti samo zapíše do registrace.`,
+    text: `${greeting} Procházíš trénink pro akci ${eventName}. Na konci se splnění zapíše do registrace.`,
     note,
     registration: false,
     startLabel: null,

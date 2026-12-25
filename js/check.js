@@ -106,7 +106,7 @@ function runSimulations(cards) {
 function fmtEffect(effect = {}) {
   return METERS.filter((m) => effect[m])
     .map((m) => `${METER_ICONS[m]} ${effect[m] > 0 ? '+' : ''}${effect[m]}`)
-    .join('  ') || '—';
+    .join('  ') || '-';
 }
 
 function renderList(target, items, cls) {
@@ -121,7 +121,7 @@ function renderSim(rows) {
   table.innerHTML = '<tr><th>Hráč</th><th>Dobré konce</th><th>Pády (celkem za 2000 her)</th><th>Pádů na hru</th><th>Zaseknuté</th></tr>';
   for (const r of rows) {
     const tr = el('tr');
-    const fmt = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${v}`).join(', ') || '—';
+    const fmt = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${v}`).join(', ') || '-';
     tr.append(el('td', '', r.name), el('td', '', fmt(r.endings)), el('td', '', fmt(r.falls)),
       el('td', '', r.avgFalls.toFixed(2)), el('td', '', String(r.stuck)));
     table.append(tr);

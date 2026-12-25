@@ -334,13 +334,13 @@ const NOT_YOU = 'Nejsi Kuba? Otevři trénink odkazem ze své registrace.';
 
 test('the start says who plays and whether it is recorded', () => {
   assert.deepEqual(startNotice(linked(DEAL)), {
-    text: 'Ahoj, Kuba! Procházíš trénink pro akci Navigamus 2027. Až dojdeš do neděle, splnění se ti samo zapíše do registrace.',
+    text: 'Ahoj! Hraješ jako Kuba. Procházíš trénink pro akci Navigamus 2027. Na konci se splnění zapíše do registrace.',
     note: NOT_YOU,
     registration: false,
     startLabel: null,
   });
   assert.deepEqual(startNotice(linked(DONE_DEAL)), {
-    text: 'Ahoj, Kuba! Trénink máš splněný a zapsaný v registraci na akci Navigamus 2027. Můžeš si ho projít znovu.',
+    text: 'Ahoj! Hraješ jako Kuba. Trénink máš splněný a zapsaný v registraci na akci Navigamus 2027. Můžeš si ho projít znovu.',
     note: NOT_YOU,
     registration: false,
     startLabel: 'Projít znovu',
@@ -364,7 +364,7 @@ test('the start says who plays and whether it is recorded', () => {
 
 test('the start without a name greets without one', () => {
   assert.deepEqual(startNotice(linked({ ...DEAL, name: '' })), {
-    text: 'Ahoj! Procházíš trénink pro akci Navigamus 2027. Až dojdeš do neděle, splnění se ti samo zapíše do registrace.',
+    text: 'Ahoj! Procházíš trénink pro akci Navigamus 2027. Na konci se splnění zapíše do registrace.',
     note: null,
     registration: false,
     startLabel: null,

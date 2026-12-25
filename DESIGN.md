@@ -1,8 +1,8 @@
-# Bezpečný Navigamus – hra místo testu (návrh)
+# Bezpečný Navigamus - hra místo testu (návrh)
 
-Navigamus 2027, 3.–6. 6. 2027, Hlučínské jezero. Akce je jednou za tři roky, texty nesmí předpokládat „za rok zas“. Hra nahrazuje povinný test
+Navigamus 2027, 3.-6. 6. 2027, Hlučínské jezero. Akce je jednou za tři roky, texty nesmí předpokládat „za rok zas“. Hra nahrazuje povinný test
 „Bezpečný Navigamus“ (pravidla akce + Safe from Harm). Výchozí podklad:
-`sources/navigamus-test-questions-draft.md` – draft původních testových otázek (mimo git).
+`sources/navigamus-test-questions-draft.md` - draft původních testových otázek (mimo git).
 
 ## Cíl
 
@@ -14,7 +14,7 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 - Kdo hraje, určuje registrace (KISSJ, `getEventDeals` v typu akce):
   - **Navigamus**: vedoucí posádek, servis tým a organizátoři. Děti z posádek
     a hosté hru nehrají.
-  - **Obrok**: všichni – účastníci (od 15 let), vedoucí skupin, servis tým
+  - **Obrok**: všichni - účastníci (od 15 let), vedoucí skupin, servis tým
     i organizátoři. Jen hosté ne.
 - Jedna hra, jedna role. Společné karty jsou proto **neutrální k roli**: nikde
   neříkají, jestli hráč někoho vede. Lidé kolem jsou „lidi z tvé posádky“
@@ -32,11 +32,11 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 
 - Karta = situace + dvě volby (swipe vlevo/vpravo, nebo tlačítka/klávesy ← →).
   Volby jsou konkrétní akce, ne „ano/ne“. Někdy jsou obě nedokonalé.
-- Čtyři skryté ukazatele 0–100, zobrazené jen jako ikony-nádobky bez čísel:
-  - 🛡️ Bezpečí – jsou lidé kolem v bezpečí
-  - 🤝 Důvěra – svěřují se ti, dá se za tebou přijít
-  - 👥 Parta – vztahy s vrstevníky a ostatními dospělými
-  - 🔋 Síly – únava, spánek, nervy
+- Čtyři skryté ukazatele 0-100, zobrazené jen jako ikony-nádobky bez čísel:
+  - 🛡️ Bezpečí - jsou lidé kolem v bezpečí
+  - 🤝 Důvěra - svěřují se ti, dá se za tebou přijít
+  - 👥 Parta - vztahy s vrstevníky a ostatními dospělými
+  - 🔋 Energie - únava, spánek, nervy
 - Při tažení karty se nad dotčenými ukazateli ukážou tečky (velikost = síla
   změny), ne směr.
 - Pád: ukazatel na 0 nebo na 100.
@@ -46,11 +46,11 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 ## Struktura
 
 - 4 dny (čtvrtek → neděle), každý den ráno / odpoledne / večer / noc.
-- Průchod ~35–40 karet, ~10 minut.
-- Balíček: cíl kolem 100 karet na akci (95–110) = povinné (každé téma aspoň jednou, pevně v daném dni)
+- Průchod ~35-40 karet, ~10 minut.
+- Balíček: cíl kolem 100 karet na akci (95-110) = povinné (každé téma aspoň jednou, pevně v daném dni)
   + náhodné + navazující.
 - Na konci každého dne **Lodní deník**: shrnutí rozhodnutí u karet s polem
-  `denik` – jedna věta komentáře + odkaz.
+  `denik` - jedna věta komentáře + odkaz.
 
 ## Pečeť (náhrada osvědčení)
 
@@ -61,7 +61,7 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 - Rámec je **trénink, ne test** (zpětná vazba testerů): intro to říká
   výslovně, konce popisují události, ne typ člověka, a všechno, co hra hráči
   vytkne, je přivázané ke konkrétní kartě.
-- Lodní deník označuje nezamýšlené volby (⚠️, červený okraj) – i bez komentáře.
+- Lodní deník označuje nezamýšlené volby (⚠️, červený okraj) - i bez komentáře.
 - Splnění se zapisuje do registrace (KISSJ) samo, odkazem z registrace. Pečeť
   je jen záloha, když se zápis nepovede; organizátor pak splnění zapíše ručně.
 - Galerie objevených konců motivuje hrát znovu.
@@ -70,14 +70,14 @@ kritickým myšlením“. Přehnat to na kteroukoli stranu je chyba.
 
 Názvy jsou události na lodi, ne archetypy osob (ty působily jako personality test).
 Pády (0): Ztroskotání (Bezpečí), Zavřené dveře (Důvěra), Nikdo se nepřidá (Parta),
-Bez spánku (Síly).
+Bez spánku (Energie).
 Pády (100): Vzpoura posádky (Bezpečí), Bez hranic (Důvěra), Krytí party
-(Parta), Prospaný Navigamus (Síly).
-Dobré: Bezpečný přístav (vše ve středu), Přístav s šrámy (něco na hraně) –
+(Parta), Prospaný Navigamus (Energie).
+Dobré: Bezpečný přístav (vše ve středu), Přístav s šrámy (něco na hraně) -
 ten vypíše konkrétně, který ukazatel a kterým směrem (`near` u pádového konce
 stejného směru), a „Co k tomu vedlo“ jen z nezamýšlených voleb; přiměřené
-volby, které stály Partu nebo Síly, se hráči nevyčítají.
-Tajný: Kormidelník – bez jediného pádu, na všech kartách přiměřená
+volby, které stály Partu nebo Energii, se hráči nevyčítají.
+Tajný: Kormidelník - bez jediného pádu, na všech kartách přiměřená
 volba (`intended`) a ukazatele ve středu. Hra tedy `intended` čte i pro tento konec.
 
 ## Témata
@@ -91,7 +91,7 @@ Podpůrné služby jako opakující se postavy: Jindřich (Uši pro duši), Hank
 Martin (SZT), Vendula (servis tým), infostan.
 Dospělí kolem hráče: Kuba (z tvé posádky, nedokonalý, ale slušný), Pepa
 (Albatros: pivo, selfie, cigareta, podání ruky), Radek (Albatros: opilé ráno,
-srdíčka Myšce – jediný „zlý“ dospělý vedle Ládi), Týna (Delfín, kamarádská
+srdíčka Myšce - jediný „zlý“ dospělý vedle Ládi), Týna (Delfín, kamarádská
 sousedka), Láďa (stan a patnáctiletá).
 Mladší kolem hráče ve společných kartách: Ondra, Matěj a Bára (15), Sára (14),
 Myška a Beruška (16), Tonda (17). Jedno jméno má v celém balíčku jeden věk.
@@ -106,12 +106,12 @@ nepovinné karty ukazují, že SOS řeší věci v klidu a stranou, bez pranýř
 - Žádná volba nesmí být karikatura. Přehnaná volba = reálné přeskočení kroku
   („rovnou to předám SOS“, „pro jistotu je tam nepustím“), podceněná volba =
   pohodlná racionalizace („není to moje posádka“, „řeknu to zítra“). Lži vůči
-  SOS a SZT zůstávají – jsou to skutečná dilemata loajality.
+  SOS a SZT zůstávají - jsou to skutečná dilemata loajality.
 - Obě volby krátké (do ~60 znaků), podobně dlouhé, konkrétní akce v 1. osobě.
   Lekce patří do deníku, ne do tlačítka.
 - Tři patra dopadů špatné volby: vážné Safe from Harm (jednoznačné karty, jen
-  jedna přiměřená volba) 40–50; pravidla akce 15–25; komfort a drobnosti 5–10.
-  Přiměřená volba bezpečí/důvěru skoro nezvedá a něco stojí (Parta, Síly).
+  jedna přiměřená volba) 40-50; pravidla akce 15-25; komfort a drobnosti 5-10.
+  Přiměřená volba bezpečí/důvěru skoro nezvedá a něco stojí (Parta, Energie).
 - Simulace po revizi: hráč s přiměřenými volbami padá ~0,1× za hru, náhodný
   hráč ~16× a půlka náhodných her se zasekne (to je v pořádku, je to jen
   diagnostika); všech osm pádů potká náhodný hráč aspoň 100× za 2000 her.
@@ -183,7 +183,7 @@ Code, JSON keys and comments in English; player-facing texts in Czech.
 ```
 
 - `day`: 1 = čtvrtek … 4 = neděle; `slot`: `morning | afternoon | evening | night`.
-- `required`: povinná karta – vždy se zamíchá do svého dne.
+- `required`: povinná karta - vždy se zamíchá do svého dne.
 - `effect` keys: `safety` 🛡️, `trust` 🤝, `crew` 👥, `energy` 🔋 (−50…+50).
 - Optional on a choice: `"set": ["flag"]`, `"logChoice": "…"` (text do deníku pro tuto volbu).
 - Optional on a card: `"requires": ["flag"]`, `"excludes": ["flag"]` (navazující karty),
@@ -192,10 +192,10 @@ Code, JSON keys and comments in English; player-facing texts in Czech.
   do všech), `"twin": "id"` (dvojče karty v druhé akci, viz níž). Příznak, který
   navazující karta vyžaduje, musí nastavovat karta ze stejného balíčku.
 - Každá akce hraje 103 karet: 65 společných + 38 vlastních. Počet není pevný
-  (rozmezí 95–110), ale obě akce musí hrát stejně karet.
+  (rozmezí 95-110), ale obě akce musí hrát stejně karet.
 - **Dvojčata.** Každá karta jen pro jednu akci má v druhé akci dvojče (`twin`,
   oboustranně): stejný den, čas, `required`, `intended`, stejné dopady obou
-  voleb a stejný řetěz příznaků – jiný je jen příběh, postava, téma a texty
+  voleb a stejný řetěz příznaků - jiný je jen příběh, postava, téma a texty
   do deníku. Vyvážení obou balíčků je tak stejné a ladí se jednou. Kdo změní
   čísla jedné karty z dvojice, změní je i u druhé; rozdíl ohlásí `check.html`
   jako chybu a neprojde test.
@@ -216,23 +216,23 @@ Code, JSON keys and comments in English; player-facing texts in Czech.
   (`UNIT_WORDS`), doplňuje je `fillWords` v `js/engine.js`. Karty jen pro jednu
   akci píší slovo své akce rovnou.
 - Karty Obroku nemluví o „dětech“ ani o „posádce“ a společné karty
-  nepoužívají námořnické vtipy – ty patří do karet Navigamu.
+  nepoužívají námořnické vtipy - ty patří do karet Navigamu.
 - Texty nejmenují místo konání ani města cestou (žádné „jezero“, „v Hlučíně“,
   „v Praze“), aby šly použít pro další ročníky. Společné karty říkají „na akci“,
   jméno akce smí být jen v kartách a koncích té akce. Hlídá to
   `tests/engine.test.js`.
-- `intended`: `left | right | both | neither` – přiměřená volba; používá ji
+- `intended`: `left | right | both | neither` - přiměřená volba; používá ji
   simulace v `check.html` a tajný konec. Hra strany náhodně prohazuje.
 - `topic` values: `alcohol, one-on-one, boundaries, photos, bullying, confiding,
   adult-misconduct, where-to-turn, water, night-quiet, fire, stranger, smoking,
   self-care, code-of-conduct, respect, activity-safety` (bezpečnost při programu
-  – obroková obdoba tématu `water`).
+  - obroková obdoba tématu `water`).
 
 ### Vyvážení ukazatelů
 
 - Přiměřená volba bezpečí/důvěru převážně nezvyšuje (0 až +5), jen brání pádu,
-  a něco stojí (parta, síly). Podceněná volba tlačí k 0, přehnaná k 100.
-- Přes noc se vrací +15 sil (`NIGHT_REST`).
+  a něco stojí (parta, energie). Podceněná volba tlačí k 0, přehnaná k 100.
+- Přes noc se vrací +15 energie (`NIGHT_REST`).
 - Cíl simulace v `check.html`: hráč se zamýšlenými volbami doplouvá (≥ 90 %),
   náhodný hráč padá.
 

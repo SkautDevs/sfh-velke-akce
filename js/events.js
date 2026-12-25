@@ -5,7 +5,7 @@ export const DAY_NAMES_ACC = { 1: 'čtvrtek', 2: 'pátek', 3: 'sobotu', 4: 'ned�
 export const SLOT_NAMES = { morning: 'Ráno', afternoon: 'Odpoledne', evening: 'Večer', night: 'Noc' };
 export const SLOT_ICONS = { morning: '🌅', afternoon: '☀️', evening: '🌇', night: '🌙' };
 export const METER_ICONS = { safety: '🛡️', trust: '🤝', crew: '👥', energy: '🔋' };
-export const METER_NAMES = { safety: 'Bezpečí', trust: 'Důvěra', crew: 'Parta', energy: 'Síly' };
+export const METER_NAMES = { safety: 'Bezpečí', trust: 'Důvěra', crew: 'Parta', energy: 'Energie' };
 
 export const TOPICS = [
   'alcohol', 'one-on-one', 'boundaries', 'photos', 'bullying', 'confiding',
@@ -32,10 +32,10 @@ export const EVENTS = {
     label: 'Navigamus',
     title: 'Bezpečný Navigamus',
     kicker: 'Navigamus 2027 · Vodácká akce',
-    intro: 'Tohle není test, ale trénink. Projdi čtyři dny Navigamu až do neděle a zjistíš, co na akci platí. Když některý ukazatel spadne nebo přeteče, den si prostě zopakuješ.',
+    intro: 'Projdi čtyři dny Navigamu a vyzkoušej si, jak reaguješ na různé situace. V případě problémů zkus daný den znovu.',
     registrationUrl: 'https://kissj.net/v2/event/navigamus27',
     healthTeam: 'SZT',
-    infoTeam: 'registrace s informacemi',
+    infoTeam: 'registrace',
     ctaStart: 'Vyplout',
     logKicker: 'Lodní deník',
     logFinish: 'Doplout do přístavu',
@@ -54,10 +54,10 @@ export const EVENTS = {
     label: 'Obrok',
     title: 'Bezpečný Obrok',
     kicker: 'Obrok 2027 · Roverská akce',
-    intro: 'Tohle není test, ale trénink. Projdi čtyři dny Obroku až do neděle a zjistíš, co na akci platí. Když některý ukazatel spadne nebo přeteče, den si prostě zopakuješ.',
+    intro: 'Projdi čtyři dny Obroku a vyzkoušej si, jak reaguješ na různé situace. V případě problémů zkus daný den znovu.',
     registrationUrl: 'https://kissj.net/v2/event/obrok27',
     healthTeam: 'SZT',
-    infoTeam: 'registrace s informacemi',
+    infoTeam: 'registrace',
     ctaStart: 'Vyrazit na Obrok',
     logKicker: 'Deník dne',
     logFinish: 'Dokončit Obrok',
