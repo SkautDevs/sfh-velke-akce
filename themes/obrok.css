@@ -15,6 +15,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'themix-obrok';
+  src: url('https://cdn.skauting.cz/fonts/TheMix_LT_700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --o27-dark: #15133F;
   --o27-purple: #4D2F90;
@@ -23,9 +31,9 @@
   --font-heading: 'montserrat-obrok', system-ui, sans-serif;
   --font-body: 'themix-obrok', system-ui, sans-serif;
   --heading-transform: uppercase;
-  --heading-tracking: 0.02em;
+  --heading-tracking: normal;
   --heading-weight: 800;
-  --radius: 4px;
+  --radius: 0;
 }
 
 @media (prefers-color-scheme: light) {
@@ -42,6 +50,10 @@
     --fading: #D8D5E8;
     --danger: #D93814;
     --shadow: 5px 5px 0 #15133F;
+    --o27-line: var(--o27-dark);
+    --o27-header: var(--o27-dark);
+    --o27-step-done: var(--o27-dark);
+    --o27-step-done-text: #FFFFFF;
   }
 }
 
@@ -59,10 +71,44 @@
     --fading: #4D2F90;
     --danger: #FF5733;
     --shadow: 5px 5px 0 #4D2F90;
+    --o27-line: var(--o27-purple);
+    --o27-header: var(--o27-purple);
+    --o27-step-done: #FFFFFF;
+    --o27-step-done-text: var(--o27-dark);
   }
 }
 
-/* Obrok 2027 polygonal cards from kissj.net/eventSpecificCss/stylesObrok27.css */
+/* Headlines: Montserrat ExtraBold in capitals, in the text colour (white on dark, not green) */
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h1, h2, h3, .when .day {
+  color: var(--ink);
+}
+
+/* The page headline is the kissj header band: logo beside the title, a step in the bottom edge. */
+.masthead {
+  margin: -18px -18px 16px;
+  padding: 24px 18px 46px;
+  background: var(--o27-header);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 63% calc(100% - 19px), calc(63% - 3px) 100%, 0 calc(100% - 2px));
+}
+
+.masthead .kicker {
+  color: var(--o27-green);
+}
+
+.masthead h1 {
+  min-height: 57px;
+  margin: 0.2em 0 0;
+  padding-right: 90px;
+  background: url('img/O27_logo_full_w.svg') no-repeat right 4px top / 72px auto;
+  color: #FFFFFF;
+  font-size: clamp(20px, 6.4vw, 28px);
+}
+
+/* Polygonal cards with a 2px line, as in kissj */
 .panel, .card {
   --o27-card-shape: polygon(6px 0, 100% 4px, calc(100% - 3px) calc(100% - 7px), 0 100%);
   position: relative;
@@ -70,7 +116,7 @@
   border: none;
   border-radius: 0;
   box-shadow: none;
-  background: var(--brand);
+  background: var(--o27-line);
   clip-path: var(--o27-card-shape);
 }
 
@@ -83,21 +129,66 @@
   clip-path: var(--o27-card-shape);
 }
 
-.choice-hint {
+.choice-hint, .warning-note {
   border-radius: 0;
 }
 
+/* The current part of the day is a kissj step */
+.when .slot {
+  border-radius: 0;
+}
+
+.when .slot.now {
+  background: var(--o27-step-done);
+  color: var(--o27-step-done-text);
+  clip-path: polygon(2px 0, 100% 1px, calc(100% - 1px) 100%, 0 calc(100% - 2px));
+}
+
+/* Buttons: angular, bold and filled. Orange is the main action, purple every other one. */
+button, a.button {
+  --o27-button-shape: polygon(3px 0, 100% 2px, calc(100% - 2px) 100%, 0 calc(100% - 3px));
+  border: 0;
+  border-radius: 0;
+  padding: 13px 20px;
+  background: var(--o27-purple);
+  color: #FFFFFF;
+  font-weight: 700;
+  clip-path: var(--o27-button-shape);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+button:nth-child(even), a.button:nth-child(even) {
+  --o27-button-shape: polygon(0 2px, calc(100% - 3px) 0, 100% calc(100% - 2px), 2px 100%);
+}
+
 button.primary, a.button.primary {
-  background: var(--o27-green);
+  background: var(--o27-orange);
   color: var(--o27-dark);
-  border-color: var(--o27-dark);
+}
+
+.choices .choice, .choices .choice:hover {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--o27-purple);
+  color: #FFFFFF;
+}
+
+/* The shape clips an outline around the button, so the focus ring is drawn inside it. */
+button:focus-visible, a.button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: -6px;
+}
+
+button.primary:focus-visible, a.button.primary:focus-visible {
+  outline-color: var(--o27-dark);
 }
 
 @media (hover: hover) {
-  button:hover, a.button:hover { transform: scale(1.03) rotate(-1deg); }
-  button:nth-child(even):hover, a.button:nth-child(even):hover { transform: scale(1.03) rotate(1deg); }
+  button:hover, a.button:hover { transform: scale(1.06) rotate(-2deg); }
+  button:nth-child(even):hover, a.button:nth-child(even):hover { transform: scale(1.06) rotate(2deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  button, a.button { transition: none; }
   button:hover, button:nth-child(even):hover, a.button:hover, a.button:nth-child(even):hover { transform: none; }
 }

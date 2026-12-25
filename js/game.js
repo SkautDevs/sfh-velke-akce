@@ -78,8 +78,10 @@ function mountShell() {
     <!-- Intro -->
     <section id="screen-intro" class="screen" hidden>
       <div class="panel">
-        <p class="kicker" id="intro-kicker"></p>
-        <h1 id="intro-title" tabindex="-1"></h1>
+        <header class="masthead">
+          <p class="kicker" id="intro-kicker"></p>
+          <h1 id="intro-title" tabindex="-1"></h1>
+        </header>
         <p id="intro-body"></p>
         <div class="link-status" id="link-status">
           <p id="link-status-text"></p>
